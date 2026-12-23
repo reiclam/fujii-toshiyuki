@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>藤井俊行｜エージェントコマース研究家 公式サイト</title>
+<meta name="description" content="藤井俊行（エージェントコマース研究家）の公式サイト。AIに買い物を頼む時代を、毎日自分で試して、記録している。活動の記録、講演、書籍、プロフィール。">
+<link rel="canonical" href="https://fujii-toshiyuki.com/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="藤井俊行 OFFICIAL SITE">
+<meta property="og:title" content="藤井俊行｜エージェントコマース研究家 公式サイト">
+<meta property="og:description" content="AIに買い物を頼む時代を、毎日自分で試して、記録している。活動の記録、講演、書籍、プロフィール。">
+<meta property="og:url" content="https://fujii-toshiyuki.com/">
+<meta property="og:image" content="https://fujii-toshiyuki.com/assets/fujii_bust.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --ink:#111;
+    --sub:#555;
+    --line:#ddd;
+    --accent:#8c1d2f;
+    --bg:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;border-radius:0;}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;-webkit-font-smoothing:antialiased;}
+  a{color:var(--ink);text-decoration:none;}
+  a:hover{color:var(--accent);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* マストヘッド */
+  header{border-bottom:1px solid var(--ink);}
+  .masthead{display:flex;align-items:center;justify-content:space-between;padding:18px 0;flex-wrap:wrap;gap:12px;}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.14em;}
+  .brand small{font-size:11px;letter-spacing:.3em;color:var(--sub);margin-left:10px;font-weight:400;}
+  nav{display:flex;gap:22px;flex-wrap:wrap;}
+  nav a{font-size:12px;letter-spacing:.18em;font-weight:600;}
+
+  /* ヒーロー */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:64px 0 56px;}
+  .hero .role{font-size:14px;letter-spacing:.34em;color:var(--accent);font-weight:700;margin-bottom:14px;}
+  .hero h1{font-size:64px;font-weight:700;letter-spacing:.08em;line-height:1.15;}
+  .hero .lead{margin-top:22px;font-size:18px;line-height:2;}
+  .hero figure img{width:100%;height:auto;display:block;}
+  .hero figcaption{font-size:12px;color:var(--sub);margin-top:8px;letter-spacing:.08em;}
+
+  /* セクション共通 */
+  section{padding:52px 0;border-top:1px solid var(--line);}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px;}
+  .sec-head h2{font-size:26px;letter-spacing:.1em;}
+  .sec-head .en{font-size:12px;letter-spacing:.3em;color:var(--sub);}
+
+  /* 活動の記録（台帳） */
+  .ledger{list-style:none;}
+  .ledger li{display:grid;grid-template-columns:110px 120px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .ledger .date{font-size:13px;color:var(--sub);letter-spacing:.06em;white-space:nowrap;}
+  .ledger .tag{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--accent);}
+  .ledger .body{font-size:15px;}
+  .ledger .body a{border-bottom:1px solid var(--ink);}
+  .ledger .body a:hover{border-bottom-color:var(--accent);}
+
+  /* セミナー */
+  .event{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:baseline;}
+  .event .when{font-size:20px;font-weight:700;letter-spacing:.05em;}
+  .event .when small{display:block;font-size:12px;color:var(--sub);font-weight:400;letter-spacing:.14em;margin-top:4px;}
+  .event .what{font-size:16px;}
+
+  /* 書籍 */
+  .book{display:grid;grid-template-columns:1fr;gap:6px;}
+  .book .title{font-size:22px;font-weight:700;letter-spacing:.04em;}
+  .book .meta{font-size:14px;color:var(--sub);}
+
+  /* プロフィール */
+  .profile-grid{display:grid;grid-template-columns:300px 1fr;gap:48px;}
+  .profile-grid figure img{width:100%;height:auto;display:block;}
+  .profile-grid figcaption{font-size:12px;color:var(--sub);margin-top:8px;}
+  .profile p{font-size:15px;margin-bottom:18px;}
+  .roles{list-style:none;margin-top:26px;border-top:1px solid var(--line);}
+  .roles li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .roles .k{color:var(--sub);letter-spacing:.1em;font-size:12px;padding-top:3px;}
+
+  /* 窓口 */
+  .contact-box{border:1px solid var(--ink);padding:34px 36px;}
+  .contact-box p{font-size:15px;margin-bottom:18px;}
+  .contact-box .btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 34px;font-size:14px;letter-spacing:.16em;font-weight:600;}
+  .contact-box .btn:hover{background:var(--accent);color:#fff;}
+
+  footer{border-top:1px solid var(--ink);padding:30px 0 44px;margin-top:8px;}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:baseline;}
+  .foot .links{display:flex;gap:22px;}
+  .foot a{font-size:12px;letter-spacing:.16em;font-weight:600;}
+  .foot .copy{font-size:12px;color:var(--sub);}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding:40px 0;}
+    .hero h1{font-size:44px;}
+    .ledger li{grid-template-columns:1fr;gap:4px;}
+    .event{grid-template-columns:1fr;gap:6px;}
+    .profile-grid{grid-template-columns:1fr;}
+    .contact-box{padding:26px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap masthead">
+    <div class="brand">藤井俊行<small>OFFICIAL SITE</small></div>
+    <nav>
+      <a href="#activity">ACTIVITY</a>
+      <a href="#seminar">SEMINAR</a>
+      <a href="#books">BOOKS</a>
+      <a href="#profile">PROFILE</a>
+      <a href="#contact">CONTACT</a>
+      <a href="https://note.com/agent_commerce" target="_blank" rel="noopener">note</a>
+      <a href="https://www.linkedin.com/in/reiclam/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ヒーロー -->
+  <div class="hero">
+    <div>
+      <div class="role">エージェントコマース研究家</div>
+      <h1>藤井俊行</h1>
+      <p class="lead">AIに買い物を頼む時代を、毎日自分で試して、記録している。</p>
+    </div>
+    <figure>
+      <img src="assets/fujii_bust.jpg" alt="藤井俊行">
+      <figcaption>藤井俊行（ふじい・としゆき）</figcaption>
+    </figure>
+  </div>
+
+  <!-- 活動の記録 -->
+  <section id="activity">
+    <div class="sec-head"><h2>活動の記録</h2><span class="en">ACTIVITY</span></div>
+    <ul class="ledger">
+      <li>
+        <span class="date">連載中</span>
+        <span class="tag">連載</span>
+        <span class="body">note連載「AIに買わせてみた。」——AIに買い物を頼ませた実験の記録を、毎日公開している。<a href="https://note.com/agent_commerce" target="_blank" rel="noopener">noteを読む</a></span>
+      </li>
+      <li>
+        <span class="date">2026年12月</span>
+        <span class="tag">実測</span>
+        <span class="body">AIの買い物回答60件を公式情報と照合する実験を行い、結果を公開した。AIの答えと公式出典を突き合わせる「AI照合」の実測記録。<a href="https://reiclam.com/aio/poisoning.html" target="_blank" rel="noopener">特集ページ</a></span>
+      </li>
+      <li>
+        <span class="date">継続中</span>
+        <span class="tag">研究</span>
+        <span class="body">エージェントコマース（AIが買い物を代行する仕組み）の研究。買う側の立場から、AIの回答の正しさと、買う人が確かめるべきことを記録し続けている。<a href="https://reiclam.com/aio/" target="_blank" rel="noopener">AI照合の記録</a></span>
+      </li>
+      <li>
+        <span class="date">継続中</span>
+        <span class="tag">発信</span>
+        <span class="body">研究の記録と見解を、noteとLinkedInで発信している。<a href="https://www.linkedin.com/in/reiclam/" target="_blank" rel="noopener">LinkedIn</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- セミナー・イベント -->
+  <section id="seminar">
+    <div class="sec-head"><h2>セミナー・イベント</h2><span class="en">SEMINAR・EVENT</span></div>
+    <div class="event">
+      <div class="when">2027年1月9日<small>東海大学</small></div>
+      <div class="what">講演「エージェントコマース時代への備え」——AIに買い物を頼んで転んだ実話と、AIの回答を公式情報と照合した実測をもとに、これからの買い物で何が起きるのかを話します。</div>
+    </div>
+  </section>
+
+  <!-- 書籍・出版物 -->
+  <section id="books">
+    <div class="sec-head"><h2>書籍・出版物</h2><span class="en">BOOKS</span></div>
+    <div class="book">
+      <div class="title">『年商5億円を稼ぐネットショップの作り方』</div>
+      <div class="meta">日本経済新聞出版社／2007年刊行／Amazon総合ランキング1位</div>
+    </div>
+  </section>
+
+  <!-- プロフィール -->
+  <section id="profile">
+    <div class="sec-head"><h2>プロフィール</h2><span class="en">PROFILE</span></div>
+    <div class="profile-grid">
+      <figure>
+        <img src="assets/fujii_full.jpg" alt="藤井俊行">
+        <figcaption>藤井俊行</figcaption>
+      </figure>
+      <div class="profile">
+        <p>藤井俊行は、上場企業に44年間勤務し、取締役副社長として経営に携わってきました（2026年12月18日退任）。担当したEC事業では楽天市場の店舗を立ち上げ、一時4億円を超える規模まで成長させました。収益構造改革では商品別・取引別の採算を見える化し、残すものとやめるものを数字で決める進め方で、営業利益率を3.1％から7.0％へ改善しています（2026年9月期決算短信）。2007年には『年商5億円を稼ぐネットショップの作り方』（日本経済新聞出版社）を刊行し、Amazon総合ランキング1位となりました。</p>
+        <p>2015年に設立したレイクラム合同会社では、AIを「社員」として組織化する経営を実践しています。AI社員が構築した専門メディアは1,018サイトに達し、制作担当とは別の担当による全数監査を通過したものだけを公開する運営を続けています。この実践から生まれたのが、新規事業の仮説を市場で小さく検証し、実測で継続・修正・撤退を判断する「事業仮説市場テスト」という手法です。</p>
+        <p>現在は、エージェントコマース研究家として、AIに買い物を頼ませる実験と、AIの回答を公式情報と照合する実測を続け、その記録を公開しています。買う側の立場から、AI時代の買い物で何が起きているのかを確かめ続けることが、研究の中心です。</p>
+        <p>2027年1月1日付で、株式会社アミファ特別顧問とECXグループ経営アドバイザーに就任します。顧問としては、上場企業経営・EC事業開発・利益改善の経験に、市場検証の仕組みを組み合わせて支援します。経験談を語るのではなく、顧問先の経営陣と社員が自ら仮説を立て、検証し、判断できる状態を残すことを成果とします。</p>
+        <ul class="roles">
+          <li><span class="k">肩書き</span><span>エージェントコマース研究家</span></li>
+          <li><span class="k">現在の役割</span><span>レイクラム合同会社 代表</span></li>
+          <li><span class="k">専門</span><span>エージェントコマース／AIと買い物／EC事業開発／利益改善</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相談窓口 -->
+  <section id="contact">
+    <div class="sec-head"><h2>出演・講演のご相談</h2><span class="en">CONTACT</span></div>
+    <div class="contact-box">
+      <p>テレビ・メディアへの出演、取材、講演・登壇のご相談は、レイクラム合同会社のお問い合わせ窓口で受け付けています。媒体名・企画の概要と、ご希望の時期を添えてお送りください。</p>
+      <a class="btn" href="https://www.reiclam.com/pages/contact" target="_blank" rel="noopener">レイクラムのお問い合わせへ（取材・講演のご依頼）</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="links">
+      <a href="https://www.reiclam.com" target="_blank" rel="noopener">レイクラム合同会社</a>
+      <a href="https://note.com/agent_commerce" target="_blank" rel="noopener">note</a>
+      <a href="https://www.linkedin.com/in/reiclam/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="copy">© 藤井俊行</div>
+  </div>
+</footer>
+
+</body>
+</html>
