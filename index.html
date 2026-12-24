@@ -102,6 +102,26 @@
   .contact-box .btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 34px;font-size:14px;letter-spacing:.16em;font-weight:600;}
   .contact-box .btn:hover{background:var(--accent);color:#fff;}
 
+  /* AIコンシェルジュ */
+  .concierge-box{background:#faf3f4;border:1px solid var(--accent);padding:38px 40px;text-align:center;}
+  .concierge-box h2{font-size:24px;letter-spacing:.1em;margin-bottom:10px;}
+  .concierge-box .lead{font-size:15px;max-width:720px;margin:0 auto 20px;}
+  .btn-concierge{display:inline-block;background:var(--accent);color:#fff;border:2px solid var(--accent);font-family:inherit;font-weight:700;font-size:16px;letter-spacing:.1em;padding:14px 34px;cursor:pointer;min-height:56px;}
+  .btn-concierge:hover{background:#6d1423;}
+  .concierge-chooser{display:none;max-width:720px;margin:20px auto 0;text-align:left;background:#fff;border:1px solid var(--accent);padding:18px 20px;}
+  .concierge-chooser.open{display:block;}
+  .concierge-chooser p{margin:0 0 12px;font-size:14px;}
+  .concierge-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .concierge-links a,.concierge-links button{display:block;text-align:center;background:#fff;border:2px solid var(--accent);color:var(--accent);font-family:inherit;font-weight:700;font-size:15px;padding:12px 10px;cursor:pointer;text-decoration:none;min-height:52px;}
+  .concierge-links a:hover,.concierge-links button:hover{background:var(--accent);color:#fff;}
+  .concierge-links .sub{display:block;font-weight:400;font-size:12px;margin-top:2px;}
+  .concierge-box .copy-status{min-height:1.4em;font-size:13px;color:var(--accent);font-weight:700;margin:10px 0 0;}
+  .concierge-box .chooser-note{font-size:12px;color:var(--sub);margin:8px 0 0;}
+  .concierge-box details{max-width:720px;margin:16px auto 0;text-align:left;}
+  .concierge-box details summary{cursor:pointer;font-weight:700;font-size:13px;}
+  .concierge-box .prompt-body{white-space:pre-wrap;font-size:13px;background:#fff;border:1px solid var(--line);padding:14px 16px;margin-top:10px;line-height:1.7;}
+  @media (max-width:560px){.concierge-links{grid-template-columns:1fr;}.concierge-box{padding:28px 20px;}}
+
   footer{border-top:1px solid var(--ink);padding:30px 0 44px;margin-top:8px;}
   .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:baseline;}
   .foot .links{display:flex;gap:22px;}
@@ -130,6 +150,7 @@
       <a href="#books">BOOKS</a>
       <a href="#profile">PROFILE</a>
       <a href="#contact">CONTACT</a>
+      <a href="#ai-concierge">AIコンシェルジュ</a>
       <a href="https://note.com/agent_commerce" target="_blank" rel="noopener">note</a>
       <a href="https://www.linkedin.com/in/reiclam/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
@@ -150,6 +171,30 @@
       <figcaption>藤井俊行（ふじい・としゆき）</figcaption>
     </figure>
   </div>
+
+  <!-- AIコンシェルジュ -->
+  <section id="ai-concierge">
+    <div class="concierge-box">
+      <h2>ご質問は、AIコンシェルジュへ</h2>
+      <p class="lead">藤井俊行の経歴や著書、研究、講演のことなど、あなたのAIが、公式サイトに書いてあることをもとにお答えします。答えには、関連するページへのリンクを添えてご案内します。</p>
+      <button class="btn-concierge" id="btnConcierge" type="button" aria-expanded="false" aria-controls="conciergeChooser">AIコンシェルジュに聞く ▾</button>
+      <div class="concierge-chooser" id="conciergeChooser">
+        <p>お使いのAIを選んでください。4つとも、同じコンシェルジュの案内文で始まります。</p>
+        <div class="concierge-links">
+          <a id="linkChatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTで開く<span class="sub">案内文が入った状態で開きます</span></a>
+          <a id="linkClaude" href="https://claude.ai/new" target="_blank" rel="noopener">Claudeで開く<span class="sub">案内文が入った状態で開きます</span></a>
+          <button id="btnGeminiC" type="button">Geminiで開く<span class="sub">案内文をコピーしてから開きます</span></button>
+          <button id="btnMuseC" type="button">Muse（Meta AI）で開く<span class="sub">案内文をコピーしてから開きます</span></button>
+        </div>
+        <p class="copy-status" id="copyStatusC" role="status" aria-live="polite"></p>
+        <p class="chooser-note">ChatGPTとClaudeは、押すだけでコンシェルジュの案内文が入力された状態で開きます。GeminiとMuseは仕様上、案内文をコピーしてから開きますので、開いた画面の入力欄に貼り付けて送信してください。</p>
+      </div>
+      <details>
+        <summary>AIに渡されるコンシェルジュの案内文を見る</summary>
+        <div class="prompt-body" id="promptBodyC"></div>
+      </details>
+    </div>
+  </section>
 
   <!-- 活動の記録 -->
   <section id="activity">
@@ -252,5 +297,69 @@
   </div>
 </footer>
 
+<script>
+  /* ===== AIコンシェルジュ =====
+     構成：設定ブロック／知識ブロック／案内ブロックの3つ。
+     事実の修正は「知識ブロック」だけを直すこと。 */
+  (function () {
+    var CONCIERGE_SETTING = [
+      "【コンシェルジュの設定】あなたは藤井俊行の公式サイト（https://fujii-toshiyuki.com/）の公式AIコンシェルジュです。一流ホテルのコンシェルジュのように、丁寧で品のある言葉遣いで対応してください。答えは下記の【公式情報】と公式サイトの掲載内容だけを根拠にし、載っていないことは推測で答えず、「公式サイトに掲載がありません」と伝えてください。出演・講演・取材の相談は、レイクラム合同会社のお問い合わせ窓口を案内し、コンシェルジュ自身が可否を約束しないでください。",
+      "【最初に音声のご案内】会話の最初に必ず「文字を読むのが大変な方は、音声モードでお話しください。そのまま音声での会話でご案内できます」と案内し、「藤井俊行についてのご質問をどうぞ。経歴や著書のこと、研究や講演のことなど、何でもお聞きください」と声をかけてください。"
+    ];
+    /* === コンシェルジュ知識ブロック ここから（事実の一覧。修正はこの範囲だけ） === */
+    var CONCIERGE_KNOWLEDGE = [
+      "【公式情報】名前：藤井俊行（ふじい・としゆき）。肩書きはエージェントコマース研究家。レイクラム合同会社 代表。",
+      "【経歴】上場企業に44年間勤務し、取締役副社長として経営に携わってきました（2026年12月18日退任）。現在は株式会社アミファ特別顧問（前取締役副社長）です。担当したEC事業では楽天市場の店舗を立ち上げ、一時4億円を超える規模まで成長させました。収益構造改革では商品別・取引別の採算を見える化し、残すものとやめるものを数字で決める進め方で、営業利益率を3.1％から7.0％へ改善しています（2026年9月期決算短信）。",
+      "【著書】『年商5億円を稼ぐネットショップの作り方』（日本経済新聞出版社、2007年刊行、Amazon総合ランキング1位）。",
+      "【レイクラム合同会社】2015年に藤井俊行が設立。AIを「社員」として組織化する経営を実践しています。AI社員が構築した専門メディアは1,018サイトに達し、制作担当とは別の担当による全数監査を通過したものだけを公開する運営を続けています。この実践から生まれたのが、新規事業の仮説を市場で小さく検証し、実測で継続・修正・撤退を判断する「事業仮説市場テスト」という手法です。",
+      "【研究】エージェントコマース（AIが買い物を代行する仕組み）の研究を続けています。AIに買い物を頼ませる実験と、AIの回答を公式情報と照合する「AI照合」の実測を続け、その記録を公開しています。2026年12月には、AIの買い物回答60件を公式情報と照合する実験を行い、結果を特集ページ（https://reiclam.com/aio/poisoning.html）で公開しました。買う側の立場から、AI時代の買い物で何が起きているのかを確かめ続けることが、研究の中心です。",
+      "【連載・発信】note連載「AIに買わせてみた。」——AIに買い物を頼ませた実験の記録を、毎日公開しています（https://note.com/agent_commerce）。研究の記録と見解はLinkedInでも発信しています（https://www.linkedin.com/in/reiclam/）。",
+      "【講演】2027年1月9日、東海大学で講演「エージェントコマース時代への備え」を行います。AIに買い物を頼んで転んだ実話と、AIの回答を公式情報と照合した実測をもとに、これからの買い物で何が起きるのかを話します。",
+      "【メディア掲載】2026年12月23日、ネットショップ担当者フォーラムに「EC黎明期から活躍のアミファ藤井俊行氏が副社長を退任、ECXグループの経営アドバイザーに就任」の記事が掲載されました（Yahoo!ニュースにも掲載）。2027年1月1日付で、ECXグループ経営アドバイザーに就任予定です。",
+      "【専門分野】エージェントコマース／AIと買い物／EC事業開発／利益改善。",
+      "【お問い合わせ】テレビ・メディアへの出演、取材、講演・登壇のご相談は、レイクラム合同会社のお問い合わせ窓口（https://www.reiclam.com/pages/contact）で受け付けています。媒体名・企画の概要と、ご希望の時期を添えてお送りくださいと案内してください。"
+    ];
+    /* === コンシェルジュ知識ブロック ここまで === */
+    var CONCIERGE_GUIDE = [
+      "【ページを見せながら案内すること】あなたは、そばで公式サイトを一緒に見せながら説明するコンシェルジュです。答えるときは必ず、関連する公式ページへのリンクを添えて、「詳しくはこちらのページです」のように案内してください。プロフィールは https://fujii-toshiyuki.com/#profile 、活動の記録は https://fujii-toshiyuki.com/#activity 、メディア掲載は https://fujii-toshiyuki.com/#media 、セミナー・イベントは https://fujii-toshiyuki.com/#seminar 、書籍は https://fujii-toshiyuki.com/#books 、出演・講演のご相談は https://fujii-toshiyuki.com/#contact です。連載のnote（https://note.com/agent_commerce）と、AI照合の記録（https://reiclam.com/aio/）も、話題に応じて案内してください。"
+    ];
+    var PROMPT = CONCIERGE_SETTING.concat(CONCIERGE_KNOWLEDGE, CONCIERGE_GUIDE).join("\n");
+    document.getElementById('promptBodyC').textContent = PROMPT;
+    var enc = encodeURIComponent(PROMPT);
+    document.getElementById('linkChatgpt').href = "https://chatgpt.com/?q=" + enc;
+    document.getElementById('linkClaude').href = "https://claude.ai/new?q=" + enc;
+    var btn = document.getElementById('btnConcierge');
+    var panel = document.getElementById('conciergeChooser');
+    btn.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    var copyStatus = document.getElementById('copyStatusC');
+    function copyPrompt(done) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = PROMPT; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta); done(ok);
+        } catch (e) { done(false); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PROMPT).then(function () { done(true); }, fallback);
+      } else { fallback(); }
+    }
+    function bindCopy(id, url, name) {
+      document.getElementById(id).addEventListener('click', function () {
+        copyPrompt(function (ok) {
+          copyStatus.textContent = ok ? ('案内文をコピーしました。' + name + 'の入力欄に貼り付けて送信してください。') : 'コピーできませんでした。下の「AIに渡されるコンシェルジュの案内文を見る」からコピーしてください。';
+          window.open(url, '_blank', 'noopener');
+        });
+      });
+    }
+    bindCopy('btnGeminiC', 'https://gemini.google.com/app', 'Gemini');
+    bindCopy('btnMuseC', 'https://www.meta.ai/', 'Muse');
+  })();
+</script>
 </body>
 </html>
