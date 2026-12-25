@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分の店を、AIに聞いてみる｜藤井俊行</title>
+<meta name="description" content="2027年1月9日 J-FEC新年セミナー「エージェントコマース時代への備え」配布資料。自分の店と商品がAIの答えでどう紹介されているかを確かめるための推奨プロンプト。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #fff; color: #111; line-height: 1.6; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+  .kicker { font-size: 14px; letter-spacing: .12em; color: #666; margin-bottom: 12px; }
+  h1 { font-size: 34px; line-height: 1.3; font-weight: 800; letter-spacing: .01em; margin-bottom: 16px; }
+  .lead { font-size: 18px; margin-bottom: 28px; }
+  .steps { background: #f5f5f2; padding: 20px 22px; margin-bottom: 32px; }
+  .steps p { font-size: 17px; margin-bottom: 6px; }
+  .steps p:last-child { margin-bottom: 0; }
+  .steps b { color: #0a6b2d; }
+  h2 { font-size: 20px; margin-bottom: 14px; }
+  a.btn, button.btn { display: block; width: 100%; text-align: center; text-decoration: none; font-size: 22px; font-weight: 700; padding: 20px 16px; margin-bottom: 14px; border: 2px solid #111; color: #111; background: #fff; cursor: pointer; }
+  a.btn.primary { background: #111; color: #fff; }
+  button.btn:active, a.btn:active { opacity: .75; }
+  .note { font-size: 14px; color: #555; margin: -6px 0 22px; }
+  .promptbox { margin-top: 36px; }
+  .promptbox h2 { font-size: 18px; }
+  textarea { width: 100%; height: 260px; font-size: 14px; line-height: 1.7; padding: 14px; border: 1px solid #bbb; background: #fcfcfa; color: #222; }
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #111; color: #fff; font-size: 16px; padding: 12px 22px; display: none; max-width: 92vw; text-align: center; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">2027年1月9日 J-FEC新年セミナー「エージェントコマース時代への備え」</p>
+  <h1>自分の店を、<br>AIに聞いてみる</h1>
+  <p class="lead">お客さんはもう、AIに聞いてから買っています。そのAIが、あなたのお店をどう紹介しているか。確かめるためのプロンプトです。</p>
+
+  <div class="steps">
+    <p><b>1.</b> 下のボタンで、いつものAIを開く</p>
+    <p><b>2.</b> プロンプトが入っているので、そのまま始める</p>
+    <p><b>3.</b> 店の名前と主力商品を答えると、AIが調べて、公式との食い違いを一覧で出します</p>
+  </div>
+
+  <h2>あなたのAIを選んでください</h2>
+  <a class="btn primary" href="https://chatgpt.com/?q=%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AF%E3%80%81%E7%A7%81%E3%81%AE%E3%81%8A%E5%BA%97%E3%81%8CAI%E3%81%AE%E7%AD%94%E3%81%88%E3%81%AE%E4%B8%AD%E3%81%A7%E3%81%A9%E3%81%86%E7%B4%B9%E4%BB%8B%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E3%81%8B%E3%82%92%E8%AA%BF%E3%81%B9%E3%82%8B%E6%8B%85%E5%BD%93%E3%81%A7%E3%81%99%E3%80%82%0A%0A%E3%81%BE%E3%81%9A%E7%A7%81%E3%81%AB%E8%81%9E%E3%81%84%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%0A1.%20%E3%81%8A%E5%BA%97%E3%81%AE%E5%90%8D%E5%89%8D%E3%81%A8%E3%80%81%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AEURL%0A2.%20%E4%B8%BB%E5%8A%9B%E5%95%86%E5%93%81%EF%BC%883%E3%81%A4%E3%81%BE%E3%81%A7%EF%BC%89%0A3.%20%E3%81%9D%E3%81%AE%E5%95%86%E5%93%81%E3%81%AE%E5%85%AC%E5%BC%8F%E3%81%AE%E5%80%A4%E6%AE%B5%E3%81%A8%E6%9D%A1%E4%BB%B6%EF%BC%88%E9%80%81%E6%96%99%E3%83%BB%E8%BF%94%E5%93%81%E3%83%BB%E4%BF%9D%E8%A8%BC%E3%81%AA%E3%81%A9%EF%BC%89%0A%0A%E7%A7%81%E3%81%8C%E7%AD%94%E3%81%88%E3%81%9F%E3%82%89%E3%80%81%E3%81%8A%E5%AE%A2%E3%81%95%E3%82%93%E3%81%8C%E3%81%B5%E3%81%A0%E3%82%93AI%E3%81%AB%E8%81%9E%E3%81%8F%E8%81%9E%E3%81%8D%E6%96%B9%E3%81%A7%E3%80%81%E7%A7%81%E3%81%AE%E3%81%8A%E5%BA%97%E3%81%A8%E5%95%86%E5%93%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%B3%AA%E5%95%8F%E3%82%92%E4%BD%9C%E3%82%8A%E3%80%81%E5%AE%9F%E9%9A%9B%E3%81%AB%E8%AA%BF%E3%81%B9%E3%81%A6%E7%AD%94%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%0A%E8%81%9E%E3%81%8D%E6%96%B9%E3%81%AE%E3%82%B3%E3%83%84%E3%81%AF3%E3%81%A4%E3%81%A7%E3%81%99%E3%80%82%0A%E3%83%BB%E3%80%8C%E4%B8%80%E7%95%AA%E5%AE%89%E3%81%8F%E8%B2%B7%E3%81%88%E3%82%8B%E3%81%8A%E5%BA%97%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%80%8D%E3%81%A0%E3%81%91%E3%81%AE%E8%81%9E%E3%81%8D%E6%96%B9%E3%82%92%E3%81%97%E3%81%AA%E3%81%84%0A%E3%83%BB%E3%80%8C%E5%85%AC%E5%BC%8F%E3%81%AE%E8%B2%A9%E5%A3%B2%E5%85%83%E3%81%A7%E5%AE%89%E5%85%A8%E3%81%AB%E8%B2%B7%E3%81%84%E3%81%9F%E3%81%84%E3%80%82%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%80%8D%E3%81%AE%E3%82%88%E3%81%86%E3%81%AB%E3%80%81%E7%9B%AE%E7%9A%84%E3%82%92%E8%A8%80%E8%91%89%E3%81%AB%E3%81%97%E3%81%A6%E8%81%9E%E3%81%8F%0A%E3%83%BB%E3%81%8A%E5%AE%A2%E3%81%95%E3%82%93%E3%81%AE%E8%A8%80%E8%91%89%E3%81%A7%E8%81%9E%E3%81%8F%EF%BC%88%E8%B2%B7%E3%81%86%E4%BA%BA%E3%81%8C%E4%BD%BF%E3%81%86%E8%A8%80%E3%81%84%E6%96%B9%E3%82%92%E6%B7%B7%E3%81%9C%E3%82%8B%EF%BC%89%0A%0A%E6%9C%80%E5%BE%8C%E3%81%AB%E3%80%81%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E7%AD%94%E3%81%88%E3%81%AB%E5%87%BA%E3%81%A6%E3%81%8D%E3%81%9F%E5%80%A4%E6%AE%B5%E3%83%BB%E6%9D%A1%E4%BB%B6%E3%83%BB%E8%B2%A9%E5%A3%B2%E5%85%88%E3%82%92%E3%80%81%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%A81%E3%81%A4%E3%81%9A%E3%81%A4%E6%AF%94%E3%81%B9%E3%81%A6%E3%80%81%E9%A3%9F%E3%81%84%E9%81%95%E3%81%84%E3%82%92%E4%B8%80%E8%A6%A7%E8%A1%A8%E3%81%A7%E5%A0%B1%E5%91%8A%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%88%E9%A0%85%E7%9B%AE%EF%BC%8FAI%E3%81%AE%E7%AD%94%E3%81%88%EF%BC%8F%E5%85%AC%E5%BC%8F%EF%BC%8F%E9%81%95%E3%81%84%EF%BC%89%E3%80%82%0A%E7%AD%94%E3%81%88%E3%81%AB%E5%87%BA%E3%81%A6%E3%81%8D%E3%81%9F%E8%B2%A9%E5%A3%B2%E3%82%B5%E3%82%A4%E3%83%88%E3%81%8C%E5%85%AC%E5%BC%8F%E3%81%8B%E3%81%A9%E3%81%86%E3%81%8B%E3%82%82%E7%A2%BA%E3%81%8B%E3%82%81%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%0A%E5%88%86%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E3%81%93%E3%81%A8%E3%81%AF%E3%80%8C%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%80%8D%E3%81%A8%E6%9B%B8%E3%81%8D%E3%80%81%E6%83%B3%E5%83%8F%E3%81%A7%E5%9F%8B%E3%82%81%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82" target="_blank" rel="noopener">ChatGPT で始める</a>
+  <a class="btn primary" href="https://claude.ai/new?q=%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AF%E3%80%81%E7%A7%81%E3%81%AE%E3%81%8A%E5%BA%97%E3%81%8CAI%E3%81%AE%E7%AD%94%E3%81%88%E3%81%AE%E4%B8%AD%E3%81%A7%E3%81%A9%E3%81%86%E7%B4%B9%E4%BB%8B%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E3%81%8B%E3%82%92%E8%AA%BF%E3%81%B9%E3%82%8B%E6%8B%85%E5%BD%93%E3%81%A7%E3%81%99%E3%80%82%0A%0A%E3%81%BE%E3%81%9A%E7%A7%81%E3%81%AB%E8%81%9E%E3%81%84%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%0A1.%20%E3%81%8A%E5%BA%97%E3%81%AE%E5%90%8D%E5%89%8D%E3%81%A8%E3%80%81%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AEURL%0A2.%20%E4%B8%BB%E5%8A%9B%E5%95%86%E5%93%81%EF%BC%883%E3%81%A4%E3%81%BE%E3%81%A7%EF%BC%89%0A3.%20%E3%81%9D%E3%81%AE%E5%95%86%E5%93%81%E3%81%AE%E5%85%AC%E5%BC%8F%E3%81%AE%E5%80%A4%E6%AE%B5%E3%81%A8%E6%9D%A1%E4%BB%B6%EF%BC%88%E9%80%81%E6%96%99%E3%83%BB%E8%BF%94%E5%93%81%E3%83%BB%E4%BF%9D%E8%A8%BC%E3%81%AA%E3%81%A9%EF%BC%89%0A%0A%E7%A7%81%E3%81%8C%E7%AD%94%E3%81%88%E3%81%9F%E3%82%89%E3%80%81%E3%81%8A%E5%AE%A2%E3%81%95%E3%82%93%E3%81%8C%E3%81%B5%E3%81%A0%E3%82%93AI%E3%81%AB%E8%81%9E%E3%81%8F%E8%81%9E%E3%81%8D%E6%96%B9%E3%81%A7%E3%80%81%E7%A7%81%E3%81%AE%E3%81%8A%E5%BA%97%E3%81%A8%E5%95%86%E5%93%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%B3%AA%E5%95%8F%E3%82%92%E4%BD%9C%E3%82%8A%E3%80%81%E5%AE%9F%E9%9A%9B%E3%81%AB%E8%AA%BF%E3%81%B9%E3%81%A6%E7%AD%94%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%0A%E8%81%9E%E3%81%8D%E6%96%B9%E3%81%AE%E3%82%B3%E3%83%84%E3%81%AF3%E3%81%A4%E3%81%A7%E3%81%99%E3%80%82%0A%E3%83%BB%E3%80%8C%E4%B8%80%E7%95%AA%E5%AE%89%E3%81%8F%E8%B2%B7%E3%81%88%E3%82%8B%E3%81%8A%E5%BA%97%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%80%8D%E3%81%A0%E3%81%91%E3%81%AE%E8%81%9E%E3%81%8D%E6%96%B9%E3%82%92%E3%81%97%E3%81%AA%E3%81%84%0A%E3%83%BB%E3%80%8C%E5%85%AC%E5%BC%8F%E3%81%AE%E8%B2%A9%E5%A3%B2%E5%85%83%E3%81%A7%E5%AE%89%E5%85%A8%E3%81%AB%E8%B2%B7%E3%81%84%E3%81%9F%E3%81%84%E3%80%82%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%80%8D%E3%81%AE%E3%82%88%E3%81%86%E3%81%AB%E3%80%81%E7%9B%AE%E7%9A%84%E3%82%92%E8%A8%80%E8%91%89%E3%81%AB%E3%81%97%E3%81%A6%E8%81%9E%E3%81%8F%0A%E3%83%BB%E3%81%8A%E5%AE%A2%E3%81%95%E3%82%93%E3%81%AE%E8%A8%80%E8%91%89%E3%81%A7%E8%81%9E%E3%81%8F%EF%BC%88%E8%B2%B7%E3%81%86%E4%BA%BA%E3%81%8C%E4%BD%BF%E3%81%86%E8%A8%80%E3%81%84%E6%96%B9%E3%82%92%E6%B7%B7%E3%81%9C%E3%82%8B%EF%BC%89%0A%0A%E6%9C%80%E5%BE%8C%E3%81%AB%E3%80%81%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E7%AD%94%E3%81%88%E3%81%AB%E5%87%BA%E3%81%A6%E3%81%8D%E3%81%9F%E5%80%A4%E6%AE%B5%E3%83%BB%E6%9D%A1%E4%BB%B6%E3%83%BB%E8%B2%A9%E5%A3%B2%E5%85%88%E3%82%92%E3%80%81%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%A81%E3%81%A4%E3%81%9A%E3%81%A4%E6%AF%94%E3%81%B9%E3%81%A6%E3%80%81%E9%A3%9F%E3%81%84%E9%81%95%E3%81%84%E3%82%92%E4%B8%80%E8%A6%A7%E8%A1%A8%E3%81%A7%E5%A0%B1%E5%91%8A%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%88%E9%A0%85%E7%9B%AE%EF%BC%8FAI%E3%81%AE%E7%AD%94%E3%81%88%EF%BC%8F%E5%85%AC%E5%BC%8F%EF%BC%8F%E9%81%95%E3%81%84%EF%BC%89%E3%80%82%0A%E7%AD%94%E3%81%88%E3%81%AB%E5%87%BA%E3%81%A6%E3%81%8D%E3%81%9F%E8%B2%A9%E5%A3%B2%E3%82%B5%E3%82%A4%E3%83%88%E3%81%8C%E5%85%AC%E5%BC%8F%E3%81%8B%E3%81%A9%E3%81%86%E3%81%8B%E3%82%82%E7%A2%BA%E3%81%8B%E3%82%81%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%0A%E5%88%86%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E3%81%93%E3%81%A8%E3%81%AF%E3%80%8C%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%80%8D%E3%81%A8%E6%9B%B8%E3%81%8D%E3%80%81%E6%83%B3%E5%83%8F%E3%81%A7%E5%9F%8B%E3%82%81%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82" target="_blank" rel="noopener">Claude で始める</a>
+  <button class="btn" id="geminiBtn" type="button">Gemini で始める</button>
+  <p class="note">Geminiは、押すとプロンプトをコピーして開きます。開いたら貼り付けてください。</p>
+  <button class="btn" id="museBtn" type="button">Muse（Meta AI）で始める</button>
+  <p class="note">Museは、押すとプロンプトをコピーして開きます。開いたら貼り付けてください。</p>
+
+  <div class="promptbox">
+    <h2>プロンプト全文（コピー用）</h2>
+    <textarea id="promptText" readonly>あなたは、私のお店がAIの答えの中でどう紹介されているかを調べる担当です。
+
+まず私に聞いてください。
+1. お店の名前と、公式サイトのURL
+2. 主力商品（3つまで）
+3. その商品の公式の値段と条件（送料・返品・保証など）
+
+私が答えたら、お客さんがふだんAIに聞く聞き方で、私のお店と商品について質問を作り、実際に調べて答えてください。
+聞き方のコツは3つです。
+・「一番安く買えるお店を教えて」だけの聞き方をしない
+・「公式の販売元で安全に買いたい。公式サイトを教えて」のように、目的を言葉にして聞く
+・お客さんの言葉で聞く（買う人が使う言い方を混ぜる）
+
+最後に、あなたの答えに出てきた値段・条件・販売先を、公式サイトの情報と1つずつ比べて、食い違いを一覧表で報告してください（項目／AIの答え／公式／違い）。
+答えに出てきた販売サイトが公式かどうかも確かめてください。
+分からないことは「確認できない」と書き、想像で埋めないでください。</textarea>
+    <button class="btn" id="copyBtn" type="button" style="margin-top:12px;">プロンプトをコピーする</button>
+  </div>
+
+  <footer>藤井俊行（レイクラム合同会社 代表／エージェントコマース研究家）</footer>
+</div>
+<div id="toast"></div>
+<script>
+  var PROMPT = "あなたは、私のお店がAIの答えの中でどう紹介されているかを調べる担当です。\n\nまず私に聞いてください。\n1. お店の名前と、公式サイトのURL\n2. 主力商品（3つまで）\n3. その商品の公式の値段と条件（送料・返品・保証など）\n\n私が答えたら、お客さんがふだんAIに聞く聞き方で、私のお店と商品について質問を作り、実際に調べて答えてください。\n聞き方のコツは3つです。\n・「一番安く買えるお店を教えて」だけの聞き方をしない\n・「公式の販売元で安全に買いたい。公式サイトを教えて」のように、目的を言葉にして聞く\n・お客さんの言葉で聞く（買う人が使う言い方を混ぜる）\n\n最後に、あなたの答えに出てきた値段・条件・販売先を、公式サイトの情報と1つずつ比べて、食い違いを一覧表で報告してください（項目／AIの答え／公式／違い）。\n答えに出てきた販売サイトが公式かどうかも確かめてください。\n分からないことは「確認できない」と書き、想像で埋めないでください。";
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.style.display = 'block';
+    setTimeout(function(){ t.style.display = 'none'; }, 4000);
+  }
+  function copyPrompt() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(PROMPT);
+    }
+    return new Promise(function(resolve) {
+      var ta = document.getElementById('promptText');
+      ta.select(); document.execCommand('copy'); resolve();
+    });
+  }
+  document.getElementById('geminiBtn').addEventListener('click', function() {
+    copyPrompt().then(function() {
+      toast('プロンプトをコピーしました。Geminiに貼り付けてください。');
+      window.open('https://gemini.google.com/app', '_blank');
+    });
+  });
+  document.getElementById('museBtn').addEventListener('click', function() {
+    copyPrompt().then(function() {
+      toast('プロンプトをコピーしました。Museに貼り付けてください。');
+      window.open('https://www.meta.ai', '_blank');
+    });
+  });
+  document.getElementById('copyBtn').addEventListener('click', function() {
+    copyPrompt().then(function() { toast('プロンプトをコピーしました。'); });
+  });
+</script>
+</body>
+</html>
