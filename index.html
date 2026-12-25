@@ -92,13 +92,15 @@
 
   /* 活動の記録（台帳） */
   .ledger{list-style:none;}
-  .ledger li{display:grid;grid-template-columns:110px 120px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .ledger li{display:grid;grid-template-columns:110px 190px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .ledger .tag{white-space:nowrap;}
+  .ledger .body{line-break:strict;word-break:keep-all;overflow-wrap:break-word;}
   .ledger .date{font-size:13px;color:var(--sub);letter-spacing:.06em;white-space:nowrap;}
   .ledger .tag{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--accent);}
   .ledger .body{font-size:15px;}
   .ledger .body a{border-bottom:1px solid var(--ink);}
   .ledger .body a:hover{border-bottom-color:var(--accent);}
-  .ledger-2 li{grid-template-columns:150px 1fr;}
+  .ledger-2 li{grid-template-columns:190px 1fr;}
 
   /* 研究家の土台 */
   .foundation-lead{font-size:16px;margin-bottom:8px;}
