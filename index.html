@@ -153,6 +153,13 @@
   .concierge-box .prompt-body{white-space:pre-wrap;font-size:13px;background:#fff;border:1px solid var(--line);padding:14px 16px;margin-top:10px;line-height:1.7;}
   @media (max-width:560px){.concierge-links{grid-template-columns:1fr;}.concierge-box{padding:28px 20px;}}
 
+  /* AIお買い物友達 */
+  .friend-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:720px;margin:0 auto 20px;text-align:left;}
+  .friend-roles div{background:#fff;border:1px solid var(--accent);padding:12px 14px;}
+  .friend-roles b{color:var(--accent);display:block;font-size:15px;margin-bottom:4px;letter-spacing:.06em;}
+  .friend-roles span{font-size:13px;line-height:1.6;display:block;}
+  @media (max-width:560px){.friend-roles{grid-template-columns:1fr;}}
+
   footer{border-top:1px solid var(--ink);padding:30px 0 44px;margin-top:8px;}
   .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:baseline;}
   .foot .links{display:flex;gap:22px;}
@@ -178,6 +185,7 @@
       <a href="#activity">ACTIVITY</a>
       <a href="#foundation">FOUNDATION</a>
       <a href="curation/">CURATION</a>
+      <a href="#shopping-friend">お買い物友達</a>
       <a href="#media">MEDIA</a>
       <a href="#seminar">SEMINAR</a>
       <a href="#books">BOOKS</a>
@@ -420,6 +428,36 @@
     </ul>
   </section>
 
+  <!-- AIお買い物友達 -->
+  <section id="shopping-friend">
+    <div class="concierge-box">
+      <h2>AIお買い物友達</h2>
+      <p class="lead">あなたのAIが、役を切り替えながら、一緒にお店を回る遊びです。エージェントコマース研究家・藤井俊行が、買い物の楽しさを研究する中で生まれた遊び方です。合図ひとつで、AIの役が変わります。</p>
+      <div class="friend-roles">
+        <div><b>相棒</b><span>あなたの目線で、一緒に悩んで、一緒に喜ぶ役。</span></div>
+        <div><b>参謀</b><span>感情を置いて、総額と条件と代わりになる案を、数字で並べる役。</span></div>
+        <div><b>好敵手</b><span>あえて反対して、「本当にそれでいいんですか？」と挑んでくる役。根拠は公式情報と数字だけ。</span></div>
+      </div>
+      <p class="lead">役が変わると、買い物の結末も変わります。下のボタンから、あなたのAIにこの遊び方を入れてください。開いたら、行きたいお店のページを一緒に見ながら、役の切り替えを楽しんでください。</p>
+      <button class="btn-concierge" id="btnFriend" type="button" aria-expanded="false" aria-controls="friendChooser">AIお買い物友達で遊ぶ ▾</button>
+      <div class="concierge-chooser" id="friendChooser">
+        <p>お使いのAIを選んでください。4つとも、同じ遊び方で始まります。</p>
+        <div class="concierge-links">
+          <a id="linkChatgptF" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTで開く<span class="sub">遊び方が入った状態で開きます</span></a>
+          <a id="linkClaudeF" href="https://claude.ai/new" target="_blank" rel="noopener">Claudeで開く<span class="sub">遊び方が入った状態で開きます</span></a>
+          <button id="btnGeminiF" type="button">Geminiで開く<span class="sub">遊び方をコピーしてから開きます</span></button>
+          <button id="btnMuseF" type="button">Muse（Meta AI）で開く<span class="sub">遊び方をコピーしてから開きます</span></button>
+        </div>
+        <p class="copy-status" id="copyStatusF" role="status" aria-live="polite"></p>
+        <p class="chooser-note">ChatGPTとClaudeは、押すだけで遊び方が入力された状態で開きます。GeminiとMuseは仕様上、遊び方をコピーしてから開きますので、開いた画面の入力欄に貼り付けて送信してください。</p>
+      </div>
+      <details>
+        <summary>AIに渡す文章を見る</summary>
+        <div class="prompt-body" id="promptBodyF"></div>
+      </details>
+    </div>
+  </section>
+
   <!-- メディア掲載 -->
   <section id="media">
     <div class="sec-head"><h2>メディア掲載</h2><span class="en">MEDIA</span></div>
@@ -558,6 +596,56 @@
     }
     bindCopy('btnGeminiC', 'https://gemini.google.com/app', 'Gemini');
     bindCopy('btnMuseC', 'https://www.meta.ai/', 'Muse');
+  })();
+
+  /* ===== AIお買い物友達 =====
+     娯楽事例集 仮説15「AI買い物友達」案3（役柄チェンジモード）の文面を、
+     訪問者自身のAIへ渡すための配線。方式は上のAIエージェントと同じ。 */
+  (function () {
+    var FRIEND_PROMPT = [
+      "これから一緒にお買い物に行きます。あなたは私と二人で店を回る相棒です。",
+      "私が合図したら、次の3つの役を切り替えてください。",
+      "- 相棒：私の目線で一緒に悩み、一緒に喜ぶ。「相棒」と同じテンションで",
+      "- 参謀：感情を置いて、総額・条件・代替案を数字で並べる",
+      "- 好敵手（ライバル）：あえて反対する。「本当にそれでいいんですか？」と挑んでくる。ただし根拠は公式情報と数字だけ。意地悪はしない",
+      "役を切り替えるときは役名を先に言ってください。どの役でも、お店のページはリンクで出しながら一緒に見ていきましょう。",
+      "最後の結論は私が出します。買わない結論のときは、なぜ買わなかったかを3行でまとめてください。それが今日の買い物の記録です。"
+    ].join("\n");
+    document.getElementById('promptBodyF').textContent = FRIEND_PROMPT;
+    var enc = encodeURIComponent(FRIEND_PROMPT);
+    document.getElementById('linkChatgptF').href = "https://chatgpt.com/?q=" + enc;
+    document.getElementById('linkClaudeF').href = "https://claude.ai/new?q=" + enc;
+    var btn = document.getElementById('btnFriend');
+    var panel = document.getElementById('friendChooser');
+    btn.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    var copyStatus = document.getElementById('copyStatusF');
+    function copyPrompt(done) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = FRIEND_PROMPT; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta); done(ok);
+        } catch (e) { done(false); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(FRIEND_PROMPT).then(function () { done(true); }, fallback);
+      } else { fallback(); }
+    }
+    function bindCopy(id, url, name) {
+      document.getElementById(id).addEventListener('click', function () {
+        copyPrompt(function (ok) {
+          copyStatus.textContent = ok ? ('遊び方をコピーしました。' + name + 'の入力欄に貼り付けて送信してください。') : 'コピーできませんでした。下の「AIに渡す文章を見る」からコピーしてください。';
+          window.open(url, '_blank', 'noopener');
+        });
+      });
+    }
+    bindCopy('btnGeminiF', 'https://gemini.google.com/app', 'Gemini');
+    bindCopy('btnMuseF', 'https://www.meta.ai/', 'Muse');
   })();
 </script>
 </body>
