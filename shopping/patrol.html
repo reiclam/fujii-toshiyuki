@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パトロール | AI買い物実験室</title>
+<meta name="description" content="好きな店の新商品・再入荷・値下げを、自分のAIに見張らせる。セリア・ユニクロの見回り文化が、そのまま自動になります。">
+<meta property="og:title" content="パトロール | AI買い物実験室">
+<meta property="og:description" content="好きな店の新商品・再入荷・値下げを、自分のAIに見張らせる。セリア・ユニクロの見回り文化が、そのまま自動になります。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fujii-toshiyuki.com/shopping/img/ogp.jpg">
+<meta property="og:url" content="https://fujii-toshiyuki.com/shopping/">
+<link rel="canonical" href="https://fujii-toshiyuki.com/shopping/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#1a1a1a;background:#fff;line-height:1.8}
+a{color:#1a1a1a}
+header.site{border-bottom:3px solid #1a1a1a;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.site .logo{font-weight:900;font-size:22px;letter-spacing:.02em;text-decoration:none}
+header.site .logo span{color:#E8442E}
+header.site nav a{margin-left:16px;text-decoration:none;font-size:14px;font-weight:700}
+.fv{position:relative}
+.fv img{width:100%;height:62vh;object-fit:cover;display:block}
+.fv .fv-text{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);padding:22px 20px}
+.fv h1{font-size:clamp(28px,5vw,52px);font-weight:900;line-height:1.25;letter-spacing:-.01em}
+.fv p{margin-top:8px;font-size:16px;max-width:760px}
+.mood{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-block;background:#E8442E;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;font-size:16px;border:2px solid #E8442E}
+.btn.sub{background:#fff;color:#1a1a1a;border:2px solid #1a1a1a}
+.btn.dark{background:#1a1a1a;border-color:#1a1a1a}
+section{padding:44px 20px;max-width:1080px;margin:0 auto}
+section h2{font-size:clamp(24px,3.4vw,36px);font-weight:900;line-height:1.35;margin-bottom:8px}
+section h2 .no{color:#E8442E}
+section .lead{color:#444;max-width:820px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{border:2px solid #1a1a1a;padding:18px;text-decoration:none;display:block;background:#fff}
+.card h3{font-size:19px;font-weight:900;margin-bottom:6px}
+.card p{font-size:14px;color:#444}
+.card .go{color:#E8442E;font-weight:800;font-size:14px;margin-top:8px;display:block}
+.bignum{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+.bignum .n{flex:1;min-width:220px;border-top:6px solid #E8442E;padding-top:10px}
+.bignum .n b{font-size:44px;font-weight:900;display:block;line-height:1.1}
+.bignum .n span{font-size:14px;color:#444}
+img.wide{width:100%;height:auto;display:block;margin:14px 0}
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.dict a{border:1px solid #999;padding:12px 14px;text-decoration:none;font-weight:700;font-size:15px;display:block}
+footer.site{border-top:3px solid #1a1a1a;padding:26px 20px;font-size:13px;color:#555;max-width:1080px;margin:0 auto}
+footer.site nav a{margin-right:14px;font-weight:700;color:#1a1a1a;text-decoration:none}
+article{max-width:820px;margin:0 auto;padding:36px 20px 10px}
+article h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.35;margin-bottom:18px}
+article h2{font-size:24px;font-weight:900;margin:34px 0 10px;border-left:8px solid #E8442E;padding-left:12px}
+article h3{font-size:18px;font-weight:800;margin:24px 0 8px}
+article p{margin:10px 0}
+article ul,article ol{margin:10px 0 10px 24px}
+article li{margin:5px 0}
+article table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+article th,article td{border:1px solid #999;padding:8px;vertical-align:top;text-align:left}
+article blockquote{background:#f6f6f6;border-left:6px solid #1a1a1a;padding:12px 16px;margin:12px 0}
+article hr{border:none;border-top:1px solid #ccc;margin:26px 0}
+.pagenav{max-width:820px;margin:0 auto;padding:10px 20px 44px;display:flex;gap:10px;flex-wrap:wrap}
+.tag{display:inline-block;background:#1a1a1a;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="site"><a class="logo" href="index.html">AI買い物<span>実験室</span></a><nav><a href="soudan.html">相談の型</a><a href="aeawas.html">答え合わせ</a><a href="kawanai.html">買わない判断</a><a href="tsukaiwake.html">使い分け</a><a href="takara.html">楽しさ</a><a href="jissen.html">実践の記録</a></nav></header>
+<article><span class="tag">楽しさ</span><h1>パトロール</h1><h2>好きな店を「見て回る」文化が、AIで自動になります</h2><p>100円ショップの新作チェック、衣料品店の値下げチェック。買い物好きの人には、店を見て回る楽しさがあります。パトロールは、その見回りを自分のAIに任せる使い方です。</p><h2>AIに頼めるパトロールの種類</h2><ul><li>推しグッズの再入荷</li><li>セリア・ダイソーの新商品</li><li>ユニクロ・GUの値下げ</li><li>サイズ・色の在庫復活</li><li>チケットの発売開始、限定品の抽選</li></ul><h2>頼み方の型：「何を・どこで・どうなったら知らせる」</h2><p>文例：「（商品名）について、（店の名前）のページを見張って。再入荷したら、値段と送料込みの総額と一緒に知らせて」。対象の商品、見る店、知らせる条件、頻度。この4つを言うのが型です。</p><h2>パトロールの結果の受け取り方・止め方</h2><p>知らせが来たら、その場で買うかどうかは答え合わせの手順で確かめてから決めます。見つかったらパトロールは止める、条件を変えたら言い直す。見張りは自分の指示でいつでも変えられます。</p><h2>まとめ：見張るのはAI、楽しむのは自分</h2><p>私たちも、テレビ→行列→値上げ→売り切れという兆しの観測を続けています。「見張る」という行為には、実測の蓄積が効きます。待つ判断と組み合わせれば、保留の仕組みにもなります。</p></article><div class="pagenav"><a class="btn sub" href="kawanai.html">買わない・待つ判断</a><a class="btn sub" href="tsukuru.html">作る楽しさ</a></div>
+<footer class="site">
+<nav><a href="index.html">トップ</a><a href="soudan.html">相談の型</a><a href="aeawas.html">答え合わせ</a><a href="kawanai.html">買わない判断</a><a href="tsukaiwake.html">使い分け</a><a href="takara.html">楽しさ</a><a href="jissen.html">実践の記録</a><a href="takara.html">お宝さがし</a><a href="patrol.html">パトロール</a><a href="tsukuru.html">作る楽しさ</a><a href="oshikatsu.html">推し活</a><a href="gift.html">贈り物</a><a href="kurashi.html">家族・暮らし</a><a href="asobi.html">遊び・実験</a></nav>
+<p style="margin-top:14px">AI買い物実験室は、買う人の側に立ってAIショッピングのやり方を書くサイトです。運営：レイクラム合同会社。</p>
+<p>このサイトにはアフィリエイトリンクが含まれる場合があります。リンクの有無や報酬は、判定や順位に影響しません。</p>
+<p>数字はすべて実測で、分母と観測時点を各ページに明記しています。</p>
+</footer>
+</body>
+</html>
