@@ -16,8 +16,9 @@
   }
 
   var css = [
-    "#ai-issho-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:#0b5cad;color:#fff;border:none;border-radius:0;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);font-family:inherit}",
+    "#ai-issho-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:#0b5cad;color:#fff;border:none;border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);font-family:inherit}",
     "#ai-issho-btn small{display:block;font-size:11px;font-weight:400;margin-top:2px}",
+    "@media (max-width:640px){#ai-issho-btn{right:12px;bottom:12px;padding:10px 16px;font-size:13.5px}#ai-issho-btn small{display:none}#ai-issho-panel{right:12px;bottom:64px}}",
     "#ai-issho-panel{position:fixed;right:16px;bottom:86px;z-index:9999;width:min(92vw,360px);background:#fff;color:#111;border:2px solid #0b5cad;border-radius:0;box-shadow:0 8px 30px rgba(0,0,0,.3);padding:16px;display:none;font-family:inherit}",
     "#ai-issho-panel.open{display:block}",
     "#ai-issho-panel h2{font-size:16px;margin:0 0 6px}",
