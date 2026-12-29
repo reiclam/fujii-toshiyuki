@@ -1,3 +1,6 @@
+/* GA4 (fujii-toshiyuki.com property) */
+(function(){var id='G-Y4Q4KPR0LR';var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',id);})();
+
 /* AIショッピングマガジン「AIと一緒に見る」ボタン
    買い手自身のAI（ChatGPT／Claude／Gemini／Muse）を開き、このサイトを一緒に見ながら買い物の相談をする導線。
    店員AIは登場しない2人型。案内文は kit_v3（AIエージェントに聞くボタン汎用指示書）の3ブロック構成を雑誌向けに調整。 */
