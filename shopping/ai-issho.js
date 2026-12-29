@@ -115,3 +115,30 @@
     });
   });
 })();
+
+/* --- OneSignal Web Push (AIショッピングマガジン) --- */
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+(function(){
+  var s = document.createElement('script');
+  s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: 'e2ef2480-5fc7-4ef8-bae8-765c1796af3b',
+    serviceWorkerPath: 'OneSignalSDKWorker.js',
+    notifyButton: { enable: false },
+    promptOptions: { slidedown: { prompts: [] } }
+  });
+  var btn = document.getElementById('push-subscribe');
+  if (btn) {
+    btn.addEventListener('click', async function() {
+      try {
+        await OneSignal.Slidedown.promptPush();
+      } catch (e) {
+        try { await OneSignal.Notifications.requestPermission(); } catch (e2) {}
+      }
+    });
+  }
+});
