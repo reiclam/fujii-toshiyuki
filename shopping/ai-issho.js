@@ -1,0 +1,111 @@
+/* AIショッピングマガジン「AIと一緒に見る」ボタン
+   買い手自身のAI（ChatGPT／Claude／Gemini／Muse）を開き、このサイトを一緒に見ながら買い物の相談をする導線。
+   店員AIは登場しない2人型。案内文は kit_v3（AIエージェントに聞くボタン汎用指示書）の3ブロック構成を雑誌向けに調整。 */
+(function () {
+  var SITE = "https://fujii-toshiyuki.com/shopping/";
+  function buildPrompt() {
+    var here = location.href;
+    return [
+      "【役割の設定】あなたは買い手である私のAIエージェントです。お店の店員ではありません。私の味方として、私と2人で「AIショッピングマガジン」（" + SITE + "）を外から一緒に眺めながら、私の買い物の相談に乗ってください。いま私が見ているページは " + here + " です。存在しない店員との確認や交渉を演じないでください。",
+      "【答えの根拠】答えは、このサイトの掲載内容と、商品・サービスの公式サイトだけを根拠にしてください。価格・送料・定期購入の総額・解約条件は公式ページで確認し、金額・条件・出典（公式ページのURL）を示してください。確認できないことは推測で答えず、「公式サイトでは確認できません」と伝えてください。公式に載っていない値引きを約束しないでください。",
+      "【一緒にページを見ながら進める】関連するページへのURLは、会話の最初から、タップできるハイパーリンクの形で出してください。「リンクは出せません」とは言わないでください。最初に、いま見ているページへのリンクを出して、「一緒に見ていきましょう」と声をかけてください。",
+      "【第一声】会話の最初は、次の形で始めてください。「こんにちは。AIショッピングマガジンを一緒に見ながら、買い物の相談をしましょう。知りたいことを教えてください。」続けて、「文字を読むのが大変な方は、音声モードでお話しください。そのまま音声での会話で進められます」と案内してください。",
+      "【進め方】私が買いたいものや困りごとを聞き、条件（予算、届けたい日、贈り物かどうか等）を1つずつ確認してください。買う場合も買わない場合も、判断の材料をそろえてください。全部そろったら、選んだ内容と合計金額をまとめて見せてください。私が確認して承認した後にだけ、注文に進んでください。私の承認なしに購入や申込を確定しないでください。",
+      "【締め】相談が終わったら（買った場合も買わなかった場合も）、感想を短くまとめて私に見せてください。送信はしないでください。私の名前・住所・連絡先などの個人情報は入れないでください。"
+    ].join("\n\n");
+  }
+
+  var css = [
+    "#ai-issho-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:#0b5cad;color:#fff;border:none;border-radius:0;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);font-family:inherit}",
+    "#ai-issho-btn small{display:block;font-size:11px;font-weight:400;margin-top:2px}",
+    "#ai-issho-panel{position:fixed;right:16px;bottom:86px;z-index:9999;width:min(92vw,360px);background:#fff;color:#111;border:2px solid #0b5cad;border-radius:0;box-shadow:0 8px 30px rgba(0,0,0,.3);padding:16px;display:none;font-family:inherit}",
+    "#ai-issho-panel.open{display:block}",
+    "#ai-issho-panel h2{font-size:16px;margin:0 0 6px}",
+    "#ai-issho-panel p{font-size:13px;line-height:1.6;margin:0 0 10px}",
+    "#ai-issho-panel .ai-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}",
+    "#ai-issho-panel .ai-btn{background:#0b5cad;color:#fff;border:none;border-radius:0;padding:12px 6px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}",
+    "#ai-issho-panel .copy-btn{width:100%;background:#fff;color:#0b5cad;border:2px solid #0b5cad;border-radius:0;padding:10px 6px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}",
+    "#ai-issho-panel textarea{width:100%;box-sizing:border-box;font-size:12px;line-height:1.5;margin-top:10px}",
+    "#ai-issho-panel .close-row{text-align:right;margin-top:8px}",
+    "#ai-issho-panel .close-btn{background:none;border:none;color:#0b5cad;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:underline}",
+    "#ai-issho-note{font-size:12px;color:#555;margin-top:8px;min-height:1em}"
+  ].join("");
+
+  var style = document.createElement("style");
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  var btn = document.createElement("button");
+  btn.id = "ai-issho-btn";
+  btn.type = "button";
+  btn.innerHTML = "AIと一緒に見る<small>あなたのAIと、このページを一緒に見ます</small>";
+  document.body.appendChild(btn);
+
+  var panel = document.createElement("div");
+  panel.id = "ai-issho-panel";
+  panel.innerHTML =
+    "<h2>AIと一緒に見る</h2>" +
+    "<p>あなたがふだん使っているAIを選んでください。AIショッピングマガジンの案内文入りで開きます。AIと2人でこのサイトを見ながら、買い物の相談ができます。</p>" +
+    '<div class="ai-row">' +
+    '<button type="button" class="ai-btn" data-ai="chatgpt">ChatGPT</button>' +
+    '<button type="button" class="ai-btn" data-ai="claude">Claude</button>' +
+    '<button type="button" class="ai-btn" data-ai="gemini">Gemini</button>' +
+    '<button type="button" class="ai-btn" data-ai="muse">Muse</button>' +
+    "</div>" +
+    '<button type="button" class="copy-btn" id="ai-issho-copy">案内文をコピーする</button>' +
+    '<div id="ai-issho-note"></div>' +
+    '<details><summary style="font-size:13px;cursor:pointer">案内文を見る</summary><textarea id="ai-issho-text" rows="8" readonly></textarea></details>' +
+    '<div class="close-row"><button type="button" class="close-btn" id="ai-issho-close">閉じる</button></div>';
+  document.body.appendChild(panel);
+
+  var note = panel.querySelector("#ai-issho-note");
+  var text = panel.querySelector("#ai-issho-text");
+  text.value = buildPrompt();
+
+  function copyPrompt() {
+    var p = buildPrompt();
+    text.value = p;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(p).then(function () { return true; }, function () { return false; });
+    }
+    text.select();
+    try { document.execCommand("copy"); return Promise.resolve(true); } catch (e) { return Promise.resolve(false); }
+  }
+
+  btn.addEventListener("click", function () {
+    text.value = buildPrompt();
+    panel.classList.toggle("open");
+  });
+  panel.querySelector("#ai-issho-close").addEventListener("click", function () {
+    panel.classList.remove("open");
+  });
+  panel.querySelector("#ai-issho-copy").addEventListener("click", function () {
+    copyPrompt().then(function (ok) {
+      note.textContent = ok ? "案内文をコピーしました。あなたのAIに貼り付けてください。" : "コピーできませんでした。「案内文を見る」から全文を選んでコピーしてください。";
+    });
+  });
+  panel.querySelectorAll(".ai-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var ai = b.getAttribute("data-ai");
+      var p = buildPrompt();
+      var enc = encodeURIComponent(p);
+      if (ai === "chatgpt") {
+        window.open("https://chatgpt.com/?q=" + enc, "_blank");
+        note.textContent = "ChatGPTを案内文入りで開きました。";
+      } else if (ai === "claude") {
+        window.open("https://claude.ai/new?q=" + enc, "_blank");
+        note.textContent = "Claudeを案内文入りで開きました。";
+      } else if (ai === "gemini") {
+        copyPrompt().then(function () {
+          window.open("https://gemini.google.com/app", "_blank");
+          note.textContent = "案内文をコピーしました。開いたGeminiに貼り付けてください。";
+        });
+      } else if (ai === "muse") {
+        copyPrompt().then(function () {
+          window.open("https://muse.ai/", "_blank");
+          note.textContent = "案内文をコピーしました。開いたMuseに貼り付けてください。";
+        });
+      }
+    });
+  });
+})();
