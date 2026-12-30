@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大手ブランドの店も、会話の中へ。SalesforceとOpenAIが「買う瞬間」をつないだ｜世界の買い物、ここまで来た 第22回 | AIショッピングマガジン</title>
+<meta name="description" content="SalesforceとOpenAIが2025年10月14日に提携拡大を発表。Agentforce CommerceがChatGPTのInstant CheckoutとAgentic Commerce Protocolでつながり、大手ブランドの店が会話の中で売れる形へ。全部掘る連載第22回。">
+<meta property="og:title" content="大手ブランドの店も、会話の中へ。Salesforce×OpenAI｜AIショッピングマガジン">
+<meta property="og:description" content="SalesforceとOpenAIが2025年10月14日に提携拡大を発表。Agentforce CommerceがChatGPTのInstant CheckoutとAgentic Commerce Protocolでつながり、大手ブランドの店が会話の中で売れる形へ。全部掘る連載第22回。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://fujii-toshiyuki.com/shopping/img/ogp.jpg">
+<meta property="og:url" content="https://fujii-toshiyuki.com/shopping/sekai-22.html">
+<link rel="canonical" href="https://fujii-toshiyuki.com/shopping/sekai-22.html">
+<link rel="stylesheet" href="magazine.css?v=1230j">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#a8894a">
+<link rel="apple-touch-icon" href="/shopping/img/apple-touch-icon.png">
+<style>
+article blockquote .who{display:block;font-size:12.5px;color:var(--sub);margin-top:8px;font-weight:600}
+.bigword{font-family:var(--serif);font-weight:600;font-size:clamp(19px,3vw,24px);line-height:1.65;text-align:center;margin:28px 0}
+.editorbox{background:#141414;color:#f5f1e8;padding:28px 24px;margin:32px 0}
+.editorbox .etag{color:#d8bc7f;font-size:11.5px;font-weight:700;letter-spacing:.22em}
+.editorbox h3{color:#fff;font-family:var(--serif);font-size:21px;font-weight:600;margin:10px 0 14px;line-height:1.5}
+.editorbox p{color:rgba(245,241,232,.88)}
+.closing{font-family:var(--serif);font-size:17px;font-weight:600;text-align:center;line-height:1.9;margin:32px 0 8px}
+p.src{font-size:12.5px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="site"><a class="logo" href="index.html">AIショッピング<span>マガジン</span><small>AI SHOPPING MAGAZINE</small></a><nav><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a></nav></header>
+<article>
+<span class="tag">世界の買い物、ここまで来た 第22回</span>
+<h1>大手ブランドの店も、会話の中へ。SalesforceとOpenAIが「買う瞬間」をつないだ</h1>
+<p>有名ブランドの公式ストアが、ChatGPTの会話の中に、そのまま店を出す。</p>
+<p>世界の大きな会社が使う販売の基盤「Salesforce」が、OpenAIと手を組みました。大手の店が会話の中へ引っ越す準備が、基盤ごと整った。その発表を掘ります。</p>
+<img class="photo" src="img/thumbs/sekai-22.jpg" alt="SalesforceとOpenAIの提携を象徴する図。Agentforce Commerceが連携">
+<p class="scene">第22回｜アメリカ｜発表・年内の提供開始とされた提携（掲載：2026年12月19日・朝／AIショッピングマガジン編集部／ニュース深掘り・全6章）</p>
+<h2>まず事実。何が起きたのか</h2>
+<p>2025年10月14日、SalesforceとOpenAIは戦略提携の拡大を公式発表しました。買い物に関する芯は、Salesforceの販売基盤<strong>「Agentforce Commerce」</strong>が、ChatGPTの「Instant Checkout」と、その土台の共通仕様<strong>「Agentic Commerce Protocol（ACP）」</strong>につながることです。</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>💬 会話に棚が出る</h3><p>Agentforce Commerceを使う店の商品カタログが、ChatGPTの相談に現れる</p></div>
+<div class="step"><b>2</b><h3>🛒 会話で買える</h3><p>Instant Checkoutで、会話の中のまま購入。支払いはStripeの仕組みで安全に</p></div>
+<div class="step"><b>3</b><h3>📋 主導権は店に残る</h3><p>注文・支払い・配送・お客さんとの関係は、店がそのまま管理する</p></div>
+</div>
+<p>狙いは「何億人ものChatGPT利用者に、店の流儀を変えずに届くこと」。発表では、Agentforce CommerceのChatGPT連携は「年内に提供開始」とされました。あわせて、Salesforceの仕事用アプリがChatGPTの中で使える連携や、SlackへのChatGPT搭載も発表されています。</p>
+<div class="tech"><p><b>正直に書きます。</b>これは提携の発表で、対象はまず米国の利用者と、Agentforce Commerceを使う店です。日本のブランドの店がこの形でChatGPTに並ぶ時期は、発表されていません。</p></div>
+
+<h2>Salesforceって、どんな会社か</h2>
+<p>1999年にサンフランシスコで生まれた、顧客管理（CRM）で世界最大手の会社です。</p>
+<p>世界の大きなブランドの多くが、会員情報も、販売の仕組みも、この会社の基盤の上で回しています。つまりSalesforceが動くと、<strong>大手ブランドの店がまとめて動く</strong>。今回の提携の重さは、そこにあります。</p>
+<div class="bignum">
+<div class="n"><b>1999年</b><span>創業。顧客管理（CRM）の世界最大手へ</span></div>
+<div class="n"><b>何億人</b><span>店が届く先として発表が挙げた、ChatGPTの潜在的な利用者数</span></div>
+<div class="n"><b>2本</b><span>同日に出た公式発表。OpenAI提携拡大と、Stripe・OpenAIとのACP対応</span></div>
+</div>
+
+<h2>力の入れ具合。発表を「2本同時」に出した</h2>
+<div class="tech"><b>1つ目｜同じ日に2つの発表</b>
+<p>10月14日、SalesforceはOpenAIとの提携拡大と、Stripe・OpenAIとのACP対応の発表を同日に出しました。年次イベント「Dreamforce」の開幕に合わせた、一番目立つ場所での打ち方です。</p></div>
+<div class="tech"><b>2つ目｜仕事と買い物を同時に押した</b>
+<p>ChatGPTの中で売上データを見たり資料を作ったりする仕事の連携と、買い物の連携を、1つの提携に束ねました。会社の全部門を巻き込む形です。</p></div>
+<div class="tech"><b>3つ目｜店側の負担を下げる設計</b>
+<p>基盤がACPに対応すれば、加盟する店は個別の開発なしに会話へ出られる。「基盤がやれば、店はついてくる」。大手の基盤会社らしい広げ方です。</p></div>
+
+<h2>日本の社会に、どう届くのか</h2>
+<p>日本の大手ブランドも、販売基盤にSalesforceを使う会社は少なくありません。この連携が日本向けに広がれば、日本のブランドの公式ストアが、AIの会話の中にそのまま並ぶ日が来ます。</p>
+<p>日本の買い手にとっての意味は、「公式ストアで買う安心」が会話の中でも続くことです。ポイントも、会員特典も、返品の窓口も、公式ストアの流儀のまま。モール経由では得られなかった「公式で買う理由」が、AIの買い物でも保たれる形です。</p>
+<p>届く順番は、大手ブランドの公式ストアから。その後、中小の基盤へ広がっていくはずです。</p>
+
+<h2>読者への影響。「公式ストア」が会話の中にやって来る</h2>
+<div class="tech"><b>1つ目｜安心の買い先が増える</b>
+<p>AIの候補に出るのが「どこの店か分からない商品」ではなく、名前の知れたブランドの公式ストアになる。会話の中の買い物の安心感が一段上がります。</p></div>
+<div class="tech"><b>2つ目｜特典の見方が変わる</b>
+<p>公式ストアならではの特典や保証が、AIの比較の材料に入ってきます。価格だけでなく「公式で買う得」まで含めて比べる買い方が広がります。</p></div>
+<div class="tech"><b>3つ目｜相談の質が上がる</b>
+<p>大手の基盤には、購入履歴や好みの情報が正確にあります（本人の同意の範囲で）。相談の答えが「みんなへの答え」から「あなたへの答え」に近づきます。</p></div>
+<p>今日から使える頼み方は、これです。</p>
+<div class="copybox"><p id="cp1">買い物の相談です。［例：ランニングシューズ］を探しています。候補は、ブランドの公式ストアで買えるものを中心に3つ出してください。各候補に、①価格 ②公式ストアだけの特典（保証・ポイント・送料など） ③返品条件 ④公式の販売ページへのリンク、を付けてください。モールで買う場合との違いも1行で書いてください。確認できない数字は「未確認」と書いてください。</p><button class="cpbtn" data-cp="cp1">この文例をコピーする</button></div>
+<p>場面を思い浮かべてください。いつものブランドの新作を、会話の中で相談して、そのまま公式ストアで買う。特典も保証も公式のまま。その買い方を先に始めた人から、「どこで買うか」の迷いが静かに減っていきます。</p>
+
+<h2>編集長の考察</h2>
+<div class="editorbox">
+<span class="etag">編集長の考察</span>
+<h3>基盤が動くと、景色は一斉に変わる</h3>
+<p>編集長は、この発表の芯を「1店ずつではない変化」に見ています。</p>
+<p>第21回のShopifyは「小さな店の商店街」の移住でした。今回のSalesforceは、その反対側——大手ブランドの移住です。しかも店が1軒ずつ頑張るのではなく、基盤が1回対応すれば、その上の店が全部ついてくる。買い物の景色は、こういう「基盤の決断」で一斉に変わります。</p>
+<p>そして、店の主導権を残す設計が、Shopifyの発表とまったく同じ言葉で語られていました。注文も、お客さんとの関係も、店のもの。会話の中へ出ても店は店のまま。この約束が業界の共通語になったことが、この秋のいちばん大きな変化だと編集長は見ています。</p>
+<p>日本のブランドへの教訓です。どの基盤の上に店を置くかが、そのまま「AIの会話に出られるか」を決める時代になりました。基盤選びは、もう集客の決断そのものです。</p>
+</div>
+<p class="closing">世界の買い物は、もうここまで来ています。<br>大手の店も、会話の中へ。<br>その頼み方を、先に言葉にしておきましょう。</p>
+<h2>出典</h2>
+<ul>
+<li>Salesforce公式発表（2025-10-14）：<a href="https://www.salesforce.com/news/press-releases/2025/10/14/stripe-openai-agentic-commerce-protocol-announcement/" target="_blank" rel="noopener">Salesforce Announces Support for Agentic Commerce Protocol with Stripe（Salesforce公式）</a></li>
+<li>Salesforce公式発表（2025-10-14）：<a href="https://www.salesforce.com/uk/news/press-releases/2025/10/14/openai-partnership-expansion-announcement/" target="_blank" rel="noopener">Salesforce and OpenAI announce strategic partnership expansion（Salesforce公式）</a></li>
+</ul>
+<p class="src">画像はすべてイメージです。</p>
+<p class="src">次に読む：<a href="sekai-23.html">第23回</a>／<a href="sekai-21.html">第21回へ</a>／<a href="sekai.html">連載「世界の買い物、ここまで来た」の目次</a></p>
+</article>
+
+<div class="pagenav"><a class="btn sub" href="sekai-21.html">← 第21回を読む</a><a class="btn sub" href="sekai.html">連載の目次へ</a><a class="btn sub" href="sekai-23.html">第23回を読む →</a></div>
+
+<footer class="site">
+<nav><a href="index.html">トップ</a><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a></nav>
+<p style="margin-top:14px">AIショッピングマガジンは、AIショッピングのやり方を書くサイトです。編集長：藤井俊行／運営：レイクラム合同会社。</p>
+<p>このサイトにはアフィリエイトリンクが含まれる場合があります。リンクの有無や報酬は、判定や順位に影響しません。</p>
+<p>数字はすべて実測で、分母と観測時点を各ページに明記しています。</p>
+</footer>
+<script>
+document.querySelectorAll('.cpbtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-cp')).innerText;
+    function done(){b.textContent='コピーしました';b.classList.add('done');setTimeout(function(){b.textContent='この文例をコピーする';b.classList.remove('done')},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else{fallback()}
+    function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+  });
+});
+</script>
+<script src="ai-issho.js?v=1230j" defer></script>
+</body>
+</html>

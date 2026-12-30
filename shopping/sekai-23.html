@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIが店に入るとき、名札が要る。Visaが作った「AIの身分証」｜世界の買い物、ここまで来た 第23回 | AIショッピングマガジン</title>
+<meta name="description" content="Visaが2025年10月14日、「Trusted Agent Protocol」を発表。AIエージェントが店で「誰の頼みで来たのか」を暗号の署名で示す仕様を、Cloudflareと共同開発し、開発者向けに公開した。全部掘る連載第23回。">
+<meta property="og:title" content="AIが店に入るとき、名札が要る。VisaのTrusted Agent Protocol｜AIショッピングマガジン">
+<meta property="og:description" content="Visaが2025年10月14日、「Trusted Agent Protocol」を発表。AIエージェントが店で「誰の頼みで来たのか」を暗号の署名で示す仕様を、Cloudflareと共同開発し、開発者向けに公開した。全部掘る連載第23回。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://fujii-toshiyuki.com/shopping/img/ogp.jpg">
+<meta property="og:url" content="https://fujii-toshiyuki.com/shopping/sekai-23.html">
+<link rel="canonical" href="https://fujii-toshiyuki.com/shopping/sekai-23.html">
+<link rel="stylesheet" href="magazine.css?v=1230j">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#a8894a">
+<link rel="apple-touch-icon" href="/shopping/img/apple-touch-icon.png">
+<style>
+article blockquote .who{display:block;font-size:12.5px;color:var(--sub);margin-top:8px;font-weight:600}
+.bigword{font-family:var(--serif);font-weight:600;font-size:clamp(19px,3vw,24px);line-height:1.65;text-align:center;margin:28px 0}
+.editorbox{background:#141414;color:#f5f1e8;padding:28px 24px;margin:32px 0}
+.editorbox .etag{color:#d8bc7f;font-size:11.5px;font-weight:700;letter-spacing:.22em}
+.editorbox h3{color:#fff;font-family:var(--serif);font-size:21px;font-weight:600;margin:10px 0 14px;line-height:1.5}
+.editorbox p{color:rgba(245,241,232,.88)}
+.closing{font-family:var(--serif);font-size:17px;font-weight:600;text-align:center;line-height:1.9;margin:32px 0 8px}
+p.src{font-size:12.5px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="site"><a class="logo" href="index.html">AIショッピング<span>マガジン</span><small>AI SHOPPING MAGAZINE</small></a><nav><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a></nav></header>
+<article>
+<span class="tag">世界の買い物、ここまで来た 第23回</span>
+<h1>AIが店に入るとき、名札が要る。Visaが作った「AIの身分証」</h1>
+<p>見知らぬ客が店に入ってきて、「○○さんの頼みで買いに来ました」と言う。</p>
+<p>店は、どうやって信じればいいのでしょう。AIが代わりに買い物をする時代、その「身分証」の仕組みを作ったのが、カードのVisaです。地味だけれど、買い物の土台が変わる発表を掘ります。</p>
+<img class="photo" src="img/thumbs/sekai-23.jpg" alt="VisaのTrusted Agent Protocolを象徴する図。AIの身分証の仕組み">
+<p class="scene">第23回｜世界｜仕様の公開・導入はこれから（掲載：2026年12月19日・昼／AIショッピングマガジン編集部／ニュース深掘り・全6章）</p>
+<h2>まず事実。何が起きたのか</h2>
+<p>2025年10月14日、Visaは<strong>「Trusted Agent Protocol（信頼できるエージェントの約束事）」</strong>を発表しました。共同開発は、ネットの基盤を支えるCloudflare。仕様は発表当日から、Visaの開発者センターとGitHubで公開されました。</p>
+<p>この仕様で、AIエージェントは店に対して3つのことを、暗号の署名つきで示せます。</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>🪪 目的を示す</h3><p>「信頼できるAIが、特定の商品を調べる／買うために来た」という意思表示</p></div>
+<div class="step"><b>2</b><h3>👤 本人との関係を示す</h3><p>その買い物客が、その店の会員かどうかなどの情報</p></div>
+<div class="step"><b>3</b><h3>💳 支払い情報を運ぶ</h3><p>店の希望する支払い方法に合わせた情報を、安全に渡す選択肢</p></div>
+</div>
+<p>土台には、ウェブの世界で既にある「HTTPメッセージ署名」という標準技術を使います。店のサイトやレジの画面を大きく変えずに導入できる設計です。発表には、Adyen、Shopify、Stripe、Microsoftなど、決済と通販の大手が初期の協力者として名を連ねました。</p>
+<div class="tech"><p><b>正直に書きます。</b>これは「仕様の公開」です。世界中の店が今日からこの身分証を確認しているわけではありません。導入はこれからです。ただし、買い物のルールは、こういう地味な仕様が公開された日から静かに決まっていきます。</p></div>
+
+<h2>Visaって、どんな会社か</h2>
+<p>世界200以上の国と地域で使われる、決済のネットワークの会社です。買い物でカードを出すたび、その裏側をVisaの仕組みが走っています。</p>
+<p>この会社の仕事は、ずっと「知らない者同士が安心してお金を渡せる約束事」を作ることでした。カードの磁気からチップへ、そしてネット決済へ。その約束事の相手が、今度は人間ではなく<strong>AIエージェント</strong>になったのです。</p>
+<div class="bignum">
+<div class="n"><b>200+</b><span>Visaの決済が使える国と地域の数（公式発表）</span></div>
+<div class="n"><b>12社+</b><span>発表時に名を連ねた初期の協力者。決済・通販の大手が並んだ</span></div>
+<div class="n"><b>当日公開</b><span>仕様は発表当日から開発者センターとGitHubで誰でも読める形に</span></div>
+</div>
+
+<h2>力の入れ具合。仕様を「みんなのもの」として出した</h2>
+<div class="tech"><b>1つ目｜自社だけの仕組みにしなかった</b>
+<p>Visaは発表で「エコシステム全体の取り組み」を掲げ、既存のウェブ標準の上に作りました。自社の囲い込みではなく、業界の共通語を作る側に回ったのです。</p></div>
+<div class="tech"><b>2つ目｜ネット基盤の会社と組んだ</b>
+<p>共同開発の相手はCloudflare。店のサイトの前段で、相手が「正規のAIか、怪しい自動アクセスか」を見分ける場所にいる会社です。見分ける現場の会社と組んだところに、実務の本気が出ています。</p></div>
+<div class="tech"><b>3つ目｜問題の名前を先に言った</b>
+<p>AIが増えるほど、店は「本物のお客さんのAI」と「悪意のある自動アクセス」の見分けに困ります。Visaはその困りごとに名前をつけ、答えの仕様を出した。ルールは、問題を言語化した側が作るのです。</p></div>
+
+<h2>日本の社会に、どう届くのか</h2>
+<p>日本でも、同じ問題への取り組みが始まっています。JCBは2026年12月22日、Google Cloudとの協業で「AIエージェントが関わる取引が本人の意図に基づく正当なものかを確認・記録する仕組み」の技術実証を柱に据えました。三菱UFJ銀行など5者の「Agentic Payment」検証（2026年12月8日発表）でも、AIエージェントの識別（KYA）が検討項目の先頭にあります。</p>
+<p>つまり日本でも、「AIの身分証」は銀行とカード会社の共通の宿題になっています。Visaの仕様は、その答えの国際標準の候補です。日本の店がAIを受け入れる日、この名札の仕組みが裏側で働いているはずです。</p>
+
+<h2>読者への影響。自分のAIが「怪しまれない」時代が来る</h2>
+<div class="tech"><b>1つ目｜AIの買い物が止められにくくなる</b>
+<p>身分証のあるAIは、店に「怪しい自動アクセス」と間違われにくくなります。自分のAIがちゃんと買い物できる店が、静かに増えていきます。</p></div>
+<div class="tech"><b>2つ目｜「誰の頼みか」が記録に残る</b>
+<p>署名つきのやり取りは、後から確かめられます。間違った買い物が起きたときに「誰が何を頼んだか」をたどれる。それが、安心して任せられる土台になります。</p></div>
+<div class="tech"><b>3つ目｜任せ方の作法が育つ</b>
+<p>身分証の時代の買い物では、「どこまでの権限をAIに渡すか」を自分で決めることが大事になります。見るだけ、買うまで、金額の上限つき。その設定が、これからの買い物の腕です。</p></div>
+<p>今日から使える頼み方は、これです。任せる範囲を言葉にする練習です。</p>
+<div class="copybox"><p id="cp1">買い物の相談です。［例：洗濯洗剤の詰め替え］について、①今いちばん安く買える公式の販売ページ ②送料込みの総額 ③定期購入にした場合の総額と解約条件、を調べて表にしてください。購入は私が自分でやります。あなたには購入の手続きをさせません。表の数字はすべて、公式ページで確認できたものだけを使い、確認できないものは「未確認」と書いてください。</p><button class="cpbtn" data-cp="cp1">この文例をコピーする</button></div>
+<p>場面を思い浮かべてください。自分のAIが名札をつけて店に入り、堂々と買い物をして帰ってくる。その光景が当たり前になったとき、「AIに任せるのは少し怖い」と言っていた人との差は、もう取り戻せないほど開いています。</p>
+
+<h2>編集長の考察</h2>
+<div class="editorbox">
+<span class="etag">編集長の考察</span>
+<h3>買い物の革命は、派手な機能ではなく「名札」から完成する</h3>
+<p>編集長は、この発表を、この連載で扱った中でいちばん地味で、いちばん重いものとして見ています。</p>
+<p>探すAI、比べるAI、払うAI。機能はもう揃いました。残る壁は「店が、そのAIを信じられるか」です。信じられなければ、店はAIを入り口で止める。実際、海外では大手の店がAIのアクセスを制限する動きも出ています。</p>
+<p>Visaの名札は、その壁への答えです。誰の頼みで、何をしに来たのかを、署名で示す。約束事ができて初めて、AIの買い物は「実験」から「社会の仕組み」になります。買い物の歴史を振り返れば、現金、掛け売り、カード——新しい買い方はいつも、信用の仕組みと一緒に広がってきました。今回も同じ順番です。</p>
+<p>日本の店と金融機関への教訓も、ここにあります。AIを迎える店は、名札の確認の仕組みを持った店から増えていく。その準備を始めた場所から、AI時代の買い物の表通りになっていくのです。</p>
+</div>
+<p class="closing">世界の買い物は、もうここまで来ています。<br>AIが、名札をつけて店に入る。<br>その頼み方を、先に言葉にしておきましょう。</p>
+<h2>出典</h2>
+<ul>
+<li>Visa公式発表（2025-10-14）：<a href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21716.html" target="_blank" rel="noopener">Visa Introduces Trusted Agent Protocol: An Ecosystem-Led Framework for AI Commerce（Visa公式）</a></li>
+<li>日本側：JCB×Google Cloud協業検討の基本合意（2026-12-22、JCB公式発表）／三菱UFJ銀行など5者「Agentic Payment」検証開始の発表（2026-12-08）</li>
+</ul>
+<p class="src">画像はすべてイメージです。</p>
+<p class="src">次に読む：<a href="sekai-24.html">第24回</a>／<a href="sekai-22.html">第22回へ</a>／<a href="sekai.html">連載「世界の買い物、ここまで来た」の目次</a></p>
+</article>
+
+<div class="pagenav"><a class="btn sub" href="sekai-22.html">← 第22回を読む</a><a class="btn sub" href="sekai.html">連載の目次へ</a><a class="btn sub" href="sekai-24.html">第24回を読む →</a></div>
+
+<footer class="site">
+<nav><a href="index.html">トップ</a><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a></nav>
+<p style="margin-top:14px">AIショッピングマガジンは、AIショッピングのやり方を書くサイトです。編集長：藤井俊行／運営：レイクラム合同会社。</p>
+<p>このサイトにはアフィリエイトリンクが含まれる場合があります。リンクの有無や報酬は、判定や順位に影響しません。</p>
+<p>数字はすべて実測で、分母と観測時点を各ページに明記しています。</p>
+</footer>
+<script>
+document.querySelectorAll('.cpbtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-cp')).innerText;
+    function done(){b.textContent='コピーしました';b.classList.add('done');setTimeout(function(){b.textContent='この文例をコピーする';b.classList.remove('done')},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else{fallback()}
+    function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+  });
+});
+</script>
+<script src="ai-issho.js?v=1230j" defer></script>
+</body>
+</html>
