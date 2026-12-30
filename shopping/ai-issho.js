@@ -142,3 +142,66 @@ OneSignalDeferred.push(async function(OneSignal) {
     });
   }
 });
+
+/* ===== 記事の終わりの参加ボタン（おすすめ・いいね・読者の声） ===== */
+(function(){
+  var API='https://api.reiclam.com/mag';
+  function ready(f){ if(document.readyState!=='loading'){ f(); } else { document.addEventListener('DOMContentLoaded', f); } }
+  ready(function(){
+    var footer=document.querySelector('footer');
+    if(!footer || document.getElementById('mag-engage')){ return; }
+    var key=(location.pathname.split('/').pop()||'index').replace('.html','')||'index';
+    var url=location.href.split('?')[0].split('#')[0];
+    var title=document.title;
+    var box=document.createElement('section');
+    box.id='mag-engage'; box.className='engage';
+    box.innerHTML =
+      '<div class="engage-row">'
+      +'<button type="button" class="eng-btn eng-share" id="eng-share">友達におすすめする</button>'
+      +'<a class="eng-sns" target="_blank" rel="noopener" href="https://x.com/intent/post?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url)+'">Xで広める</a>'
+      +'<a class="eng-sns" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'">Facebook</a>'
+      +'<a class="eng-sns" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'">LINEで送る</a>'
+      +'</div>'
+      +'<div class="engage-row">'
+      +'<button type="button" class="eng-btn eng-like" id="eng-like">♥ いいね <span id="eng-like-n">…</span></button>'
+      +'<a class="eng-sns" target="_blank" rel="noopener" href="https://www.google.com/preferences/source?q=https://fujii-toshiyuki.com">AIショッピングマガジンをGoogleでお気に入りに追加</a>'
+      +'</div>'
+      +'<h3 class="engage-h3">読者の声 <span id="eng-cmt-n"></span></h3>'
+      +'<div id="eng-comments"></div>'
+      +'<form id="eng-form" class="eng-form">'
+      +'<input type="text" id="eng-name" maxlength="30" placeholder="名前（任意・30文字以内）">'
+      +'<textarea id="eng-text" maxlength="500" rows="3" placeholder="やってみた感想、記事へのひとこと（最大500文字）"></textarea>'
+      +'<div class="eng-note">投稿は編集部で確認してから掲載します。誹謗中傷や、他人に不快感を与える投稿は掲載しません。個人情報は書かないでください。</div>'
+      +'<button type="submit" class="eng-btn">投稿する</button>'
+      +'<div id="eng-done" class="eng-done"></div>'
+      +'</form>';
+    footer.parentNode.insertBefore(box, footer);
+    document.getElementById('eng-share').addEventListener('click', function(){
+      var b=this;
+      if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); }
+      else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ b.textContent='リンクをコピーしました'; }); }
+    });
+    var likeBtn=document.getElementById('eng-like'), likeN=document.getElementById('eng-like-n'), likedKey='mag-like-'+key;
+    if(localStorage.getItem(likedKey)){ likeBtn.classList.add('on'); }
+    fetch(API+'/likes?page='+encodeURIComponent(key)).then(function(r){ return r.json(); }).then(function(d){ likeN.textContent=d.count; }).catch(function(){ likeN.textContent='-'; });
+    likeBtn.addEventListener('click', function(){
+      if(localStorage.getItem(likedKey)){ return; }
+      fetch(API+'/like',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:key})}).then(function(r){ return r.json(); }).then(function(d){ likeN.textContent=d.count; localStorage.setItem(likedKey,'1'); likeBtn.classList.add('on'); }).catch(function(){});
+    });
+    var list=document.getElementById('eng-comments'), cmtN=document.getElementById('eng-cmt-n');
+    function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+    fetch(API+'/comments?page='+encodeURIComponent(key)).then(function(r){ return r.json(); }).then(function(cs){
+      cmtN.textContent='（'+cs.length+'件）';
+      list.innerHTML = cs.length ? cs.map(function(c){ return '<div class="eng-cmt"><div class="eng-cmt-h">'+esc(c.name)+' <span>'+esc(c.date||'')+'</span></div><p>'+esc(c.text)+'</p></div>'; }).join('') : '<p class="eng-none">まだ声はありません。最初のひとことを、どうぞ。</p>';
+    }).catch(function(){ list.innerHTML=''; });
+    document.getElementById('eng-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      var name=document.getElementById('eng-name').value.trim(), text=document.getElementById('eng-text').value.trim();
+      if(!text){ return; }
+      fetch(API+'/comment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:key,name:name,text:text})}).then(function(r){ return r.json(); }).then(function(){
+        document.getElementById('eng-done').textContent='ありがとうございます。編集部で確認してから掲載します。';
+        document.getElementById('eng-text').value='';
+      }).catch(function(){ document.getElementById('eng-done').textContent='送信できませんでした。少し置いて、もう一度どうぞ。'; });
+    });
+  });
+})();

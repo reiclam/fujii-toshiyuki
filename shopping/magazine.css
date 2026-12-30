@@ -158,3 +158,20 @@ article hr{border:none;border-top:1px solid var(--line);margin:28px 0}
 
 /* body photos (2026-12-30) */
 .photo{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;margin:24px 0}
+
+/* engage: share / like / reader voices (2026-12-30) */
+.engage{max-width:760px;margin:36px auto 8px;padding:22px 20px;border:1px solid var(--line);background:#fff}
+.engage-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.eng-btn{background:var(--gold,#a8894a);color:#fff;border:1px solid var(--gold,#a8894a);border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:14px}
+.eng-btn.eng-like{background:#fff;color:#c0392b;border-color:#e3b7b0}
+.eng-btn.eng-like.on{background:#c0392b;color:#fff}
+.eng-sns{display:inline-block;border:1.5px solid #c9b083;background:#faf7f1;color:var(--ink,#333);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;text-decoration:none}
+.engage-h3{font-family:serif;font-size:19px;margin:18px 0 8px}
+.eng-cmt{border-top:1px solid var(--line);padding:10px 2px}
+.eng-cmt-h{font-weight:700;font-size:13px}
+.eng-cmt-h span{font-weight:400;color:#888;font-size:12px}
+.eng-cmt p{margin:4px 0 0;font-size:14px}
+.eng-none{color:#888;font-size:14px}
+.eng-form input,.eng-form textarea{width:100%;box-sizing:border-box;border:1px solid #d8d0bf;padding:9px 10px;margin:6px 0;font-size:14px;font-family:inherit}
+.eng-note{font-size:12px;color:#888;margin:2px 0 10px}
+.eng-done{font-size:14px;color:var(--gold,#a8894a);margin-top:8px;font-weight:700}
