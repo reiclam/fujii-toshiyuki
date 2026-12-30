@@ -181,7 +181,7 @@ html.fx .fv{overflow:hidden}
 html.fx .fv img{animation:fvz 16s ease-in-out infinite alternate}
 @keyframes fvz{from{transform:scale(1)}to{transform:scale(1.07)}}
 html.fx .card,html.fx .photo,html.fx .prod,html.fx .tech,html.fx .pagelist a,html.fx .engage{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-html.fx .inview{opacity:1;transform:none}
+html.fx .card.inview,html.fx .photo.inview,html.fx .prod.inview,html.fx .tech.inview,html.fx .pagelist a.inview,html.fx .engage.inview{opacity:1;transform:none}
 .card .thumb,.prod img{transition:transform .5s ease}
 .card:hover .thumb,.prod:hover img{transform:scale(1.05)}
 
