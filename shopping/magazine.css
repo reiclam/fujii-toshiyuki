@@ -155,3 +155,6 @@ article hr{border:none;border-top:1px solid var(--line);margin:28px 0}
 .pagelist li{margin:8px 0;break-inside:avoid}
 .pagelist a{display:flex;align-items:center;gap:12px}
 .pagelist a img{width:64px;height:64px;object-fit:cover;flex:none}
+
+/* body photos (2026-12-30) */
+.photo{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;margin:24px 0}
