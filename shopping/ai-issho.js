@@ -205,3 +205,19 @@ OneSignalDeferred.push(async function(OneSignal) {
     });
   });
 })();
+
+/* ===== スクロールでふわっと出す（PEN型の微妙な動き） ===== */
+(function(){
+  function ready(f){ if(document.readyState!=='loading'){ f(); } else { document.addEventListener('DOMContentLoaded', f); } }
+  ready(function(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
+    if(!('IntersectionObserver' in window)){ return; }
+    document.documentElement.classList.add('fx');
+    var els = document.querySelectorAll('.card,.photo,.prod,.tech,.pagelist a,.engage');
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('inview'); io.unobserve(e.target); } });
+    }, {threshold: 0.06, rootMargin: '0px 0px -4% 0px'});
+    els.forEach(function(el, i){ el.style.transitionDelay = ((i % 4) * 60) + 'ms'; io.observe(el); });
+    setTimeout(function(){ els.forEach(function(el){ el.classList.add('inview'); }); }, 4500);
+  });
+})();
