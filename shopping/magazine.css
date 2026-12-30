@@ -20,7 +20,7 @@ header.site{border-bottom:1px solid var(--line);padding:18px 22px 14px;display:f
 header.site .logo{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:.06em;text-decoration:none;line-height:1.2}
 header.site .logo span{color:var(--gold)}
 header.site .logo small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.42em;color:var(--sub);font-weight:400;margin-top:3px}
-header.site nav a{margin-left:18px;text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.08em;color:var(--ink)}
+header.site nav{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}header.site nav::-webkit-scrollbar{display:none}header.site nav a{flex:0 0 auto;margin-left:18px;text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.08em;color:var(--ink)}
 header.site nav a:hover{color:var(--gold)}
 
 /* 表紙（ファーストビュー） */
@@ -117,7 +117,7 @@ article hr{border:none;border-top:1px solid var(--line);margin:28px 0}
   header.site{padding:14px 16px 10px}
   header.site .logo{font-size:20px}
   header.site nav{margin-top:6px}
-  header.site nav a{margin-left:0;margin-right:14px;font-size:11.5px}
+  header.site nav a{margin-left:0;margin-right:16px;font-size:12px}
   .fv img{height:44vh;min-height:280px}
   .fv .fv-text{position:static;background:#fff;padding:20px 16px 24px}
   .fv h1{font-size:27px}
