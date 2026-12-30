@@ -187,7 +187,7 @@ html.fx .inview{opacity:1;transform:none}
 
 /* PEN balance (2026-12-30): photo 6 : text 4, black panel cards */
 .card{position:relative;display:block;background:#141414;color:#f5f1e8;min-height:196px;padding:0;overflow:hidden}
-.card .thumb{position:absolute;left:0;top:0;width:56%;height:100%;object-fit:cover}
+.card .thumb{position:absolute;left:0;top:0;width:56%;height:100%;object-fit:cover;transform:none}
 .card h3{color:#fff;margin:0 0 0 56%;padding:18px 16px 0}
 .card p{color:rgba(245,241,232,.75);margin:6px 0 0 56%;padding:0 16px}
 .card .go{color:#d8bc7f;margin:12px 0 16px calc(56% + 16px)}
