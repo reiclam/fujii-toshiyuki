@@ -129,7 +129,7 @@ OneSignalDeferred.push(async function(OneSignal) {
     appId: 'e2ef2480-5fc7-4ef8-bae8-765c1796af3b',
     serviceWorkerPath: 'OneSignalSDKWorker.js',
     notifyButton: { enable: false },
-    promptOptions: { slidedown: { prompts: [] } }
+    promptOptions: { slidedown: { prompts: [ { type: 'push', autoPrompt: true, text: { actionMessage: '新着と速報をお届けします。答え合わせの結果も、懸賞の締切も。あとからいつでも止められます。', acceptButton: '受け取る', cancelButton: 'あとで' }, delay: { pageViews: 2, timeDelay: 20 } } ] } }
   });
   var btn = document.getElementById('push-subscribe');
   if (btn) {
