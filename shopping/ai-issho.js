@@ -173,6 +173,18 @@ OneSignalDeferred.push(async function(OneSignal) {
       +'<textarea id="eng-text" maxlength="500" rows="3" placeholder="やってみた感想、記事へのひとこと（最大500文字）"></textarea>'
       +'<div class="eng-note">投稿は編集部で確認してから掲載します。誹謗中傷や、他人に不快感を与える投稿は掲載しません。個人情報は書かないでください。</div>'
       +'<button type="submit" class="eng-btn">投稿する</button>'
+      +'<button type="button" class="eng-btn" id="eng-aipost" style="background:#0b5cad;margin-left:8px">AIに投稿してもらう</button>'
+      +'<div id="eng-aipanel" style="display:none;margin-top:12px;border:2px solid #0b5cad;padding:14px">'
+      +'<p style="font-size:13px;line-height:1.6;margin:0 0 10px">あなたのAIが、感想を聞いて、下書きを作って、投稿までしてくれます。使うAIを選んでください（案内文入りで開きます）。</p>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">'
+      +'<button type="button" class="eng-btn" data-aipost="chatgpt" style="background:#0b5cad">ChatGPT</button>'
+      +'<button type="button" class="eng-btn" data-aipost="claude" style="background:#0b5cad">Claude</button>'
+      +'<button type="button" class="eng-btn" data-aipost="gemini" style="background:#0b5cad">Gemini</button>'
+      +'<button type="button" class="eng-btn" data-aipost="muse" style="background:#0b5cad">Muse</button>'
+      +'</div>'
+      +'<button type="button" class="eng-sns" id="eng-aicopy" style="cursor:pointer">案内文をコピーする</button>'
+      +'<div id="eng-ainote" style="font-size:12px;color:#555;margin-top:8px;min-height:1em"></div>'
+      +'</div>'
       +'<div id="eng-done" class="eng-done"></div>'
       +'</form>';
     footer.parentNode.insertBefore(box, footer);
@@ -194,6 +206,34 @@ OneSignalDeferred.push(async function(OneSignal) {
       cmtN.textContent='（'+cs.length+'件）';
       list.innerHTML = cs.length ? cs.map(function(c){ return '<div class="eng-cmt"><div class="eng-cmt-h">'+esc(c.name)+' <span>'+esc(c.date||'')+'</span></div><p>'+esc(c.text)+'</p></div>'; }).join('') : '<p class="eng-none">まだ声はありません。最初のひとことを、どうぞ。</p>';
     }).catch(function(){ list.innerHTML=''; });
+    function buildPostPrompt(){
+      return [
+        "【お願い】AIショッピングマガジンの記事「" + title + "」（" + url + "）の「読者の声」に、私の感想を投稿する手伝いをしてください。書くのは私の本当の感想だけです。私が言っていない体験や感想を作らないでください。隣で一緒に書く相棒の口調で、短く進めてください。",
+        "【進め方】1. まず私に聞いてください。「この記事で、やってみたいと思ったこと、面白かったことは何ですか？」私の答えを待ってください。2. 私の答えをもとに、投稿文の下書きを100〜200字で作って見せてください。私の言葉づかいに寄せて、宣伝くさくしないでください。3. 名前を私に聞いてください。ペンネームで大丈夫です。本名でなくてよいこと、住所・連絡先などの個人情報は書かないことを伝えてください。4. 私が直したいと言ったら直してください。私が「これでいい」と言うまで、投稿しないでください。",
+        "【投稿の実行】あなたがブラウザを操作できる場合は、" + url + " を開いて、ページ下部の「読者の声」のフォームに、名前と投稿文を入力し、「投稿する」ボタンを押してください。押す直前に、入力した内容をもう一度私に見せて、確認を取ってください。投稿が終わったら「受け付けられました。編集部の確認のあとに掲載されます」と伝えてください。ブラウザを操作できない場合は、完成した投稿文と名前を見せてください。私がこのページのフォームに貼り付けて投稿します。"
+      ].join("\n\n");
+    }
+    var aiPanel=document.getElementById('eng-aipanel'), aiNote=document.getElementById('eng-ainote');
+    document.getElementById('eng-aipost').addEventListener('click', function(){
+      aiPanel.style.display = aiPanel.style.display==='none' ? 'block' : 'none';
+    });
+    function copyPostPrompt(){
+      var p=buildPostPrompt();
+      if(navigator.clipboard && navigator.clipboard.writeText){ return navigator.clipboard.writeText(p).then(function(){ return true; }, function(){ return false; }); }
+      return Promise.resolve(false);
+    }
+    document.getElementById('eng-aicopy').addEventListener('click', function(){
+      copyPostPrompt().then(function(ok){ aiNote.textContent = ok ? '案内文をコピーしました。あなたのAIに貼り付けてください。' : 'コピーできませんでした。'; });
+    });
+    aiPanel.querySelectorAll('[data-aipost]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var ai=b.getAttribute('data-aipost'), p=buildPostPrompt(), enc=encodeURIComponent(p);
+        if(ai==='chatgpt'){ window.open('https://chatgpt.com/?q='+enc, '_blank'); aiNote.textContent='ChatGPTを案内文入りで開きました。'; }
+        else if(ai==='claude'){ window.open('https://claude.ai/new?q='+enc, '_blank'); aiNote.textContent='Claudeを案内文入りで開きました。'; }
+        else if(ai==='gemini'){ copyPostPrompt().then(function(){ window.open('https://gemini.google.com/app', '_blank'); aiNote.textContent='案内文をコピーしました。開いたGeminiに貼り付けてください。'; }); }
+        else if(ai==='muse'){ copyPostPrompt().then(function(){ window.open('https://muse.ai/', '_blank'); aiNote.textContent='案内文をコピーしました。開いたMuseに貼り付けてください。'; }); }
+      });
+    });
     document.getElementById('eng-form').addEventListener('submit', function(e){
       e.preventDefault();
       var name=document.getElementById('eng-name').value.trim(), text=document.getElementById('eng-text').value.trim();
