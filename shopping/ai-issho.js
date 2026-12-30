@@ -329,3 +329,34 @@ OneSignalDeferred.push(async function(OneSignal) {
     }
   });
 })();
+
+/* --- App Badge リセット（AIショッピングマガジン） ---
+   ページが開かれたら、ホーム画面アイコンの未読バッジを消し、
+   Service Worker側（OneSignalSDKWorker.js）と共有する未読カウンタを0に戻す。
+   DB名・ストア名・キーは OneSignalSDKWorker.js と同一にすること。 */
+(function () {
+  try {
+    if (navigator.clearAppBadge) {
+      var p = navigator.clearAppBadge();
+      if (p && p.catch) { p.catch(function () {}); }
+    }
+  } catch (e) {}
+  try {
+    var req = indexedDB.open("ai-magazine-badge", 1);
+    req.onupgradeneeded = function () {
+      if (!req.result.objectStoreNames.contains("kv")) {
+        req.result.createObjectStore("kv");
+      }
+    };
+    req.onsuccess = function () {
+      var db = req.result;
+      try {
+        var tx = db.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(0, "unread");
+        tx.oncomplete = function () { db.close(); };
+        tx.onerror = function () { db.close(); };
+      } catch (e) { db.close(); }
+    };
+    req.onerror = function () {};
+  } catch (e) {}
+})();
