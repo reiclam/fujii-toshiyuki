@@ -221,3 +221,71 @@ OneSignalDeferred.push(async function(OneSignal) {
     setTimeout(function(){ els.forEach(function(el){ el.classList.add('inview'); }); }, 4500);
   });
 })();
+
+/* ===== PEN型の動き：視差・見出しの文字せり上がり・下部タブバー ===== */
+(function(){
+  function ready(f){ if(document.readyState!=='loading'){ f(); } else { document.addEventListener('DOMContentLoaded', f); } }
+  ready(function(){
+    /* 下部タブバー（アイコン付き） */
+    if(!document.getElementById('mag-tabbar')){
+      var here = location.pathname.split('/').pop() || 'index.html';
+      var items = [
+        ['index.html','ホーム','<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>'],
+        ['soudan.html','頼み方','<path d="M4 5h16v11H9l-5 4z"/>'],
+        ['aeawas.html','答え合わせ','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'],
+        ['kawanai.html','買わない','<path d="M3 4h2l2.4 11h10.8l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M5.5 5.5l13 12"/>'],
+        ['jissen.html','実践録','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>']
+      ];
+      var nav = document.createElement('nav');
+      nav.className = 'tabbar'; nav.id = 'mag-tabbar';
+      nav.innerHTML = items.map(function(it){
+        return '<a href="' + it[0] + '"' + (here === it[0] ? ' class="on"' : '') + '><svg viewBox="0 0 24 24">' + it[2] + '</svg>' + it[1] + '</a>';
+      }).join('');
+      document.body.appendChild(nav);
+    }
+    /* 上へ戻るボタン */
+    if(!document.getElementById('totop')){
+      var tp = document.createElement('button');
+      tp.id = 'totop'; tp.type = 'button'; tp.textContent = '↑ TOP';
+      tp.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+      document.body.appendChild(tp);
+      window.addEventListener('scroll', function(){ tp.classList.toggle('show', window.scrollY > 700); }, {passive:true});
+    }
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
+    /* ヒーロー写真：薄く現れて、スクロールで遅れて動く（視差） */
+    var fv = document.querySelector('.fv');
+    var img = fv ? fv.querySelector('img') : null;
+    if(img){
+      var show = function(){ img.classList.add('fvin'); };
+      if(img.complete){ show(); } else { img.addEventListener('load', show); setTimeout(show, 1200); }
+      var ticking = false;
+      var para = function(){
+        var r = fv.getBoundingClientRect();
+        if(r.bottom > 0 && r.top < window.innerHeight){
+          img.style.transform = 'translateY(' + Math.round(-r.top * 0.22) + 'px) scale(1.14)';
+        }
+        ticking = false;
+      };
+      window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(para); } }, {passive:true});
+      para();
+    }
+    /* 見出し：1文字ずつ時間差でせり上がる */
+    if('IntersectionObserver' in window){
+      var io2 = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('h2in'); io2.unobserve(e.target); } });
+      }, {threshold: 0.4});
+      document.querySelectorAll('h2').forEach(function(h){
+        if(h.closest('#mag-engage')){ return; }
+        if(h.children.length > 0){ return; }
+        var text = h.textContent;
+        if(!text || text.length > 40){ return; }
+        h.setAttribute('aria-label', text);
+        h.innerHTML = text.split('').map(function(c, i){
+          return '<span class="h2ch" aria-hidden="true" style="transition-delay:' + (i * 45) + 'ms">' + (c === ' ' ? '&nbsp;' : c) + '</span>';
+        }).join('');
+        io2.observe(h);
+      });
+      setTimeout(function(){ document.querySelectorAll('h2').forEach(function(h){ h.classList.add('h2in'); }); }, 5000);
+    }
+  });
+})();
