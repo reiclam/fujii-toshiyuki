@@ -146,3 +146,12 @@ article hr{border:none;border-top:1px solid var(--line);margin:28px 0}
 .tech .src{font-size:12px;color:var(--sub)}
 .pagelist{columns:2;column-gap:28px;line-height:2.1}
 @media(max-width:640px){.pagelist{columns:1}}
+
+/* thumbs (2026-12-30) */
+.card{position:relative;padding-right:134px;min-height:120px}
+.card .thumb{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:106px;height:106px;object-fit:cover}
+@media(max-width:640px){.card{padding-right:102px;min-height:96px}.card .thumb{width:78px;height:78px;right:10px}}
+.pagelist{columns:1;line-height:1.6}
+.pagelist li{margin:8px 0;break-inside:avoid}
+.pagelist a{display:flex;align-items:center;gap:12px}
+.pagelist a img{width:64px;height:64px;object-fit:cover;flex:none}
