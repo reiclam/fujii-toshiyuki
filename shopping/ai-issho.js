@@ -330,17 +330,48 @@ OneSignalDeferred.push(async function(OneSignal) {
   });
 })();
 
-/* --- App Badge リセット（AIショッピングマガジン） ---
-   ページが開かれたら、ホーム画面アイコンの未読バッジを消し、
-   Service Worker側（OneSignalSDKWorker.js）と共有する未読カウンタを0に戻す。
+/* --- App Badge リセット＋新着への案内（AIショッピングマガジン） ---
+   未読カウンタ（Service Worker側と共有）を読んでから消す。
+   トップページ（#new があるページ）で未読があれば、開いた直後に
+   「新着・速報」までなめらかにスクロールして案内し、それから消す。
+   それ以外のページでは従来どおり即消す。
    DB名・ストア名・キーは OneSignalSDKWorker.js と同一にすること。 */
 (function () {
-  try {
-    if (navigator.clearAppBadge) {
-      var p = navigator.clearAppBadge();
-      if (p && p.catch) { p.catch(function () {}); }
-    }
-  } catch (e) {}
+  var clearBadge = function () {
+    try {
+      if (navigator.clearAppBadge) {
+        var p = navigator.clearAppBadge();
+        if (p && p.catch) { p.catch(function () {}); }
+      }
+    } catch (e) {}
+  };
+  var writeZero = function (db) {
+    try {
+      var tx = db.transaction("kv", "readwrite");
+      tx.objectStore("kv").put(0, "unread");
+      tx.oncomplete = function () { db.close(); };
+      tx.onerror = function () { db.close(); };
+    } catch (e) { db.close(); }
+  };
+  var guide = function (target) {
+    var cancelled = false;
+    var cancel = function () { cancelled = true; };
+    window.addEventListener("touchstart", cancel, { passive: true });
+    window.addEventListener("wheel", cancel, { passive: true });
+    var go = function () {
+      if (cancelled) { return; }
+      try { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { target.scrollIntoView(); }
+    };
+    var arm = function () {
+      setTimeout(go, 500);
+      setTimeout(go, 1300);
+      setTimeout(go, 2400);
+    };
+    if (document.readyState === "complete") { arm(); }
+    else { window.addEventListener("load", arm); }
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { arm(); } });
+  };
   try {
     var req = indexedDB.open("ai-magazine-badge", 1);
     req.onupgradeneeded = function () {
@@ -350,15 +381,21 @@ OneSignalDeferred.push(async function(OneSignal) {
     };
     req.onsuccess = function () {
       var db = req.result;
+      var target = document.getElementById("new");
       try {
-        var tx = db.transaction("kv", "readwrite");
-        tx.objectStore("kv").put(0, "unread");
-        tx.oncomplete = function () { db.close(); };
-        tx.onerror = function () { db.close(); };
-      } catch (e) { db.close(); }
+        var tx = db.transaction("kv", "readonly");
+        var get = tx.objectStore("kv").get("unread");
+        get.onsuccess = function () {
+          var unread = get.result || 0;
+          if (target && unread > 0 && !location.hash) { guide(target); }
+          clearBadge();
+          writeZero(db);
+        };
+        get.onerror = function () { clearBadge(); writeZero(db); };
+      } catch (e) { clearBadge(); writeZero(db); }
     };
-    req.onerror = function () {};
-  } catch (e) {}
+    req.onerror = function () { clearBadge(); };
+  } catch (e) { clearBadge(); }
 })();
 
 /* --- 通知リンクの着地点（AIショッピングマガジン） ---
