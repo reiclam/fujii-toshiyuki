@@ -282,15 +282,15 @@ OneSignalDeferred.push(async function(OneSignal) {
       var here = location.pathname.split('/').pop() || 'index.html';
       var items = [
         ['index.html','ホーム','<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>'],
-        ['soudan.html','頼み方','<path d="M4 5h16v11H9l-5 4z"/>'],
-        ['aeawas.html','答え合わせ','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'],
-        ['kawanai.html','買わない','<path d="M3 4h2l2.4 11h10.8l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M5.5 5.5l13 12"/>'],
-        ['jissen.html','実践録','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>']
+        ['search.html','さがす','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'],
+        ['rensai.html','連載','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'],
+        ['ranking.html','ランキング','<path d="M3 21h18"/><path d="M6.5 21v-6"/><path d="M11.5 21V5"/><path d="M16.5 21v-9"/>'],
+        ['kaimono.html','買いもの','<path d="M5.5 8h13l-1.1 11a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8z"/><path d="M9 10.5V6.8a3 3 0 0 1 6 0v3.7"/>','広告・PR含む']
       ];
       var nav = document.createElement('nav');
       nav.className = 'tabbar'; nav.id = 'mag-tabbar';
       nav.innerHTML = items.map(function(it){
-        return '<a href="' + it[0] + '"' + (here === it[0] ? ' class="on"' : '') + '><svg viewBox="0 0 24 24">' + it[2] + '</svg>' + it[1] + '</a>';
+        return '<a href="' + it[0] + '"' + (here === it[0] ? ' class="on"' : '') + '><svg viewBox="0 0 24 24">' + it[2] + '</svg>' + it[1] + (it[3] ? '<small style="font-size:8px;opacity:.75">' + it[3] + '</small>' : '') + '</a>';
       }).join('');
       document.body.appendChild(nav);
     }
@@ -352,7 +352,7 @@ OneSignalDeferred.push(async function(OneSignal) {
    サーバーの累計が取れないときは、保存済みの未読カウンタで代用する。
    DB名・ストア名・キーは OneSignalSDKWorker.js と同一にすること。 */
 (function () {
-  var JSVER = "1231d";
+  var JSVER = "1231f";
   var API = "https://api.reiclam.com/mag";
   var log = function (stage, extra) {
     try {
