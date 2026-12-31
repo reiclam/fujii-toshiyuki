@@ -1,0 +1,36 @@
+/* 無料AIショッピングドリル専用スタイル（magazine.css の変数・流儀に合わせる） */
+.drillq{border-top:1px solid var(--line);padding:28px 0 8px;margin-top:28px}
+.drillq h2{margin-top:0}
+.scene{font-size:16.5px;line-height:1.95}
+.fakeanswer{background:var(--beige);border:1px solid var(--line);border-left:3px solid #c0392b;padding:16px 20px;margin:12px 0}
+.fakeanswer p{font-size:16px;line-height:1.9;margin:0}
+.answer{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:18px 20px;margin:14px 0 22px}
+.answer p{line-height:1.9}
+.memo-line{background:var(--beige);padding:10px 14px;font-size:15px}
+.resultbtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.rbtn{background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;font-family:var(--sans)}
+.rbtn.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.qstatus{font-size:13.5px;color:#6a5a2a;min-height:1.4em;margin:6px 0 0}
+.stampbook{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.stamp{width:86px;height:86px;border:2px solid var(--line);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#b9ac8d;position:relative}
+.stamp .snum{font-size:20px;font-weight:700;font-family:var(--sans)}
+.stamp .smark{display:none;font-size:15px;font-weight:700;color:#c0392b;letter-spacing:.2em}
+.stamp .sdate{font-size:9.5px;color:#8a7a4d;margin-top:2px;text-align:center;line-height:1.3;padding:0 6px}
+.stamp.done{border-color:#c0392b;color:var(--ink)}
+.stamp.done .snum{display:none}
+.stamp.done .smark{display:block}
+#memo-role{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--gold)}
+.memotable{width:100%;border-collapse:collapse;margin:16px 0}
+.memotable th,.memotable td{border:1px solid var(--line);padding:10px 12px;font-size:14.5px;text-align:left;line-height:1.7}
+.memotable th{background:var(--beige);white-space:nowrap;font-family:var(--sans)}
+#btn-memo:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:640px){
+  .stamp{width:62px;height:62px}
+  .stamp .snum{font-size:16px}
+  .stamp .sdate{font-size:8.5px}
+  .rbtn{padding:9px 14px;font-size:13.5px}
+}
+@media print{
+  header.site,footer.site,.pagenav,#drill-start,#stampbook,#drill-progress-note,#codebox,.drillq,#btn-memo{display:none !important}
+  #memo{display:block !important}
+}
