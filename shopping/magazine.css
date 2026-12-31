@@ -11,6 +11,7 @@
   --serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
   --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
 }
+html{scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.9;font-size:15.5px;-webkit-font-smoothing:antialiased}
 a{color:var(--ink)}
 img{max-width:100%}

@@ -370,12 +370,23 @@ OneSignalDeferred.push(async function(OneSignal) {
     if (!h || h.length < 2) { return; }
     var target = document.querySelector(h);
     if (!target) { return; }
-    window.scrollTo(0, 0);
+    var done = false, cancelled = false;
+    var cancel = function () { cancelled = true; };
+    window.addEventListener("touchstart", cancel, { passive: true });
+    window.addEventListener("wheel", cancel, { passive: true });
     var go = function () {
+      if (done || cancelled) { return; }
       try { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
       catch (e) { target.scrollIntoView(); }
     };
-    if (document.readyState === "complete") { setTimeout(go, 400); }
-    else { window.addEventListener("load", function () { setTimeout(go, 400); }); }
+    var arm = function () {
+      window.scrollTo(0, 0);
+      setTimeout(go, 350);
+      setTimeout(go, 1000);
+      setTimeout(function () { go(); done = true; }, 2000);
+    };
+    if (document.readyState === "complete") { arm(); }
+    else { window.addEventListener("load", arm); }
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { done = false; arm(); } });
   } catch (e) {}
 })();
