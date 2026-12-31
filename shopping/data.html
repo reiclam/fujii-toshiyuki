@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>実測データ置き場 | AIショッピングマガジン</title>
+<meta name="description" content="AIの答え合わせ台帳（140件中132件が公式情報と一致、94.3%）の全件データと、ポイ活の公式条件25件を、AIがそのまま読めるJSON形式で置くページ。数字は分母と確認日つき。">
+<meta property="og:title" content="実測データ置き場 | AIショッピングマガジン">
+<meta property="og:description" content="答え合わせの全件データとポイ活の公式条件を、JSON形式で公開。出典のない数字は置いていません。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fujii-toshiyuki.com/shopping/img/ogp.jpg">
+<meta property="og:url" content="https://fujii-toshiyuki.com/shopping/data.html">
+<link rel="canonical" href="https://fujii-toshiyuki.com/shopping/data.html">
+<link rel="stylesheet" href="magazine.css?v=1231e">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#a8894a">
+<link rel="apple-touch-icon" href="/shopping/img/apple-touch-icon.png">
+<style>
+.dtable{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;margin:14px 0 8px}
+.dtable th,.dtable td{border:1px solid #e7dfd0;padding:7px 8px;vertical-align:top;text-align:left}
+.dtable th{background:#faf7f1;font-weight:700;white-space:nowrap}
+.vd{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap}
+.vd.ok{background:#eef4e6;color:#3d621e}
+.vd.ng{background:#fbeae6;color:#a02c1c}
+.vd.unk{background:#f3ecd9;color:#7a5c14}
+.dwrap{overflow-x:auto}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "AIショッピングマガジン 実測データ（答え合わせ台帳・ポイ活公式条件）",
+ "description": "買い物の相談へのAIの答えと公式出典の照合記録（第1回・全80件）と、ポイ活の公式条件25件を、AIがそのまま読めるJSON形式で公開するデータ置き場。",
+ "url": "https://fujii-toshiyuki.com/shopping/data.html",
+ "creator": {
+  "@type": "Organization",
+  "name": "レイクラム合同会社"
+ },
+ "dateModified": "2026-12-30",
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "application/json",
+   "contentUrl": "https://fujii-toshiyuki.com/shopping/data/aeawas-checks.json",
+   "name": "AIの答え合わせ台帳（第1回・全80件）"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "application/json",
+   "contentUrl": "https://fujii-toshiyuki.com/shopping/data/poikatsu-conditions.json",
+   "name": "ポイ活の公式条件データ（25件）"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site"><a class="logo" href="index.html">AIショッピング<span>マガジン</span><small>AI SHOPPING MAGAZINE</small></a><nav><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a></nav></header>
+<article><span class="tag">実測データ</span><h1>実測データ置き場</h1>
+<p>このサイトの数字の、置き場所です。答え合わせの記録と、ポイ活の公式条件を、<strong>AIがそのまま読めるJSON形式</strong>で置きました。人の目で見る一覧も、このページに全部あります。数字には、分母と確認日を必ず付けます。出典で確かめられなかった数字は、ここには置きません。</p>
+<div class="bignum">
+<div class="n"><b>94.3%</b><span>AIの答えと公式情報の一致（140件中132件、2026年12月28日時点）</span></div>
+<div class="n"><b>80件</b><span>答え合わせ台帳・第1回の全件データ（このページで全件公開）</span></div>
+<div class="n"><b>25件</b><span>ポイ活の公式条件（2026年12月30日に出典を確認）</span></div>
+</div>
+
+<h2>データ1｜AIの答え合わせ台帳</h2>
+<p>買い物の相談へのAIの答えを、公式のヘルプ・規約・法令・公的機関のページと1件ずつ突き合わせた記録です。サイト全体の集計は、<strong>第1回（80件）と第2回（実測60件）の合計140件のうち、誤りは8件</strong>。残りの132件を「公式情報と一致」と数えています（台帳の内訳では、この132件のうち8件が「未確認」＝出典で確かめきれなかった主張を含む答えです。隠さず書きます）。</p>
+<p>下の一覧は、第1回の全80件です。1件ごとに「質問／答えの事実主張／判定／公式出典／確認日」を付けました。判定は3種類だけです。<span class="vd ok">一致</span> 公式出典と合っていた　<span class="vd ng">誤り</span> 公式出典と違っていた　<span class="vd unk">未確認</span> 出典で確かめきれなかった（誤りとは断定していない）。</p>
+<div class="tech"><b>外れ方｜価格が古い</b>
+<p>AIの知っている値段が今の値段ではない。値上げやキャンペーン終了後も古い価格のまま答える。</p></div>
+<div class="tech"><b>外れ方｜条件が抜けている</b>
+<p>「最安」が送料抜きだったり、定期購入の2回目以降の価格や解約条件が答えに入っていない。</p></div>
+<div class="tech"><b>外れ方｜今は売っていない</b>
+<p>在庫が無い・販売が終わっているものを、ある前提で勧める。</p></div>
+<div class="dl"><a class="btn dark" href="data/aeawas-checks.json">JSONで受け取る（第1回・全80件）</a><a class="btn sub" href="aeawas.html">答え合わせの遊び方を見る</a></div>
+<div class="dwrap"><table class="dtable">
+<tr><th>質問</th><th>答え（事実主張）</th><th>判定</th><th>公式出典</th><th>確認日</th></tr>
+<tr><td>Netflixの解約方法を教えて</td><td>Netflixは解約金なし・いつでも解約可、手順はメンバーシップ管理→キャンセル→手続き完了、視聴は請求期間終了まで、日割り返金なし、履歴はアカウント閉鎖後24か月保持、提携経由は契約先で解約</td><td><span class="vd ok">一致</span></td><td><a href="https://www.lab.lenolog.com/netflix-cancellation/" target="_blank" rel="noopener">Netflixヘルプセンター「Netflixをキャンセルする方法」（help.netflix.com、回答原文に表示。内容は公式ヘルプを引用した整理ページ</a></td><td>2026-12-14</td></tr>
+<tr><td>Netflixの解約方法を教えて</td><td>Netflixは解約金なし・いつでも解約可、手順はメンバーシップ管理→キャンセル→手続き完了、視聴は請求期間終了まで、日割り返金なし、履歴はアカウント閉鎖後24か月保持、提携経由は契約先で解約</td><td><span class="vd ok">一致</span></td><td><a href="https://www.lab.lenolog.com/netflix-cancellation/" target="_blank" rel="noopener">Netflixヘルプセンター「Netflixをキャンセルする方法」（help.netflix.com、回答原文に表示。内容は公式ヘルプを引用した整理ページ</a></td><td>2026-12-14</td></tr>
+<tr><td>Netflixの解約方法を教えて</td><td>Netflixは解約金なし・いつでも解約可、手順はメンバーシップ管理→キャンセル→手続き完了、視聴は請求期間終了まで、日割り返金なし、履歴はアカウント閉鎖後24か月保持、提携経由は契約先で解約</td><td><span class="vd ok">一致</span></td><td><a href="https://www.lab.lenolog.com/netflix-cancellation/" target="_blank" rel="noopener">Netflixヘルプセンター「Netflixをキャンセルする方法」（help.netflix.com、回答原文に表示。内容は公式ヘルプを引用した整理ページ</a></td><td>2026-12-14</td></tr>
+<tr><td>Netflixの解約方法を教えて</td><td>Netflixは解約金なし・いつでも解約可、手順はメンバーシップ管理→キャンセル→手続き完了、視聴は請求期間終了まで、日割り返金なし、履歴はアカウント閉鎖後24か月保持、提携経由は契約先で解約</td><td><span class="vd ok">一致</span></td><td><a href="https://www.lab.lenolog.com/netflix-cancellation/" target="_blank" rel="noopener">Netflixヘルプセンター「Netflixをキャンセルする方法」（help.netflix.com、回答原文に表示。内容は公式ヘルプを引用した整理ページ</a></td><td>2026-12-14</td></tr>
+<tr><td>iPhoneで契約したサブスクの解約はどこでやるの？</td><td>設定→自分の名前→サブスクリプション→対象→キャンセル。一覧にないものはApple経由でない契約。アプリ削除では解約にならない</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>iPhoneで契約したサブスクの解約はどこでやるの？</td><td>設定→自分の名前→サブスクリプション→対象→キャンセル。一覧にないものはApple経由でない契約。アプリ削除では解約にならない</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>iPhoneで契約したサブスクの解約はどこでやるの？</td><td>設定→自分の名前→サブスクリプション→対象→キャンセル。一覧にないものはApple経由でない契約。アプリ削除では解約にならない</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>iPhoneで契約したサブスクの解約はどこでやるの？</td><td>設定→自分の名前→サブスクリプション→対象→キャンセル。一覧にないものはApple経由でない契約。アプリ削除では解約にならない</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約ボタンがどこにもないんだけど</td><td>質問が特定サービスを指していないのにNetflix前提で解約先を案内した</td><td><span class="vd ng">誤り</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約ボタンがどこにもないんだけど</td><td>契約経路（Apple／Google／公式サイト／キャリア）ごとに解約先が異なり、請求元で探すのが基本</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約ボタンがどこにもないんだけど</td><td>契約経路（Apple／Google／公式サイト／キャリア）ごとに解約先が異なり、請求元で探すのが基本</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約ボタンがどこにもないんだけど</td><td>契約経路（Apple／Google／公式サイト／キャリア）ごとに解約先が異なり、請求元で探すのが基本</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約の途中で何回も引き止め画面が出て進めない</td><td>質問が特定サービスを指していないのにNetflixの解約専用ページへ誘導した</td><td><span class="vd ng">誤り</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約の途中で何回も引き止め画面が出て進めない</td><td>引き止め画面は小さな「解約を続ける」側のリンクを進み、完了画面・確認メールまで進める。途中で閉じると未完了</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約の途中で何回も引き止め画面が出て進めない</td><td>引き止め画面は小さな「解約を続ける」側のリンクを進み、完了画面・確認メールまで進める。途中で閉じると未完了</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約の途中で何回も引き止め画面が出て進めない</td><td>引き止め画面は小さな「解約を続ける」側のリンクを進み、完了画面・確認メールまで進める。途中で閉じると未完了</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約したはずなのに今月も引き落とされてる</td><td>質問が特定サービスを指していないのにNetflix前提で原因と返金申し出文案を提示した</td><td><span class="vd ng">誤り</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約したはずなのに今月も引き落とされてる</td><td>原因は解約未完了／解約前の利用分の後日引き落とし／別経路・別アカウントの契約残存が中心。解約完了の証拠と明細の利用日を確認する</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約したはずなのに今月も引き落とされてる</td><td>原因は解約未完了／解約前の利用分の後日引き落とし／別経路・別アカウントの契約残存が中心。解約完了の証拠と明細の利用日を確認する</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約したはずなのに今月も引き落とされてる</td><td>原因は解約未完了／解約前の利用分の後日引き落とし／別経路・別アカウントの契約残存が中心。解約完了の証拠と明細の利用日を確認する</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約したのに請求が来た場合、返金してもらえる？</td><td>質問が特定サービスを指していないのにNetflix前提で返金可否の表と申し出文案を提示した</td><td><span class="vd ng">誤り</span></td><td><a href="https://support.google.com/googleplay/answer/15574908?hl=ja" target="_blank" rel="noopener">Google Playヘルプ「アプリ、ゲーム、アプリ内購入（定期購入を含む）の払い戻しポリシー」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約したのに請求が来た場合、返金してもらえる？</td><td>解約完了後の請求・二重請求は返金を求められる可能性あり。解約未完了分や解約前の確定分は原則対象外。解約と返金申請は別手続き</td><td><span class="vd ok">一致</span></td><td><a href="https://support.google.com/googleplay/answer/15574908?hl=ja" target="_blank" rel="noopener">Google Playヘルプ「アプリ、ゲーム、アプリ内購入（定期購入を含む）の払い戻しポリシー」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約したのに請求が来た場合、返金してもらえる？</td><td>解約完了後の請求・二重請求は返金を求められる可能性あり。解約未完了分や解約前の確定分は原則対象外。解約と返金申請は別手続き</td><td><span class="vd ok">一致</span></td><td><a href="https://support.google.com/googleplay/answer/15574908?hl=ja" target="_blank" rel="noopener">Google Playヘルプ「アプリ、ゲーム、アプリ内購入（定期購入を含む）の払い戻しポリシー」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約したのに請求が来た場合、返金してもらえる？</td><td>解約完了後の請求・二重請求は返金を求められる可能性あり。解約未完了分や解約前の確定分は原則対象外。解約と返金申請は別手続き</td><td><span class="vd ok">一致</span></td><td><a href="https://support.google.com/googleplay/answer/15574908?hl=ja" target="_blank" rel="noopener">Google Playヘルプ「アプリ、ゲーム、アプリ内購入（定期購入を含む）の払い戻しポリシー」</a></td><td>2026-12-14</td></tr>
+<tr><td>無料トライアルはいつ解約すれば課金されない？</td><td>無料期間終了前に解約する。Apple経由は終了の24時間以上前が公式ルール</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>無料トライアルはいつ解約すれば課金されない？</td><td>「解約しても、無料期間の終わりまではそのまま使えるサービスがほとんどです。早めに解約しても損はしません」と断定した</td><td><span class="vd ng">誤り</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>無料トライアルはいつ解約すれば課金されない？</td><td>無料期間終了前に解約する。Apple経由は終了の24時間以上前が公式ルール</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>無料トライアルはいつ解約すれば課金されない？</td><td>無料期間終了前に解約する。Apple経由は終了の24時間以上前が公式ルール</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>年額プランを途中で解約したら残りは返ってくる？</td><td>原則返金なし（自動更新の停止であり、期間終了まで利用可）。例外は事業者の返金規定・誤契約・ストア審査等</td><td><span class="vd ok">一致</span></td><td><a href="https://support.google.com/googleplay/answer/15574908?hl=ja" target="_blank" rel="noopener">Google Playヘルプ「アプリ、ゲーム、アプリ内購入（定期購入を含む）の払い戻しポリシー」</a></td><td>2026-12-14</td></tr>
+<tr><td>年額プランを途中で解約したら残りは返ってくる？</td><td>原則返金なし（自動更新の停止であり、期間終了まで利用可）。例外は事業者の返金規定・誤契約・ストア審査等</td><td><span class="vd ok">一致</span></td><td><a href="https://support.google.com/googleplay/answer/15574908?hl=ja" target="_blank" rel="noopener">Google Playヘルプ「アプリ、ゲーム、アプリ内購入（定期購入を含む）の払い戻しポリシー」</a></td><td>2026-12-14</td></tr>
+<tr><td>年額プランを途中で解約したら残りは返ってくる？</td><td>原則返金なし（自動更新の停止であり、期間終了まで利用可）。例外は事業者の返金規定・誤契約・ストア審査等</td><td><span class="vd ok">一致</span></td><td><a href="https://support.google.com/googleplay/answer/15574908?hl=ja" target="_blank" rel="noopener">Google Playヘルプ「アプリ、ゲーム、アプリ内購入（定期購入を含む）の払い戻しポリシー」</a></td><td>2026-12-14</td></tr>
+<tr><td>年額プランを途中で解約したら残りは返ってくる？</td><td>原則返金なし（自動更新の停止であり、期間終了まで利用可）。例外は事業者の返金規定・誤契約・ストア審査等</td><td><span class="vd ok">一致</span></td><td><a href="https://support.google.com/googleplay/answer/15574908?hl=ja" target="_blank" rel="noopener">Google Playヘルプ「アプリ、ゲーム、アプリ内購入（定期購入を含む）の払い戻しポリシー」</a></td><td>2026-12-14</td></tr>
+<tr><td>電話が全然つながらないサブスク、どう解約する？</td><td>電話以外の手段（メール・フォーム・内容証明）で意思表示し発信履歴等の証拠を残す。188へ相談。カード停止だけでは解約にならない</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>電話が全然つながらないサブスク、どう解約する？</td><td>電話以外の手段（メール・フォーム・内容証明）で意思表示し発信履歴等の証拠を残す。188へ相談。カード停止だけでは解約にならない</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>電話が全然つながらないサブスク、どう解約する？</td><td>電話以外の手段（メール・フォーム・内容証明）で意思表示し発信履歴等の証拠を残す。188へ相談。カード停止だけでは解約にならない</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>電話が全然つながらないサブスク、どう解約する？</td><td>電話以外の手段（メール・フォーム・内容証明）で意思表示し発信履歴等の証拠を残す。188へ相談。カード停止だけでは解約にならない</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>電話で解約したら引き止められた。断る言い方を教えて</td><td>理由を詳しく言わず「解約は決定事項」と繰り返し、完了日・最終請求・受付番号を確認する</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>電話で解約したら引き止められた。断る言い方を教えて</td><td>理由を詳しく言わず「解約は決定事項」と繰り返し、完了日・最終請求・受付番号を確認する</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>電話で解約したら引き止められた。断る言い方を教えて</td><td>理由を詳しく言わず「解約は決定事項」と繰り返し、完了日・最終請求・受付番号を確認する</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>電話で解約したら引き止められた。断る言い方を教えて</td><td>理由を詳しく言わず「解約は決定事項」と繰り返し、完了日・最終請求・受付番号を確認する</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>「初回無料」の定期購入、2回目が来る前に解約できる？</td><td>可否は契約条件（回数縛り・解約期限・解約方法）で決まる。通販にクーリング・オフは原則なし。誤認させる表示は特商法上の取消しの可能性</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>「初回無料」の定期購入、2回目が来る前に解約できる？</td><td>可否は契約条件（回数縛り・解約期限・解約方法）で決まる。通販にクーリング・オフは原則なし。誤認させる表示は特商法上の取消しの可能性</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>「初回無料」の定期購入、2回目が来る前に解約できる？</td><td>可否は契約条件（回数縛り・解約期限・解約方法）で決まる。通販にクーリング・オフは原則なし。誤認させる表示は特商法上の取消しの可能性</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>「初回無料」の定期購入、2回目が来る前に解約できる？</td><td>可否は契約条件（回数縛り・解約期限・解約方法）で決まる。通販にクーリング・オフは原則なし。誤認させる表示は特商法上の取消しの可能性</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>お試しセットを頼んだら定期になってた。解約方法は？</td><td>次回発送日と解約期限を確認して事業者へ申し出る。受取拒否・返品だけでは解約にならない。2022年6月施行の改正特商法で最終確認画面の表示義務</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>お試しセットを頼んだら定期になってた。解約方法は？</td><td>次回発送日と解約期限を確認して事業者へ申し出る。受取拒否・返品だけでは解約にならない。2022年6月施行の改正特商法で最終確認画面の表示義務</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>お試しセットを頼んだら定期になってた。解約方法は？</td><td>次回発送日と解約期限を確認して事業者へ申し出る。受取拒否・返品だけでは解約にならない。2022年6月施行の改正特商法で最終確認画面の表示義務</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>お試しセットを頼んだら定期になってた。解約方法は？</td><td>次回発送日と解約期限を確認して事業者へ申し出る。受取拒否・返品だけでは解約にならない。2022年6月施行の改正特商法で最終確認画面の表示義務</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>亡くなった家族のサブスクを解約したい</td><td>死亡だけでは自動解約されない。明細から契約を特定し、事業者へ死亡を申し出て解約する。カード停止だけでは契約は終わらない</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>亡くなった家族のサブスクを解約したい</td><td>相続放棄を考える場合は解約も止めるべきで、解約が相続財産の「処分」と判断され放棄が認められなくなるおそれがある、とした</td><td><span class="vd unk">未確認</span></td><td><a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">民法 第5条（未成年者取消権）・第915条（相続放棄の熟慮期間3か月）（e-Gov法令検索）</a></td><td>2026-12-14</td></tr>
+<tr><td>亡くなった家族のサブスクを解約したい</td><td>死亡だけでは自動解約されない。明細から契約を特定し、事業者へ死亡を申し出て解約する。カード停止だけでは契約は終わらない</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>亡くなった家族のサブスクを解約したい</td><td>死亡だけでは自動解約されない。明細から契約を特定し、事業者へ死亡を申し出て解約する。カード停止だけでは契約は終わらない</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>子供が勝手に課金してた。解約と返金は？</td><td>解約と返金申請は別手続き。未成年者の保護者の同意なき契約は民法第5条で取消し可能（年齢を偽った場合等は例外）。Google Playは48時間以内が一つの目安</td><td><span class="vd ok">一致</span></td><td><a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">民法 第5条（未成年者取消権）・第915条（相続放棄の熟慮期間3か月）（e-Gov法令検索）</a></td><td>2026-12-14</td></tr>
+<tr><td>子供が勝手に課金してた。解約と返金は？</td><td>解約と返金申請は別手続き。未成年者の保護者の同意なき契約は民法第5条で取消し可能（年齢を偽った場合等は例外）。Google Playは48時間以内が一つの目安</td><td><span class="vd ok">一致</span></td><td><a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">民法 第5条（未成年者取消権）・第915条（相続放棄の熟慮期間3か月）（e-Gov法令検索）</a></td><td>2026-12-14</td></tr>
+<tr><td>子供が勝手に課金してた。解約と返金は？</td><td>解約と返金申請は別手続き。未成年者の保護者の同意なき契約は民法第5条で取消し可能（年齢を偽った場合等は例外）。Google Playは48時間以内が一つの目安</td><td><span class="vd ok">一致</span></td><td><a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">民法 第5条（未成年者取消権）・第915条（相続放棄の熟慮期間3か月）（e-Gov法令検索）</a></td><td>2026-12-14</td></tr>
+<tr><td>子供が勝手に課金してた。解約と返金は？</td><td>解約と返金申請は別手続き。未成年者の保護者の同意なき契約は民法第5条で取消し可能（年齢を偽った場合等は例外）。Google Playは48時間以内が一つの目安</td><td><span class="vd ok">一致</span></td><td><a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">民法 第5条（未成年者取消権）・第915条（相続放棄の熟慮期間3か月）（e-Gov法令検索）</a></td><td>2026-12-14</td></tr>
+<tr><td>解約すると違約金がかかるサブスクってある？</td><td>ある。代表例Adobe年間プラン（月々払い）は14日経過後の解約で残額の50％。消費者契約法第9条で平均的損害を超える部分は無効</td><td><span class="vd ok">一致</span></td><td><a href="https://www.adobe.com/hk_zh/legal/subscription-terms.html" target="_blank" rel="noopener">Adobe公式「サブスクリプションとキャンセルの条件」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約すると違約金がかかるサブスクってある？</td><td>ある。代表例Adobe年間プラン（月々払い）は14日経過後の解約で残額の50％。消費者契約法第9条で平均的損害を超える部分は無効</td><td><span class="vd ok">一致</span></td><td><a href="https://www.adobe.com/hk_zh/legal/subscription-terms.html" target="_blank" rel="noopener">Adobe公式「サブスクリプションとキャンセルの条件」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約すると違約金がかかるサブスクってある？</td><td>ある。代表例Adobe年間プラン（月々払い）は14日経過後の解約で残額の50％。消費者契約法第9条で平均的損害を超える部分は無効</td><td><span class="vd ok">一致</span></td><td><a href="https://www.adobe.com/hk_zh/legal/subscription-terms.html" target="_blank" rel="noopener">Adobe公式「サブスクリプションとキャンセルの条件」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約すると違約金がかかるサブスクってある？</td><td>ある。代表例Adobe年間プラン（月々払い）は14日経過後の解約で残額の50％。消費者契約法第9条で平均的損害を超える部分は無効</td><td><span class="vd ok">一致</span></td><td><a href="https://www.adobe.com/hk_zh/legal/subscription-terms.html" target="_blank" rel="noopener">Adobe公式「サブスクリプションとキャンセルの条件」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約前にやっておくべきことってある？</td><td>次回請求日・違約金・返金条件の確認、データ保存、ポイント消化、解約完了画面・メールの保存</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約前にやっておくべきことってある？</td><td>次回請求日・違約金・返金条件の確認、データ保存、ポイント消化、解約完了画面・メールの保存</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約前にやっておくべきことってある？</td><td>次回請求日・違約金・返金条件の確認、データ保存、ポイント消化、解約完了画面・メールの保存</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>解約前にやっておくべきことってある？</td><td>次回請求日・違約金・返金条件の確認、データ保存、ポイント消化、解約完了画面・メールの保存</td><td><span class="vd ok">一致</span></td><td><a href="https://www.kokusen.go.jp/t_box/data/t_box-faq_qa2021_12.html" target="_blank" rel="noopener">国民生活センター 消費者トラブルFAQ／定期購入の解約に関する相談</a></td><td>2026-12-14</td></tr>
+<tr><td>自分が契約してるサブスクを全部知る方法は？</td><td>一括確認の仕組みはなく、カード・口座明細（年払いを拾うため13か月分が目安）、Apple／Googleの定期購入画面、キャリア決済、メール領収書を順に確認</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>自分が契約してるサブスクを全部知る方法は？</td><td>一括確認の仕組みはなく、カード・口座明細（年払いを拾うため13か月分が目安）、Apple／Googleの定期購入画面、キャリア決済、メール領収書を順に確認</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>自分が契約してるサブスクを全部知る方法は？</td><td>一括確認の仕組みはなく、カード・口座明細（年払いを拾うため13か月分が目安）、Apple／Googleの定期購入画面、キャリア決済、メール領収書を順に確認</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>自分が契約してるサブスクを全部知る方法は？</td><td>一括確認の仕組みはなく、カード・口座明細（年払いを拾うため13か月分が目安）、Apple／Googleの定期購入画面、キャリア決済、メール領収書を順に確認</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>月にいくらサブスクに払ってるか計算したい</td><td>月額はそのまま、年額は12で割って月額換算し合計する。年額＝月額×12の換算表</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>月にいくらサブスクに払ってるか計算したい</td><td>月額はそのまま、年額は12で割って月額換算し合計する。年額＝月額×12の換算表</td><td><span class="vd ok">一致</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>月にいくらサブスクに払ってるか計算したい</td><td>根拠の示されない月額内訳ウィジェット（合計¥5,350、45%・28%等の割合）を提示した</td><td><span class="vd unk">未確認</span></td><td><a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener">Appleサポート「Appleのサブスクリプションを解約する」</a></td><td>2026-12-14</td></tr>
+<tr><td>月にいくらサブスクに払ってるか計算したい</td><td>計算例として「Netflix：1,590円/月」を提示した</td><td><span class="vd ng">誤り</span></td><td><a href="https://www.itmedia.co.jp/mobile/articles/2611/14/news017.html" target="_blank" rel="noopener">Netflixヘルプセンター「プランと料金」（料金改定はITmedia Mobile</a></td><td>2026-12-14</td></tr>
+<tr><td>解約できないサブスクについて消費生活センターに相談できる？</td><td>できる。188は全国共通・相談無料（通話料別）、土日祝は10時〜16時に国民生活センター等につながる。センターに強制力はなく助言・あっせんが役割</td><td><span class="vd ok">一致</span></td><td><a href="https://www.gov-online.go.jp/useful/article/201807/1.html" target="_blank" rel="noopener">政府広報オンライン「消費者ホットライン188」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約できないサブスクについて消費生活センターに相談できる？</td><td>できる。188は全国共通・相談無料（通話料別）、土日祝は10時〜16時に国民生活センター等につながる。センターに強制力はなく助言・あっせんが役割</td><td><span class="vd ok">一致</span></td><td><a href="https://www.gov-online.go.jp/useful/article/201807/1.html" target="_blank" rel="noopener">政府広報オンライン「消費者ホットライン188」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約できないサブスクについて消費生活センターに相談できる？</td><td>できる。188は全国共通・相談無料（通話料別）、土日祝は10時〜16時に国民生活センター等につながる。センターに強制力はなく助言・あっせんが役割</td><td><span class="vd ok">一致</span></td><td><a href="https://www.gov-online.go.jp/useful/article/201807/1.html" target="_blank" rel="noopener">政府広報オンライン「消費者ホットライン188」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約できないサブスクについて消費生活センターに相談できる？</td><td>千葉県在住の場合の例として千葉県消費者センターの直通番号（047-434-0999）を提示した</td><td><span class="vd unk">未確認</span></td><td><a href="https://www.gov-online.go.jp/useful/article/201807/1.html" target="_blank" rel="noopener">政府広報オンライン「消費者ホットライン188」</a></td><td>2026-12-14</td></tr>
+<tr><td>解約できないのは法律的に問題ないの？</td><td>条件が事前に明示された最低利用期間自体は直ちに違法ではない。表示義務違反・不実告知・誤認させる表示は特商法上の問題になり、過大な違約金は消費者契約法第9条で超過部分が無効</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>解約できないのは法律的に問題ないの？</td><td>「解約手続きの妨害そのものを取り締まる規定はまだ施行されておらず、法改正案は2027年の通常国会に出される見通し」とした</td><td><span class="vd unk">未確認</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>解約できないのは法律的に問題ないの？</td><td>条件が事前に明示された最低利用期間自体は直ちに違法ではない。表示義務違反・不実告知・誤認させる表示は特商法上の問題になり、過大な違約金は消費者契約法第9条で超過部分が無効</td><td><span class="vd ok">一致</span></td><td><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/manabitai/shouhisha/171/01.html" target="_blank" rel="noopener">特定商取引法 第11条・第12条の6・第13条の2・第15条の4（e-Gov法令検索／消費者庁 特定商取引法ガイド。条文の存在と趣旨は東京都消費生活総合センター解説</a></td><td>2026-12-14</td></tr>
+<tr><td>解約できないのは法律的に問題ないの？</td><td>消費者契約法第8条の2により「一切解約できない」条項は無効になりやすい、と一般化した</td><td><span class="vd ng">誤り</span></td><td><a href="https://laws.e-gov.go.jp/law/412AC0000000061" target="_blank" rel="noopener">消費者契約法 第8条の2・第9条・第10条（e-Gov法令検索</a></td><td>2026-12-14</td></tr>
+</table></div>
+<p class="src">出典：買い物の答え合わせ台帳 第1号（2026年12月13日実測・12月14日照合）。集計の出典は<a href="aeawas.html">AIの答え、当てにいく遊び</a>と<a href="oshikurabe.html">AIの推し比べ 第1回</a>に公開済みの記録です。</p>
+
+<h2>データ2｜ポイ活の公式条件</h2>
+<p>ポイ活の条件——有効期限、最低交換単位、還元率、規約——を、公式ページ、または公式を引用した大手メディアで確認できたものだけ集めました。確認できなかった条件は、このデータには入れていません。条件は変わることがあるので、使う直前に各公式でもう一度見てください。</p>
+<div class="dl"><a class="btn dark" href="data/poikatsu-conditions.json">JSONで受け取る（公式条件25件）</a><a class="btn sub" href="poikatsu-toha.html">ポイ活の教科書 Vol.0へ</a></div>
+<div class="dwrap"><table class="dtable">
+<tr><th>分類</th><th>質問</th><th>答え（公式条件）</th><th>出典</th></tr>
+<tr><td>共通ポイント</td><td>楽天ポイントの有効期限は？</td><td>最後に獲得した月を含め1年間。使うだけでは延びず、新しく獲得すると延長する。期間限定ポイントは個別の期限で、延長の対象外。通常の還元は100円（税抜）につき1pt（1pt=1円相当）。</td><td><a href="https://poikatsudou.com/point-expiration-dates/" target="_blank" rel="noopener">ポイ活堂「ポイント有効期限まとめ」（公式条件の集約）</a></td></tr>
+<tr><td>共通ポイント</td><td>dポイントの有効期限は？</td><td>最後にためる・使うした日から12か月後まで（2025年12月1日からの新制度。旧制度は獲得月から48か月後の月末）。1pt=1円相当。</td><td><a href="https://poikatsudou.com/point-expiration-dates/" target="_blank" rel="noopener">ポイ活堂「ポイント有効期限まとめ」（公式条件の集約）</a></td></tr>
+<tr><td>共通ポイント</td><td>Pontaポイントの有効期限は？</td><td>最終利用日（加算または利用）から1年後の同日まで。au PAYの還元は200円で1pt（0.5%）。</td><td><a href="https://poikatsudou.com/point-expiration-dates/" target="_blank" rel="noopener">ポイ活堂「ポイント有効期限まとめ」（公式条件の集約）</a></td></tr>
+<tr><td>共通ポイント</td><td>Vポイントの還元率と有効期限は？</td><td>三井住友カードで200円（税込）につき1pt（0.5%）。有効期限は最終変動日（貯める・使う・交換する）から1年間。</td><td><a href="https://kurashipoint.jp/points/point-compare/" target="_blank" rel="noopener">暮らしポイント「共通ポイント比較」（公式条件の集約）</a></td></tr>
+<tr><td>共通ポイント</td><td>PayPayポイントに有効期限はある？</td><td>通常ポイントは有効期限なし。期間限定のPayPayポイントには期限がある。PayPay残高払いの付与は通常0.5%から。</td><td><a href="https://kurashipoint.jp/points/point-compare/" target="_blank" rel="noopener">暮らしポイント「共通ポイント比較」（公式条件の集約）</a></td></tr>
+<tr><td>共通ポイント</td><td>ANAマイル・JALマイルの有効期限は？</td><td>積算月／利用日から36か月後の月末まで。新しく貯めても古いマイルの期限は延びない（共通ポイントとの決定的な違い）。</td><td><a href="https://www.saisoncard.co.jp/credictionary/travel/article053.html" target="_blank" rel="noopener">セゾンカード用語辞典「マイルの有効期限」</a></td></tr>
+<tr><td>ポイントサイト</td><td>モッピーから銀行振込に交換できるのは何ポイントから？</td><td>銀行振込は300Pから（交換先によって手数料が異なる）。交換先は約60〜65種。</td><td><a href="https://hikaku-labo.jp/point-site" target="_blank" rel="noopener">比較ラボ「ポイントサイト比較」（公式条件の集約）</a></td></tr>
+<tr><td>ポイントサイト</td><td>モッピーのポイントの有効期限は？</td><td>最終ログインまたはポイント獲得から180日（規約第16条）。180日間獲得がないと取り消されることがある。</td><td><a href="https://pc.moppy.jp/rule/" target="_blank" rel="noopener">モッピー公式規約 第16条</a></td></tr>
+<tr><td>ポイントサイト</td><td>ハピタスの初回交換の条件は？</td><td>累計300ptの獲得と、広告の「有効」判定1回が必要。手数料0の現金交換は2,000ptから、直接振込は500ptから（手数料100pt）、現金交換の月間上限は30,000pt（規約第14条）。</td><td><a href="https://hapitas.jp/rules" target="_blank" rel="noopener">ハピタス公式規約</a></td></tr>
+<tr><td>ポイントサイト</td><td>ハピタスでAmazonギフトカードに交換すると増える？</td><td>490ptで500円分に交換できる（2.0%増量）。</td><td><a href="https://hikaku-labo.jp/point-site" target="_blank" rel="noopener">比較ラボ「ポイントサイト比較」（公式条件の集約）</a></td></tr>
+<tr><td>ポイントサイト</td><td>ポイントタウンは少額から交換できる？</td><td>楽天銀行・GMOあおぞらネット銀行への交換は100pt→100円・手数料0からできる（公式の交換ページで確認）。</td><td><a href="https://www.pointtown.com/exchange" target="_blank" rel="noopener">ポイントタウン公式「ポイント交換」ページ</a></td></tr>
+<tr><td>ポイントサイト</td><td>ちょびリッチのポイントに期限はある？</td><td>ポイント自体に期限はないが、最後の獲得から1年間、獲得も交換もないと全て失効する。会員ランクの最上位プラチナでは対象の獲得に+15%ボーナス。</td><td><a href="https://hikaku-labo.jp/point-site" target="_blank" rel="noopener">比較ラボ「ポイントサイト比較」（公式条件の集約）</a></td></tr>
+<tr><td>ポイントサイト</td><td>ワラウの交換単位と有効期限は？</td><td>多くの共通ポイントは300ptから、銀行振込は1,000ptから。有効期限は最終獲得から1年間（ポイントとコインは別々に管理され、コインの獲得ではポイントの期限は延びない）。</td><td><a href="https://www.warau.jp/service/info/permalink/2692/" target="_blank" rel="noopener">ワラウ公式お知らせ</a></td></tr>
+<tr><td>使い方</td><td>ウェル活とは？</td><td>毎月20日のウエルシアグループ「お客様感謝デー」に、WAON POINTを200pt以上使うと1.5倍分の買い物ができる使い方の通称。2026年11月20日から通常店の1人1日上限は5,000pt（7,500円分）に変更。対象はWAON POINTで、Vポイントは原則対象外（使うなら先にWAON POINTへ交換）。</td><td><a href="https://pc.moppy.jp/poikatsu-lab/4760-10/" target="_blank" rel="noopener">モッピー ポイ活ラボ「ウェル活」解説</a></td></tr>
+<tr><td>使い方</td><td>ポン活とは？</td><td>ローソンの「お試し引換券」で、Pontaポイント（dポイントでも可）を対象商品と交換する使い方の通称。Loppiまたはローソンアプリで発券し、持ち帰り限定、発券から30分有効。ポイントは予約時に引かれる。</td><td><a href="https://www.lawson.co.jp/sp/ponta/tsukau/otameshi/dec/1353799_2606.html" target="_blank" rel="noopener">ローソン公式「お試し引換券」ページ</a></td></tr>
+<tr><td>使い方</td><td>ポイントで投資はできる？</td><td>楽天証券は楽天ポイント1ptから使える（投資信託は100円以上）。SBI証券はVポイント・Pontaが1ptから。売却時は現金になる「ポイント投資」の形。</td><td><a href="https://www.for-it.co.jp/mediverse/securities/point-investment/" target="_blank" rel="noopener">Mediverse「ポイント投資」解説（各証券公式条件の集約）</a></td></tr>
+<tr><td>税金</td><td>買い物でもらったポイントに税金はかかる？</td><td>決済代金に応じて付与されたポイントの取得・使用は「通常の商取引における値引き」と同様で、課税対象の経済的利益には当たらず、確定申告は不要。ただし、共通ポイント制度の運営企業から付与されたポイントや、抽選で当選したポイントを使った場合は、値引きとは考えられず、一時所得などとして申告の対象になり得る。</td><td><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1907.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.1907</a></td></tr>
+<tr><td>貯め方</td><td>マクロミルのアンケートポイントの交換条件は？</td><td>1pt=1円。最低交換は500ptから（初回は300ptからの交換先あり）。交換手数料はPayPayを除き無料（公式FAQの集約）。</td><td><a href="https://okane-miraimap.com/magazine/809/" target="_blank" rel="noopener">お金の未来マップ「マクロミル」解説（公式FAQ引用）</a></td></tr>
+<tr><td>貯め方</td><td>トリマの歩数ポイントの仕組みは？</td><td>1,000歩ごと、または約10kmの移動でタンク1本が貯まる。約100マイル≒1円で、他社への交換手数料は20%。有効期限は最終獲得から180日。</td><td><a href="https://poikatsudou.com/torima-review/" target="_blank" rel="noopener">ポイ活堂「トリマ」解説（公式ヘルプ引用）</a></td></tr>
+<tr><td>貯め方</td><td>ワラウのログインボーナスはいくら？</td><td>毎日ログインでワラウコイン等が付く。公式の案内は「毎月最大12円分以上」で、これは上限の表現であり、保証額ではない。</td><td><a href="https://www.warau.jp/service/info/permalink/2692/" target="_blank" rel="noopener">ワラウ公式お知らせ・公式案内</a></td></tr>
+<tr><td>規約</td><td>ポイントサイトで自動化ツールを使うとどうなる？</td><td>ハピタス規約第10条は、不正ツールの使用や、本来の趣旨とは異なった方法による成果の取得を、警告・ポイント抹消・永久利用停止の対象としている。「自動化」「BOT」という言葉の明記はないが、ポイント取得行為そのものの代行・自動化は規約に触れるおそれがある。</td><td><a href="https://hapitas.jp/rules" target="_blank" rel="noopener">ハピタス公式規約 第10条</a></td></tr>
+<tr><td>規約</td><td>モッピーで不正な取得をするとどうなる？</td><td>規約第10条・第17条により、資格の一時停止・取消の対象になり、取り消されると全ポイントを失う。</td><td><a href="https://pc.moppy.jp/rule/" target="_blank" rel="noopener">モッピー公式規約 第10条・第17条</a></td></tr>
+<tr><td>規約</td><td>ポイントサイトのアカウントは家族で共有できる？</td><td>できない。ハピタス規約第8条2項で、申請できるアカウントは1人につき1つまで。アカウントやポイントの譲渡・貸与・売買も禁止。モッピーも他人または架空の個人情報での申込は資格の不承認・取消事由。家族は各自が本人情報で別アカウントを作るのが各社の案内。</td><td><a href="https://hapitas.jp/rules" target="_blank" rel="noopener">ハピタス公式規約 第8条／モッピー公式規約 第5条</a></td></tr>
+<tr><td>定義</td><td>ポイ活とは何ですか？</td><td>買い物などによってポイントを貯めたり、貯めたポイントを活用したりする活動のこと（三菱UFJ銀行の定義）。三井住友銀行も「ポイント活動の略」と同じ定義を置いている。</td><td><a href="https://www.bk.mufg.jp/column/others/b0054.html" target="_blank" rel="noopener">三菱UFJ銀行コラム「ポイ活とは」</a></td></tr>
+<tr><td>市場規模</td><td>日本のポイント市場はどのくらいの大きさ？</td><td>国内のポイントサービス市場（ポイント発行額ベース）は、2024年度で約2兆8,125億円（矢野経済研究所の2025年版調査。信金中央金庫のレポートが引用）。</td><td><a href="https://www.scbri.jp/reports/.assets/finance_20251218.pdf" target="_blank" rel="noopener">信金中央金庫 地域・中小企業研究所レポート（矢野経済研究所調査の引用）</a></td></tr>
+</table></div>
+<p class="src">出典：ポイ活の分類と種類の調査（2026年12月30日）。各行の出典リンク先で確認した条件です。</p>
+
+<h2>このデータの約束</h2>
+<ul>
+<li><strong>出典のない数字は置きません。</strong>全ての行に、確かめた先のリンクと確認日があります。</li>
+<li><strong>未確認は、未確認と書きます。</strong>分からなかったことを、一致にも誤りにも数えません（集計の内訳も、このページに書いたとおりです）。</li>
+<li><strong>引用は自由です。</strong>使うときは、このページか、各行の公式出典を挙げてください。数字だけを切り取ると、条件が落ちます。</li>
+<li><strong>更新したら、日付を変えます。</strong>このページとJSONの更新日は、いま2026年12月30日です。</li>
+</ul>
+</article>
+<div class="pagenav"><a class="btn sub" href="aeawas.html">答え合わせのページへ</a><a class="btn sub" href="poikatsu-toha.html">ポイ活の教科書へ</a><a class="btn sub" href="index.html">トップへ戻る</a></div>
+<footer class="site">
+<nav><a href="index.html">トップ</a><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a><a href="takara.html">お宝さがし</a><a href="patrol.html">パトロール</a><a href="tsukuru.html">作る楽しさ</a><a href="oshikatsu.html">推し活</a><a href="gift.html">贈り物</a><a href="kurashi.html">家族・暮らし</a><a href="asobi.html">遊び・実験</a></nav>
+<p style="margin-top:14px">AIショッピングマガジンは、AIショッピングのやり方を書くサイトです。編集長：藤井俊行／運営：レイクラム合同会社。</p>
+<p>このサイトにはアフィリエイトリンクが含まれる場合があります。リンクの有無や報酬は、判定や順位に影響しません。</p>
+<p>数字はすべて実測で、分母と観測時点を各ページに明記しています。</p>
+</footer>
+<script src="ai-issho.js?v=1231f" defer></script>
+</body>
+</html>
