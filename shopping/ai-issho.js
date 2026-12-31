@@ -341,17 +341,22 @@ OneSignalDeferred.push(async function(OneSignal) {
   });
 })();
 
-/* --- App Badge リセット＋新着への案内（AIショッピングマガジン） ---
-   未読カウンタ（Service Worker側と共有）を読んでから消す。
-   トップページ（#new があるページ）で未読があれば、開いた直後に
-   「新着・速報」までなめらかにスクロールして案内し、それから消す。
+/* --- App Badge リセット＋新着への案内（AIショッピングマガジン）v3 ---
+   バッジの数字の意味：まだ見ていない新しいページの数。
+   サーバーの累計 total（公開したページ数）− この端末で「見た」累計 seen。
+   ページを開いたら、まず未読ページ数を数えて案内に使い、それから
+   seen を現在の total に合わせてバッジを消す。
+   トップページ（#new があるページ）で未読ページがあれば、開いた直後に
+   「新着・速報」までなめらかにスクロールして案内する。
    それ以外のページでは従来どおり即消す。
+   サーバーの累計が取れないときは、保存済みの未読カウンタで代用する。
    DB名・ストア名・キーは OneSignalSDKWorker.js と同一にすること。 */
 (function () {
-  var JSVER = "1231c";
+  var JSVER = "1231d";
+  var API = "https://api.reiclam.com/mag";
   var log = function (stage, extra) {
     try {
-      fetch("https://api.reiclam.com/mag/badgelog?v=3&stage=" + stage + "&js=" + JSVER + (extra || ""), { mode: "no-cors" }).catch(function () {});
+      fetch(API + "/badgelog?v=3&stage=" + stage + "&js=" + JSVER + (extra || ""), { mode: "no-cors" }).catch(function () {});
     } catch (e) {}
   };
   var clearBadge = function () {
@@ -361,14 +366,6 @@ OneSignalDeferred.push(async function(OneSignal) {
         if (p && p.catch) { p.catch(function () {}); }
       }
     } catch (e) {}
-  };
-  var writeZero = function (db) {
-    try {
-      var tx = db.transaction("kv", "readwrite");
-      tx.objectStore("kv").put(0, "unread");
-      tx.oncomplete = function () { db.close(); };
-      tx.onerror = function () { db.close(); };
-    } catch (e) { db.close(); }
   };
   var guide = function (target) {
     var cancelled = false;
@@ -399,18 +396,39 @@ OneSignalDeferred.push(async function(OneSignal) {
     req.onsuccess = function () {
       var db = req.result;
       var target = document.getElementById("new");
-      try {
-        var tx = db.transaction("kv", "readonly");
-        var get = tx.objectStore("kv").get("unread");
-        get.onsuccess = function () {
-          var unread = get.result || 0;
-          log("page", "&count=" + unread + "&hash=" + (location.hash ? "1" : "0") + "&target=" + (target ? "1" : "0"));
-          if (target && unread > 0 && !location.hash) { log("guide", "&count=" + unread); guide(target); }
+      var finish = function (total) {
+        var seen = null, stored = null, pending = 2;
+        var got = function () {
+          if (--pending) { return; }
+          var unreadPages = (total !== null && seen !== null)
+            ? Math.max(0, total - seen)
+            : (stored || 0);
+          log("page", "&count=" + unreadPages + "&hash=" + (location.hash ? "1" : "0") + "&target=" + (target ? "1" : "0"));
+          if (target && unreadPages > 0 && !location.hash) { log("guide", "&count=" + unreadPages); guide(target); }
           clearBadge();
-          writeZero(db);
+          try {
+            var tx = db.transaction("kv", "readwrite");
+            var store = tx.objectStore("kv");
+            store.put(0, "unread");
+            if (total !== null) { store.put(total, "seen"); }
+            tx.oncomplete = function () { db.close(); };
+            tx.onerror = function () { db.close(); };
+          } catch (e) { db.close(); }
         };
-        get.onerror = function () { clearBadge(); writeZero(db); };
-      } catch (e) { clearBadge(); writeZero(db); }
+        try {
+          var tx = db.transaction("kv", "readonly");
+          var store = tx.objectStore("kv");
+          var gSeen = store.get("seen");
+          var gUnread = store.get("unread");
+          gSeen.onsuccess = function () { seen = gSeen.result || 0; got(); };
+          gSeen.onerror = function () { seen = 0; got(); };
+          gUnread.onsuccess = function () { stored = gUnread.result || 0; got(); };
+          gUnread.onerror = function () { stored = 0; got(); };
+        } catch (e) { clearBadge(); db.close(); }
+      };
+      fetch(API + "/badge-total").then(function (r) { return r.json(); }).then(function (d) {
+        finish(d && typeof d.total === "number" ? d.total : null);
+      }).catch(function () { finish(null); });
     };
     req.onerror = function () { clearBadge(); };
   } catch (e) { clearBadge(); }
