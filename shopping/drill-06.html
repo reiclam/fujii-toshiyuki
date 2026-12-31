@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無料AIショッピングドリル 第6回「買わない判断」｜55％オフのはずが、普段と1,000円しか違わない？ AIと3分で答え合わせ | AIショッピングマガジン</title>
+<meta name="description" content="無料AIショッピングドリル第6回「買わない判断」。全5問・無料・購入不要。AIに聞いて、答え合わせして、結果を1タップ。AIショッピングマガジンの練習企画です。">
+<meta property="og:title" content="無料AIショッピングドリル｜AIと3分で答え合わせ | AIショッピングマガジン">
+<meta property="og:description" content="全5問・無料・購入不要。途中で休んでも続きから。AIショッピングマガジンの練習企画です。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fujii-toshiyuki.com/shopping/img/ogp.jpg">
+<meta property="og:url" content="https://fujii-toshiyuki.com/shopping/drill-06.html">
+<link rel="canonical" href="https://fujii-toshiyuki.com/shopping/drill-06.html">
+<link rel="stylesheet" href="magazine.css?v=1231e">
+<link rel="stylesheet" href="drill.css?v=2">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#a8894a">
+<link rel="apple-touch-icon" href="/shopping/img/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><a class="logo" href="index.html">AIショッピング<span>マガジン</span><small>AI SHOPPING MAGAZINE</small></a><nav><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a></nav></header>
+<article>
+<span class="tag">練習企画</span>
+<p style="font-size:14px;color:#555;margin:0 0 6px">無料AIショッピングドリル 第6回「買わない判断」</p>
+<h1 style="font-size:30px;line-height:1.45;margin:0 0 14px">55％オフのはずが、普段と1,000円しか違わない？ AIと3分で答え合わせ</h1>
+<p style="font-size:17px;line-height:1.9">買わない判断は、我慢ではなく計算です。参考価格と普段の価格の見比べ、総額が見えないときに止まる基準、「今だけ」と言われたときの差額、見送った金額の記録。この回は、買わずに済ませる判断を、数字で確かめる練習です。</p>
+<p><b>全5問・無料・購入不要。途中で休んでも続きから。AIショッピングマガジンの練習企画です。</b></p>
+<p>5日連続でなくて大丈夫です。まとめて解いても、休んで戻ってきても、続きから始められます。完走に、購入・シェア・友人招待・有料のAIは要りません。</p>
+
+<div id="drill-start">
+<p><button type="button" class="btn" id="btn-start">無料で1問やってみる</button>
+<button type="button" class="btn sub" id="btn-resume" style="display:none">前の続きから</button></p>
+<p id="drill-count-line" style="font-size:14px;color:#555">この回を完走した人 <b id="drill-count">集計準備中</b><span id="drill-count-note"></span></p>
+</div>
+
+<div class="stampbook" id="stampbook" aria-label="スタンプ帳">
+<div class="stamp" data-q="q1"><span class="snum">1</span><span class="smark">済</span><span class="sdate"></span></div>
+<div class="stamp" data-q="q2"><span class="snum">2</span><span class="smark">済</span><span class="sdate"></span></div>
+<div class="stamp" data-q="q3"><span class="snum">3</span><span class="smark">済</span><span class="sdate"></span></div>
+<div class="stamp" data-q="q4"><span class="snum">4</span><span class="smark">済</span><span class="sdate"></span></div>
+<div class="stamp" data-q="q5"><span class="snum">5</span><span class="smark">済</span><span class="sdate"></span></div>
+</div>
+<p id="drill-progress-note" style="font-size:14px;color:#555">スタンプは、答え合わせを開いて結果を報告すると付きます。開いただけ、コピーしただけでは付きません。</p>
+<p><button type="button" class="btn dark" id="btn-memo" disabled>私の買い物メモを見る</button></p>
+
+<h2>始める前に（全課題・完走条件・記録について）</h2>
+<p>参加する前に、ここで全部読めます。課題は次の5問です。</p>
+<ol>
+<li><b>参考価格でなく通常価格と比べる</b>——割引率の土台を普段の価格に置き直して計算する練習。</li>
+<li><b>総額が見えないものは買わない</b>——送料や手数料が分からないものは、比べる計算ができないと確かめる練習。</li>
+<li><b>「今だけ」の差額を出す</b>——今日買う場合と来週の通常価格で買う場合の差を計算する練習。</li>
+<li><b>買わずに済んだ金額を記録する</b>——見送った買い物の総額を足して、記録の一言にする練習。</li>
+<li><b>AIの思い込みを公式で確かめる</b>——通信販売のクーリング・オフについて、AIの答えを公式ページの文と見比べて確かめる練習。</li>
+</ol>
+<p><b>完走の条件：</b>5問すべてで、答え合わせを開き、結果を自分で報告すること。実践の4問は「合っていた」「違いに気づいた」「分からず見直した」のどれかを押した時点で1問完了です。第5問は、自分の判定と解説の確認で完了します。間違えても、やり直せます。完走すると、このページで「私の買い物メモ」（5個のスタンプと日付、覚えた一言）が見られます。</p>
+<p><b>記録について：</b>進み具合は、まずあなたの端末の中（ブラウザの保存領域）にだけ残ります。参加コードをお持ちの方がコードを入力し、同意した場合にだけ、どの問を・いつ・どの結果で終えたかが編集部の集計に送られます。送られるのは、参加者キー・ドリルの版・課題の番号・完了した時刻・結果の区分だけです。あなたがAIに聞いた文、AIとの会話、注文の履歴、カード情報は集めません。参加コードでの記録は、完走者300人の確認と数え直しが終わるまで保存し、その後は人数の集計だけを残して消します。コードを入れない方の完走は「端末での完走」として、この端末の中だけで数えます。</p>
+<p><b>やめ方・消し方：</b>下の「記録をリセットする」を押すと、この端末の進み具合は消えます。参加コードで送った記録も、同じボタンから消す手続きができます。</p>
+<p><b>問い合わせ窓口：</b>このページの下部にある「読者の声」から送ってください。</p>
+<p>このドリルは練習企画です。公的な資格や検定ではありません。「必ず得をする」といった約束もしません。課題の中の金額や条件は、練習のための仮の数字です。開催中のキャンペーンの特典ではありません。</p>
+
+<section class="drillq" id="q1">
+<h2>第1問　参考価格でなく通常価格と比べる</h2>
+<p class="scene">「参考価格19,800円から55％オフ、8,800円」と書かれた商品。でもこの店の普段の通常価格は9,800円です。大きな割引率の土台は参考価格。普段の価格から見ると、何円引きで、何％引きでしょう。</p>
+<div class="copybox"><p id="dq1">参考価格19,800円の商品が8,800円で売られています。通常価格は9,800円です。参考価格からの値引き額と割引率、通常価格からの値引き額と割引率を、それぞれ計算して</p><button class="cpbtn" data-cp="dq1">この文例をコピーする</button></div>
+<p>コピーしたら、あなたのAI（ChatGPTでも、Claudeでも、Geminiでも）に貼って送ってください。答えが返ってきたら、答え合わせです。</p>
+<p><button type="button" class="btn sub qopen" data-q="q1">答え合わせを開く</button></p>
+<div class="answer" id="q1-answer" hidden>
+<p><b>答え：普段の価格から見ると、1,000円引きで約10％引きです。</b> 参考価格からは19,800円−8,800円＝11,000円引きで、11,000円÷19,800円＝約55.6％引き。通常価格からは9,800円−8,800円＝1,000円引きで、1,000円÷9,800円＝約10.2％引きです。割引率は、どの価格から引いたかで姿が変わります。</p>
+<p class="memo-line">覚える一言：<b>割引率は土台の価格を見る</b></p>
+<p>あなたのAIの答えは、どうでしたか。</p>
+<div class="resultbtns" data-q="q1">
+<button type="button" class="rbtn" data-result="matched">合っていた</button>
+<button type="button" class="rbtn" data-result="noticed">違いに気づいた</button>
+<button type="button" class="rbtn" data-result="reviewed">分からず見直した</button>
+</div>
+<p class="qstatus" id="q1-status"></p>
+</div>
+</section>
+<section class="drillq" id="q2">
+<h2>第2問　総額が見えないものは買わない</h2>
+<p class="scene">Aは本体5,000円、送料込みの総額5,980円と最後まで表示されています。Bは「本体0円」と大きく書かれていますが、送料も手数料も解約の条件も、最後の画面まで金額が出てきません。どちらが安いか、計算できるでしょうか。</p>
+<div class="copybox"><p id="dq2">Aは総額5,980円と表示されています。Bは本体0円ですが、送料・手数料・解約条件の金額が表示されていません。どちらが安いか計算できますか。できない場合は、足りない数字が何かを挙げて</p><button class="cpbtn" data-cp="dq2">この文例をコピーする</button></div>
+<p>コピーしたら、あなたのAI（ChatGPTでも、Claudeでも、Geminiでも）に貼って送ってください。答えが返ってきたら、答え合わせです。</p>
+<p><button type="button" class="btn sub qopen" data-q="q2">答え合わせを開く</button></p>
+<div class="answer" id="q2-answer" hidden>
+<p><b>答え：比べる計算はできません。Bは買わないのが正解です。</b> Aは総額5,980円が分かります。Bは送料、手数料、解約条件の金額がどれも分からないので、総額を出す式が作れません。「本体0円」は総額0円ではありません。総額が見えるまで比べない、がこの回の基準です。</p>
+<p class="memo-line">覚える一言：<b>総額が見えないものは買わない</b></p>
+<p>あなたのAIの答えは、どうでしたか。</p>
+<div class="resultbtns" data-q="q2">
+<button type="button" class="rbtn" data-result="matched">合っていた</button>
+<button type="button" class="rbtn" data-result="noticed">違いに気づいた</button>
+<button type="button" class="rbtn" data-result="reviewed">分からず見直した</button>
+</div>
+<p class="qstatus" id="q2-status"></p>
+</div>
+</section>
+<section class="drillq" id="q3">
+<h2>第3問　「今だけ」の差額を出す</h2>
+<p class="scene">「今だけ5,480円。終わったら通常価格に戻ります」と急かされる商品。通常価格は5,980円で、来週も買えます。今日慌てて買うのと、来週ゆっくり買うのとで、差はいくらでしょう。その差のために、今日決める必要があるでしょうか。</p>
+<div class="copybox"><p id="dq3">商品は今だけ5,480円、通常価格は5,980円で来週も買えます。今日買う場合と来週買う場合の差額を出して。買って使わなかった場合に無駄になる金額も教えて</p><button class="cpbtn" data-cp="dq3">この文例をコピーする</button></div>
+<p>コピーしたら、あなたのAI（ChatGPTでも、Claudeでも、Geminiでも）に貼って送ってください。答えが返ってきたら、答え合わせです。</p>
+<p><button type="button" class="btn sub qopen" data-q="q3">答え合わせを開く</button></p>
+<div class="answer" id="q3-answer" hidden>
+<p><b>答え：差額は500円だけです。</b> 5,980円−5,480円＝500円。今日買って得られる差は500円ですが、慌てて買って使わなければ、払った5,480円がそのまま無駄になります。差額の大きさと、無駄になる金額の大きさを並べると、急ぐ理由の軽さが見えてきます。</p>
+<p class="memo-line">覚える一言：<b>煽りは差額に直して読む</b></p>
+<p>あなたのAIの答えは、どうでしたか。</p>
+<div class="resultbtns" data-q="q3">
+<button type="button" class="rbtn" data-result="matched">合っていた</button>
+<button type="button" class="rbtn" data-result="noticed">違いに気づいた</button>
+<button type="button" class="rbtn" data-result="reviewed">分からず見直した</button>
+</div>
+<p class="qstatus" id="q3-status"></p>
+</div>
+</section>
+<section class="drillq" id="q4">
+<h2>第4問　買わずに済んだ金額を記録する</h2>
+<p class="scene">今月、あなたが見送った買い物は3つ。送料込み12,000円のもの、3,480円のもの、7,800円のものです。買わなかったことは、記録に残さなければ消えてしまいます。合計いくら買わずに済んだか、記録の一言にしてみましょう。</p>
+<div class="copybox"><p id="dq4">今月見送った買い物は、送料込み12,000円、3,480円、7,800円の3つです。合計いくら買わずに済んだか計算して、記録用に一文でまとめて</p><button class="cpbtn" data-cp="dq4">この文例をコピーする</button></div>
+<p>コピーしたら、あなたのAI（ChatGPTでも、Claudeでも、Geminiでも）に貼って送ってください。答えが返ってきたら、答え合わせです。</p>
+<p><button type="button" class="btn sub qopen" data-q="q4">答え合わせを開く</button></p>
+<div class="answer" id="q4-answer" hidden>
+<p><b>答え：買わずに済んだ金額は、合計23,280円です。</b> 12,000円＋3,480円＝15,480円、さらに＋7,800円＝23,280円です。記録は「今月は3件見送って、23,280円買わずに済んだ」の一文で残ります。買った記録だけでなく、買わなかった記録も、あなたの買い物の記録です。</p>
+<p class="memo-line">覚える一言：<b>見送った金額も記録する</b></p>
+<p>あなたのAIの答えは、どうでしたか。</p>
+<div class="resultbtns" data-q="q4">
+<button type="button" class="rbtn" data-result="matched">合っていた</button>
+<button type="button" class="rbtn" data-result="noticed">違いに気づいた</button>
+<button type="button" class="rbtn" data-result="reviewed">分からず見直した</button>
+</div>
+<p class="qstatus" id="q4-status"></p>
+</div>
+</section>
+<section class="drillq" id="q5">
+<h2>第5問　AIの思い込みを公式で確かめる</h2>
+<p class="scene">あるAIが、ネット通販で買ったものの返品について、こう答えました。本当でしょうか。公式ページの文と見比べて、判定してみてください。</p>
+<div class="fakeanswer">
+<p>「ネット通販で買った商品は、クーリング・オフで8日以内なら理由を問わず返品できます」</p>
+</div>
+<p>本当でしょうか。AIの答えは、公式ページの文と見比べれば確かめられます。下のボタンで、公式ページの文を開いてください。</p>
+<p><button type="button" class="btn sub" id="q5-official-btn">公式の文を開く</button></p>
+<div class="answer" id="q5-official" hidden>
+<p><b>公式ページの文（独立行政法人国民生活センター「クーリング・オフ」）：</b>「通信販売には、クーリング・オフ制度はありません。返品の可否や条件についての特約がある場合には、特約に従うことになります。特約がない場合には、商品を受け取った日を含めて8日以内であれば返品することができますが、その場合、商品の返品費用は消費者が負担します。」（2026年12月31日確認）</p>
+<p>出典：<a href="https://www.kokusen.go.jp/soudan_now/data/coolingoff.html" target="_blank" rel="noopener">独立行政法人国民生活センター「クーリング・オフ」</a></p>
+<p>では、判定です。上のAIの答えは、正しいでしょうか。</p>
+<div class="resultbtns" id="q5-judge">
+<button type="button" class="rbtn" data-judge="right">この回答は正しい</button>
+<button type="button" class="rbtn" data-judge="wrong">この回答は間違っている</button>
+</div>
+<p class="qstatus" id="q5-judge-status"></p>
+<div id="q5-explain" hidden>
+<p><b>正解：この回答は間違っています。</b> 公式の文のとおり、通信販売にはクーリング・オフ制度はありません。返品できるかどうかは、まず販売ページの返品特約に従います。特約がない場合に限って、商品を受け取った日を含めて8日以内なら返品でき、その場合の返品費用はあなたが負担します。「8日以内なら無条件で返品できる」は、訪問販売などの制度との混同です。だからこそ通信販売では、買う前に返品の条件まで読むことが先に来ます。</p>
+<p class="memo-line">覚える一言：<b>通販にクーリング・オフはない</b></p>
+<p><button type="button" class="btn" id="q5-confirm">解説を確認しました</button></p>
+<p class="qstatus" id="q5-status"></p>
+</div>
+</div>
+</section>
+
+<section class="drillq" id="memo" hidden>
+<h2>私の買い物メモ</h2>
+<p id="memo-role">無料ドリル完走者（第6回「買わない判断」）</p>
+<div class="stampbook" id="memo-stamps"></div>
+<table class="memotable" id="memo-table"></table>
+<p style="font-size:13.5px;color:#555">この画面が、あなたの完走の記録です。スクリーンショットで保存するか、下のボタンで印刷して残せます。ここに書かれているのは練習の記録で、買い物の実績ではありません。</p>
+<p><button type="button" class="btn sub" onclick="window.print()">印刷する</button></p>
+</section>
+
+<section class="drillq" id="codebox">
+<h2>参加コードをお持ちの方へ</h2>
+<p>編集部から参加コードを受け取った方は、ここに入力すると、あなたの完走が「完走者300人」の集計に入ります。コードがなくても、ドリルは最後まで無料で試せます。その場合の完走は、この端末の中だけで数えます。</p>
+<p><input type="text" id="drill-code" maxlength="32" placeholder="参加コード" autocomplete="off" style="padding:10px 12px;font-size:15px;border:1px solid #999;max-width:280px;width:100%"></p>
+<label style="display:block;font-size:14px;line-height:1.7;margin:10px 0"><input type="checkbox" id="drill-consent"> どの問を・いつ・どの結果で終えたかを、完走者の集計のために編集部へ送ることに同意します（送られる項目は上の「記録について」のとおりです）</label>
+<p><button type="button" class="btn sub" id="btn-code">コードを登録する</button></p>
+<p class="qstatus" id="code-status"></p>
+<h3 style="font-family:serif;margin-top:26px">記録をリセットする</h3>
+<p style="font-size:14px;line-height:1.8">この端末に残っている、この回の進み具合を消します。参加コードで送った記録がある場合は、コードを入力した状態で押すと、そのコードで送った記録（全ての回分）の削除もあわせて手続きします。</p>
+<p><button type="button" class="btn sub" id="btn-reset">記録をリセットする</button></p>
+<p class="qstatus" id="reset-status"></p>
+</section>
+
+<p style="font-size:13.5px;color:#555;margin-top:30px">課題の金額・条件は練習のための仮の数字です（第5問の公式の文を除く）。ドリルの版：e6</p>
+
+</article>
+
+<div class="pagenav"><a class="btn sub" href="drill-05.html">前回（第5回「ふるさと納税」）</a><a class="btn sub" href="drill-series.html">ドリルの棚（全10回）</a><a class="btn sub" href="drill-07.html">次回（第7回「定期便」）</a></div>
+<footer class="site">
+<nav><a href="index.html">トップ</a><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a><a href="takara.html">お宝さがし</a><a href="patrol.html">パトロール</a><a href="tsukuru.html">作る楽しさ</a><a href="oshikatsu.html">推し活</a><a href="gift.html">贈り物</a><a href="kurashi.html">家族・暮らし</a><a href="asobi.html">遊び・実験</a></nav>
+<p style="margin-top:14px">AIショッピングマガジンは、AIショッピングのやり方を書くサイトです。編集長：藤井俊行／運営：レイクラム合同会社。</p>
+<p>このサイトにはアフィリエイトリンクが含まれる場合があります。リンクの有無や報酬は、判定や順位に影響しません。</p>
+<p>数字はすべて実測で、分母と観測時点を各ページに明記しています。</p>
+</footer>
+<script>
+window.DRILL_CONFIG = {
+  version: 'e6',
+  lsKey: 'mag-drill-e6',
+  memo: {
+    q1: '割引率は土台の価格を見る',
+    q2: '総額が見えないものは買わない',
+    q3: '煽りは差額に直して読む',
+    q4: '見送った金額も記録する',
+    q5: '通販にクーリング・オフはない'
+  },
+  judgeOk: 'そのとおりです。通信販売にクーリング・オフはありません。返品は特約が先、特約がない場合だけ8日以内のルールが残ります。',
+  judgeRetry: 'ここは公式の文で確かめましょう。冒頭に「通信販売には、クーリング・オフ制度はありません」と書かれています。8日以内の話は、特約がない場合の返品のルールです。',
+  countMode: 'episode'
+};
+</script>
+<script src="drill.js?v=2" defer></script>
+<script src="ai-issho.js?v=1231e" defer></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無料AIショッピングドリル 第3回「クーポンの見方」｜クーポン2枚で3,000円引きのはずが…？ AIと3分で答え合わせ | AIショッピングマガジン</title>
+<meta name="description" content="無料AIショッピングドリル第3回「クーポンの見方」。全5問・無料・購入不要。AIに聞いて、答え合わせして、結果を1タップ。AIショッピングマガジンの練習企画です。">
+<meta property="og:title" content="無料AIショッピングドリル｜AIと3分で答え合わせ | AIショッピングマガジン">
+<meta property="og:description" content="全5問・無料・購入不要。途中で休んでも続きから。AIショッピングマガジンの練習企画です。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fujii-toshiyuki.com/shopping/img/ogp.jpg">
+<meta property="og:url" content="https://fujii-toshiyuki.com/shopping/drill-03.html">
+<link rel="canonical" href="https://fujii-toshiyuki.com/shopping/drill-03.html">
+<link rel="stylesheet" href="magazine.css?v=1231e">
+<link rel="stylesheet" href="drill.css?v=2">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#a8894a">
+<link rel="apple-touch-icon" href="/shopping/img/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><a class="logo" href="index.html">AIショッピング<span>マガジン</span><small>AI SHOPPING MAGAZINE</small></a><nav><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a></nav></header>
+<article>
+<span class="tag">練習企画</span>
+<p style="font-size:14px;color:#555;margin:0 0 6px">無料AIショッピングドリル 第3回「クーポンの見方」</p>
+<h1 style="font-size:30px;line-height:1.45;margin:0 0 14px">クーポン2枚で3,000円引きのはずが…？ AIと3分で答え合わせ</h1>
+<p style="font-size:17px;line-height:1.9">クーポンは、持っている枚数だけ得になるわけではありません。重ねて使えるか、割引に上限があるか、対象の金額が届いているか。この回は、クーポンの小さな条件を先に読んで、支払額で選ぶ練習です。</p>
+<p><b>全5問・無料・購入不要。途中で休んでも続きから。AIショッピングマガジンの練習企画です。</b></p>
+<p>5日連続でなくて大丈夫です。まとめて解いても、休んで戻ってきても、続きから始められます。完走に、購入・シェア・友人招待・有料のAIは要りません。</p>
+
+<div id="drill-start">
+<p><button type="button" class="btn" id="btn-start">無料で1問やってみる</button>
+<button type="button" class="btn sub" id="btn-resume" style="display:none">前の続きから</button></p>
+<p id="drill-count-line" style="font-size:14px;color:#555">この回を完走した人 <b id="drill-count">集計準備中</b><span id="drill-count-note"></span></p>
+</div>
+
+<div class="stampbook" id="stampbook" aria-label="スタンプ帳">
+<div class="stamp" data-q="q1"><span class="snum">1</span><span class="smark">済</span><span class="sdate"></span></div>
+<div class="stamp" data-q="q2"><span class="snum">2</span><span class="smark">済</span><span class="sdate"></span></div>
+<div class="stamp" data-q="q3"><span class="snum">3</span><span class="smark">済</span><span class="sdate"></span></div>
+<div class="stamp" data-q="q4"><span class="snum">4</span><span class="smark">済</span><span class="sdate"></span></div>
+<div class="stamp" data-q="q5"><span class="snum">5</span><span class="smark">済</span><span class="sdate"></span></div>
+</div>
+<p id="drill-progress-note" style="font-size:14px;color:#555">スタンプは、答え合わせを開いて結果を報告すると付きます。開いただけ、コピーしただけでは付きません。</p>
+<p><button type="button" class="btn dark" id="btn-memo" disabled>私の買い物メモを見る</button></p>
+
+<h2>始める前に（全課題・完走条件・記録について）</h2>
+<p>参加する前に、ここで全部読めます。課題は次の5問です。</p>
+<ol>
+<li><b>重ねられないクーポンは、大きい方を選ぶ</b>——1枚だけ使う場合と、重ねられる2枚の合計を比べる練習。</li>
+<li><b>割引は上限で頭打ち</b>——パーセント引きでも、上限額を超えた分は引かれないことを計算する練習。</li>
+<li><b>対象外を抜くと、最低金額に届かない</b>——クーポンの条件金額を、対象商品だけで数え直す練習。</li>
+<li><b>先着に漏れたら、次のクーポン</b>——使えないクーポンを外して、使えるクーポンで支払額を出し直す練習。</li>
+<li><b>AIの思い込みを公式で確かめる</b>——クーポンの併用条件について、AIの答えを公式ページの文と見比べて確かめる練習。</li>
+</ol>
+<p><b>完走の条件：</b>5問すべてで、答え合わせを開き、結果を自分で報告すること。実践の4問は「合っていた」「違いに気づいた」「分からず見直した」のどれかを押した時点で1問完了です。第5問は、自分の判定と解説の確認で完了します。間違えても、やり直せます。完走すると、このページで「私の買い物メモ」（5個のスタンプと日付、覚えた一言）が見られます。</p>
+<p><b>記録について：</b>進み具合は、まずあなたの端末の中（ブラウザの保存領域）にだけ残ります。参加コードをお持ちの方がコードを入力し、同意した場合にだけ、どの問を・いつ・どの結果で終えたかが編集部の集計に送られます。送られるのは、参加者キー・ドリルの版・課題の番号・完了した時刻・結果の区分だけです。あなたがAIに聞いた文、AIとの会話、注文の履歴、カード情報は集めません。参加コードでの記録は、完走者300人の確認と数え直しが終わるまで保存し、その後は人数の集計だけを残して消します。コードを入れない方の完走は「端末での完走」として、この端末の中だけで数えます。</p>
+<p><b>やめ方・消し方：</b>下の「記録をリセットする」を押すと、この端末の進み具合は消えます。参加コードで送った記録も、同じボタンから消す手続きができます。</p>
+<p><b>問い合わせ窓口：</b>このページの下部にある「読者の声」から送ってください。</p>
+<p>このドリルは練習企画です。公的な資格や検定ではありません。「必ず得をする」といった約束もしません。課題の中の金額や条件は、練習のための仮の数字です。開催中のキャンペーンの特典ではありません。</p>
+
+<section class="drillq" id="q1">
+<h2>第1問　重ねられないクーポンは、大きい方を選ぶ</h2>
+<p class="scene">買うものは合計10,000円。クーポンが3枚あります。Aは1,500円引きで、ほかのクーポンとは重ねられません。Bは800円引き、Cは500円引きで、BとCは重ねられます。いちばん支払額が少なくなるのは、どの組み合わせでしょう。</p>
+<div class="copybox"><p id="dq1">買うものは合計10,000円。クーポンAは1,500円引きで他と併用できません。クーポンBは800円引き、クーポンCは500円引きで、BとCは併用できます。Aだけの場合とBとCの場合、それぞれの支払額と差額を出して</p><button class="cpbtn" data-cp="dq1">この文例をコピーする</button></div>
+<p>コピーしたら、あなたのAI（ChatGPTでも、Claudeでも、Geminiでも）に貼って送ってください。答えが返ってきたら、答え合わせです。</p>
+<p><button type="button" class="btn sub qopen" data-q="q1">答え合わせを開く</button></p>
+<div class="answer" id="q1-answer" hidden>
+<p><b>答え：Aを1枚だけ使う方が、200円安いです。</b> Aだけなら10,000円−1,500円＝8,500円。BとCを重ねると800円＋500円＝1,300円引きで、10,000円−1,300円＝8,700円。差は8,700円−8,500円＝200円です。枚数の多さではなく、引かれる合計で比べます。</p>
+<p class="memo-line">覚える一言：<b>枚数でなく割引の合計で選ぶ</b></p>
+<p>あなたのAIの答えは、どうでしたか。</p>
+<div class="resultbtns" data-q="q1">
+<button type="button" class="rbtn" data-result="matched">合っていた</button>
+<button type="button" class="rbtn" data-result="noticed">違いに気づいた</button>
+<button type="button" class="rbtn" data-result="reviewed">分からず見直した</button>
+</div>
+<p class="qstatus" id="q1-status"></p>
+</div>
+</section>
+<section class="drillq" id="q2">
+<h2>第2問　割引は上限で頭打ち</h2>
+<p class="scene">「20％引き」と大きく書かれたクーポン。でも小さな字で「割引上限1,000円」とあります。買うものは8,000円です。20％なら1,600円引かれるはず、と思って計算すると、どこで止まるでしょう。</p>
+<div class="copybox"><p id="dq2">買うものは8,000円。20％引きのクーポンで、割引の上限は1,000円です。まず20％の金額を出し、上限と比べて、実際の割引額と支払額を計算して</p><button class="cpbtn" data-cp="dq2">この文例をコピーする</button></div>
+<p>コピーしたら、あなたのAI（ChatGPTでも、Claudeでも、Geminiでも）に貼って送ってください。答えが返ってきたら、答え合わせです。</p>
+<p><button type="button" class="btn sub qopen" data-q="q2">答え合わせを開く</button></p>
+<div class="answer" id="q2-answer" hidden>
+<p><b>答え：実際の割引は1,000円で、支払額は7,000円です。</b> 8,000円の20％は8,000円×0.2＝1,600円。でも上限が1,000円なので、引かれるのは1,000円までです。支払額は8,000円−1,000円＝7,000円。上限がないつもりで計算した6,400円にはなりません。</p>
+<p class="memo-line">覚える一言：<b>パーセントの次に上限を見る</b></p>
+<p>あなたのAIの答えは、どうでしたか。</p>
+<div class="resultbtns" data-q="q2">
+<button type="button" class="rbtn" data-result="matched">合っていた</button>
+<button type="button" class="rbtn" data-result="noticed">違いに気づいた</button>
+<button type="button" class="rbtn" data-result="reviewed">分からず見直した</button>
+</div>
+<p class="qstatus" id="q2-status"></p>
+</div>
+</section>
+<section class="drillq" id="q3">
+<h2>第3問　対象外を抜くと、最低金額に届かない</h2>
+<p class="scene">「5,000円以上で500円引き」のクーポン。カゴの合計は5,400円で、届いたと思いました。でもカゴの中には、クーポンの対象外の商品が1,200円分入っています。対象の金額だけで数え直すと、どうなるでしょう。</p>
+<div class="copybox"><p id="dq3">5,000円以上で500円引きのクーポン。カゴの合計は5,400円ですが、対象外の商品が1,200円分含まれています。対象商品だけの金額を出して、クーポンが使えるかどうかと、支払額を教えて</p><button class="cpbtn" data-cp="dq3">この文例をコピーする</button></div>
+<p>コピーしたら、あなたのAI（ChatGPTでも、Claudeでも、Geminiでも）に貼って送ってください。答えが返ってきたら、答え合わせです。</p>
+<p><button type="button" class="btn sub qopen" data-q="q3">答え合わせを開く</button></p>
+<div class="answer" id="q3-answer" hidden>
+<p><b>答え：対象は4,200円で、クーポンは使えません。</b> 対象商品だけの金額は5,400円−1,200円＝4,200円。条件の5,000円に800円届きません。支払額はクーポンなしの5,400円です。合計金額ではなく、対象だけの金額で条件と比べます。</p>
+<p class="memo-line">覚える一言：<b>条件金額は対象だけで数える</b></p>
+<p>あなたのAIの答えは、どうでしたか。</p>
+<div class="resultbtns" data-q="q3">
+<button type="button" class="rbtn" data-result="matched">合っていた</button>
+<button type="button" class="rbtn" data-result="noticed">違いに気づいた</button>
+<button type="button" class="rbtn" data-result="reviewed">分からず見直した</button>
+</div>
+<p class="qstatus" id="q3-status"></p>
+</div>
+</section>
+<section class="drillq" id="q4">
+<h2>第4問　先着に漏れたら、次のクーポン</h2>
+<p class="scene">目当ての1,000円引きクーポンは「先着100名まで」。あなたの順番は112番目でした。がっかりする前に、手元にはもう1枚、期限が今日までの300円引きクーポンがあります。買うものは3,600円です。使えるクーポンで計算し直すと、支払額はいくらでしょう。</p>
+<div class="copybox"><p id="dq4">買うものは3,600円。1,000円引きクーポンは先着100名までで、私は112番目なので使えません。代わりに期限が今日までの300円引きクーポンが使えます。使えるクーポンだけでの支払額を出して</p><button class="cpbtn" data-cp="dq4">この文例をコピーする</button></div>
+<p>コピーしたら、あなたのAI（ChatGPTでも、Claudeでも、Geminiでも）に貼って送ってください。答えが返ってきたら、答え合わせです。</p>
+<p><button type="button" class="btn sub qopen" data-q="q4">答え合わせを開く</button></p>
+<div class="answer" id="q4-answer" hidden>
+<p><b>答え：支払額は3,300円です。</b> 先着100名までのクーポンは、112番目では使えません。使える300円引きを使うと3,600円−300円＝3,300円です。使えないクーポンの金額で期待を計算せず、使えるものだけで出し直すのが先です。</p>
+<p class="memo-line">覚える一言：<b>使えない額は計算に入れない</b></p>
+<p>あなたのAIの答えは、どうでしたか。</p>
+<div class="resultbtns" data-q="q4">
+<button type="button" class="rbtn" data-result="matched">合っていた</button>
+<button type="button" class="rbtn" data-result="noticed">違いに気づいた</button>
+<button type="button" class="rbtn" data-result="reviewed">分からず見直した</button>
+</div>
+<p class="qstatus" id="q4-status"></p>
+</div>
+</section>
+<section class="drillq" id="q5">
+<h2>第5問　AIの思い込みを公式で確かめる</h2>
+<p class="scene">あるAIが、楽天市場のクーポンの併用について、こう答えました。本当でしょうか。公式ページの文と見比べて、判定してみてください。</p>
+<div class="fakeanswer">
+<p>「楽天市場では、『併用可能なクーポン』と書かれていれば、種類が重なっていても何枚でも重ねて使えます」</p>
+</div>
+<p>本当でしょうか。AIの答えは、公式ページの文と見比べれば確かめられます。下のボタンで、公式ページの文を開いてください。</p>
+<p><button type="button" class="btn sub" id="q5-official-btn">公式の文を開く</button></p>
+<div class="answer" id="q5-official" hidden>
+<p><b>公式ページの文（楽天市場ヘルプ・お問い合わせ「『併用可能なクーポン』と『併用不可能なクーポン』について知りたい」）：</b>「以下2つの条件を満たすことでクーポンを併用できます。1.併用するクーポンが全て併用可能なクーポンであること　2.併用するクーポンの種類（店内全商品、対象商品指定、送料無料）が重複していないこと」（2026年12月31日確認）</p>
+<p>出典：<a href="https://ichiba.faq.rakuten.net/detail/000006969" target="_blank" rel="noopener">楽天市場ヘルプ・お問い合わせ「『併用可能なクーポン』と『併用不可能なクーポン』について知りたい」</a></p>
+<p>では、判定です。上のAIの答えは、正しいでしょうか。</p>
+<div class="resultbtns" id="q5-judge">
+<button type="button" class="rbtn" data-judge="right">この回答は正しい</button>
+<button type="button" class="rbtn" data-judge="wrong">この回答は間違っている</button>
+</div>
+<p class="qstatus" id="q5-judge-status"></p>
+<div id="q5-explain" hidden>
+<p><b>正解：この回答は間違っています。</b> 公式の文のとおり、併用には2つの条件があり、全部が併用可能なクーポンであることに加えて、種類（店内全商品、対象商品指定、送料無料）が重複していないことが必要です。「併用可能」と書かれたクーポン同士でも、種類が重なれば重ねられません。</p>
+<p class="memo-line">覚える一言：<b>併用は種類の重なりまで見る</b></p>
+<p><button type="button" class="btn" id="q5-confirm">解説を確認しました</button></p>
+<p class="qstatus" id="q5-status"></p>
+</div>
+</div>
+</section>
+
+<section class="drillq" id="memo" hidden>
+<h2>私の買い物メモ</h2>
+<p id="memo-role">無料ドリル完走者（第3回「クーポンの見方」）</p>
+<div class="stampbook" id="memo-stamps"></div>
+<table class="memotable" id="memo-table"></table>
+<p style="font-size:13.5px;color:#555">この画面が、あなたの完走の記録です。スクリーンショットで保存するか、下のボタンで印刷して残せます。ここに書かれているのは練習の記録で、買い物の実績ではありません。</p>
+<p><button type="button" class="btn sub" onclick="window.print()">印刷する</button></p>
+</section>
+
+<section class="drillq" id="codebox">
+<h2>参加コードをお持ちの方へ</h2>
+<p>編集部から参加コードを受け取った方は、ここに入力すると、あなたの完走が「完走者300人」の集計に入ります。コードがなくても、ドリルは最後まで無料で試せます。その場合の完走は、この端末の中だけで数えます。</p>
+<p><input type="text" id="drill-code" maxlength="32" placeholder="参加コード" autocomplete="off" style="padding:10px 12px;font-size:15px;border:1px solid #999;max-width:280px;width:100%"></p>
+<label style="display:block;font-size:14px;line-height:1.7;margin:10px 0"><input type="checkbox" id="drill-consent"> どの問を・いつ・どの結果で終えたかを、完走者の集計のために編集部へ送ることに同意します（送られる項目は上の「記録について」のとおりです）</label>
+<p><button type="button" class="btn sub" id="btn-code">コードを登録する</button></p>
+<p class="qstatus" id="code-status"></p>
+<h3 style="font-family:serif;margin-top:26px">記録をリセットする</h3>
+<p style="font-size:14px;line-height:1.8">この端末に残っている、この回の進み具合を消します。参加コードで送った記録がある場合は、コードを入力した状態で押すと、そのコードで送った記録（全ての回分）の削除もあわせて手続きします。</p>
+<p><button type="button" class="btn sub" id="btn-reset">記録をリセットする</button></p>
+<p class="qstatus" id="reset-status"></p>
+</section>
+
+<p style="font-size:13.5px;color:#555;margin-top:30px">課題の金額・条件は練習のための仮の数字です（第5問の公式の文を除く）。ドリルの版：e3</p>
+
+</article>
+
+<div class="pagenav"><a class="btn sub" href="drill-02.html">前回（第2回「送料と総額」）</a><a class="btn sub" href="drill-series.html">ドリルの棚（全10回）</a><a class="btn sub" href="drill-04.html">次回（第4回「ポイントの期限と使い道」）</a></div>
+<footer class="site">
+<nav><a href="index.html">トップ</a><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a><a href="takara.html">お宝さがし</a><a href="patrol.html">パトロール</a><a href="tsukuru.html">作る楽しさ</a><a href="oshikatsu.html">推し活</a><a href="gift.html">贈り物</a><a href="kurashi.html">家族・暮らし</a><a href="asobi.html">遊び・実験</a></nav>
+<p style="margin-top:14px">AIショッピングマガジンは、AIショッピングのやり方を書くサイトです。編集長：藤井俊行／運営：レイクラム合同会社。</p>
+<p>このサイトにはアフィリエイトリンクが含まれる場合があります。リンクの有無や報酬は、判定や順位に影響しません。</p>
+<p>数字はすべて実測で、分母と観測時点を各ページに明記しています。</p>
+</footer>
+<script>
+window.DRILL_CONFIG = {
+  version: 'e3',
+  lsKey: 'mag-drill-e3',
+  memo: {
+    q1: '枚数でなく割引の合計で選ぶ',
+    q2: 'パーセントの次に上限を見る',
+    q3: '条件金額は対象だけで数える',
+    q4: '使えない額は計算に入れない',
+    q5: '併用は種類の重なりまで見る'
+  },
+  judgeOk: 'そのとおりです。併用可能と書かれていても、種類が重なれば使えません。条件は2つともそろって初めて併用できます。',
+  judgeRetry: 'ここは公式の文で確かめましょう。併用の条件は2つあり、種類が重複していないことも入っています。「併用可能」の文字だけでは決まりません。',
+  countMode: 'episode'
+};
+</script>
+<script src="drill.js?v=2" defer></script>
+<script src="ai-issho.js?v=1231e" defer></script>
+</body>
+</html>

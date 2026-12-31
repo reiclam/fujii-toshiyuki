@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://fujii-toshiyuki.com/shopping/drill.html">
 <link rel="canonical" href="https://fujii-toshiyuki.com/shopping/drill.html">
 <link rel="stylesheet" href="magazine.css?v=1231e">
-<link rel="stylesheet" href="drill.css?v=1">
+<link rel="stylesheet" href="drill.css?v=2">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#a8894a">
 <link rel="apple-touch-icon" href="/shopping/img/apple-touch-icon.png">
@@ -184,7 +184,7 @@
 <p><button type="button" class="btn sub" id="btn-code">コードを登録する</button></p>
 <p class="qstatus" id="code-status"></p>
 <h3 style="font-family:serif;margin-top:26px">記録をリセットする</h3>
-<p style="font-size:14px;line-height:1.8">この端末の進み具合を全部消します。参加コードで送った記録がある場合は、コードを入力した状態で押すと、送った記録の削除もあわせて手続きします。</p>
+<p style="font-size:14px;line-height:1.8">この端末に残っている、この回の進み具合を消します。参加コードで送った記録がある場合は、コードを入力した状態で押すと、そのコードで送った記録（全ての回分）の削除もあわせて手続きします。</p>
 <p><button type="button" class="btn sub" id="btn-reset">記録をリセットする</button></p>
 <p class="qstatus" id="reset-status"></p>
 </section>
@@ -193,14 +193,30 @@
 
 </article>
 
-<div class="pagenav"><a class="btn sub" href="poikatsu.html">ポイ活の教科書</a><a class="btn sub" href="aeawas.html">答え合わせのページ</a></div>
+<div class="pagenav"><a class="btn sub" href="drill-series.html">ドリルの棚（全10回）</a><a class="btn sub" href="drill-02.html">第2回「送料と総額」へ</a><a class="btn sub" href="poikatsu.html">ポイ活の教科書</a><a class="btn sub" href="aeawas.html">答え合わせのページ</a></div>
 <footer class="site">
 <nav><a href="index.html">トップ</a><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a><a href="takara.html">お宝さがし</a><a href="patrol.html">パトロール</a><a href="tsukuru.html">作る楽しさ</a><a href="oshikatsu.html">推し活</a><a href="gift.html">贈り物</a><a href="kurashi.html">家族・暮らし</a><a href="asobi.html">遊び・実験</a></nav>
 <p style="margin-top:14px">AIショッピングマガジンは、AIショッピングのやり方を書くサイトです。編集長：藤井俊行／運営：レイクラム合同会社。</p>
 <p>このサイトにはアフィリエイトリンクが含まれる場合があります。リンクの有無や報酬は、判定や順位に影響しません。</p>
 <p>数字はすべて実測で、分母と観測時点を各ページに明記しています。</p>
 </footer>
-<script src="drill.js?v=1" defer></script>
+<script>
+window.DRILL_CONFIG = {
+  version: 'v1',
+  lsKey: 'mag-drill-v1',
+  memo: {
+    q1: '同じ店は足してから判定',
+    q2: '注文前に送料込みで比べる',
+    q3: '値引き後の支払額で決める',
+    q4: '使う予定があるものを優先',
+    q5: 'エントリー前の注文に特典は付かない'
+  },
+  judgeOk: 'そのとおりです。公式の文と食い違っていますね。',
+  judgeRetry: 'もう一度、公式の文と見比べてみてください。「エントリー前のお買い物は対象になりません」と書かれています。',
+  countMode: 'goal'
+};
+</script>
+<script src="drill.js?v=2" defer></script>
 <script src="ai-issho.js?v=1231e" defer></script>
 </body>
 </html>

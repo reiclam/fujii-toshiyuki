@@ -1,20 +1,29 @@
-/* 無料AIショッピングドリル v1 (2026-12-31)
+/* 無料AIショッピングドリル（連載版, 2026-12-31）
+   設定駆動: 各ページが drill.js の前に window.DRILL_CONFIG =
+   { version, lsKey, memo:{q1..q5}, judgeOk, judgeRetry, countMode } を置く。
+   設定が無い場合は第1回の従来設定（version "v1" / lsKey "mag-drill-v1" /
+   従来の MEMO_LINES / 従来の第5問フィードバック文 / countMode "goal"）で動き、
+   第1回（drill.html）の動作・localStorageキー・記録内容は従来と完全互換。
    進捗は端末内（localStorage）が仮の記録。
    参加コード＋同意がある場合だけ、完了を編集部の集計へ送る。
    コードなしの完走は端末ベースとして別に数え、300人には加算しない。 */
 (function () {
   'use strict';
   var API = 'https://api.reiclam.com/mag';
-  var VERSION = 'v1';
-  var LS_KEY = 'mag-drill-v1';
+  var CFG = window.DRILL_CONFIG || {};
+  var VERSION = CFG.version || 'v1';
+  var LS_KEY = CFG.lsKey || 'mag-drill-v1';
   var QUESTIONS = ['q1', 'q2', 'q3', 'q4', 'q5'];
-  var MEMO_LINES = {
+  var MEMO_LINES = CFG.memo || {
     q1: '同じ店は足してから判定',
     q2: '注文前に送料込みで比べる',
     q3: '値引き後の支払額で決める',
     q4: '使う予定があるものを優先',
     q5: 'エントリー前の注文に特典は付かない'
   };
+  var JUDGE_OK = CFG.judgeOk || 'そのとおりです。公式の文と食い違っていますね。';
+  var JUDGE_RETRY = CFG.judgeRetry || 'もう一度、公式の文と見比べてみてください。「エントリー前のお買い物は対象になりません」と書かれています。';
+  var COUNT_MODE = CFG.countMode || 'goal';
   var RESULT_LABELS = {
     matched: '合っていた',
     noticed: '違いに気づいた',
@@ -192,9 +201,9 @@
         var j = b.getAttribute('data-judge');
         document.querySelectorAll('#q5-judge .rbtn').forEach(function (x) { x.classList.toggle('on', x === b); });
         if (j === 'wrong') {
-          judgeStatus.textContent = 'そのとおりです。公式の文と食い違っていますね。';
+          judgeStatus.textContent = JUDGE_OK;
         } else {
-          judgeStatus.textContent = 'もう一度、公式の文と見比べてみてください。「エントリー前のお買い物は対象になりません」と書かれています。';
+          judgeStatus.textContent = JUDGE_RETRY;
         }
         document.getElementById('q5-explain').hidden = false;
       });
@@ -213,7 +222,14 @@
       if (!code) { st.textContent = '参加コードを入力してください。'; return; }
       if (!consent) { st.textContent = '同意にチェックを入れてください。チェックがない場合は、記録は送られません。'; return; }
       state.code = code; state.consented = true; save();
-      fetch(API + '/drill/status?code=' + encodeURIComponent(code)).then(function (r) {
+      var statusUrl = API + '/drill/status?code=' + encodeURIComponent(code);
+      var statusFetch = VERSION === 'v1'
+        ? fetch(statusUrl)
+        : fetch(statusUrl + '&version=' + encodeURIComponent(VERSION)).then(function (r) {
+            if (!r.ok) return fetch(statusUrl); /* サーバ未対応時は従来動作にフォールバック */
+            return r;
+          });
+      statusFetch.then(function (r) {
         if (!r.ok) throw new Error('bad');
         return r.json();
       }).then(function () {
@@ -234,6 +250,15 @@
         save();
         document.querySelectorAll('.answer').forEach(function (a) { a.hidden = true; });
         document.querySelectorAll('.qopen').forEach(function (b) { b.style.display = ''; });
+        var q5explain = document.getElementById('q5-explain'); if (q5explain) q5explain.hidden = true;
+        var q5btn2 = document.getElementById('q5-official-btn'); if (q5btn2) q5btn2.style.display = '';
+        var q5judgeStatus = document.getElementById('q5-judge-status'); if (q5judgeStatus) q5judgeStatus.textContent = '';
+        document.querySelectorAll('#q5-judge .rbtn').forEach(function (b) { b.classList.remove('on'); });
+        QUESTIONS.forEach(function (q) {
+          var qst = document.getElementById(q + '-status'); if (qst) qst.textContent = '';
+        });
+        var memoStamps = document.getElementById('memo-stamps'); if (memoStamps) memoStamps.innerHTML = '';
+        var memoTable = document.getElementById('memo-table'); if (memoTable) memoTable.innerHTML = '';
         var memo = document.getElementById('memo'); if (memo) memo.hidden = true;
         refresh();
         st.textContent = 'この端末の記録を消しました。' + serverNote;
@@ -252,15 +277,26 @@
       }
     });
 
-    /* 完走者数の表示（未集計・未接続なら「集計準備中」） */
-    fetch(API + '/drill/count').then(function (r) { return r.json(); }).then(function (d) {
-      var el = document.getElementById('drill-count');
-      if (el && typeof d.verified === 'number') {
-        el.textContent = d.verified + '人／目標300人（' + (d.asof || '') + '集計）';
-        var note = document.getElementById('drill-count-note');
-        if (note) note.textContent = '。全5問の完了を本人が報告し、重複を除いた累計です。';
-      }
-    }).catch(function () {});
+    /* 完走者数の表示（未集計・未接続なら「集計準備中」のまま）
+       countMode "goal"（第1回・棚）: /drill/count の verified を目標300人つきで表示。
+       countMode "episode"（第2回以降）: /drill/count?version=eN の completed を表示。 */
+    if (COUNT_MODE === 'episode') {
+      fetch(API + '/drill/count?version=' + encodeURIComponent(VERSION)).then(function (r) { return r.json(); }).then(function (d) {
+        var el = document.getElementById('drill-count');
+        if (el && typeof d.completed === 'number') {
+          el.textContent = d.completed + '人（' + (d.asof || '') + '集計）';
+        }
+      }).catch(function () {});
+    } else {
+      fetch(API + '/drill/count').then(function (r) { return r.json(); }).then(function (d) {
+        var el = document.getElementById('drill-count');
+        if (el && typeof d.verified === 'number') {
+          el.textContent = d.verified + '人／目標300人（' + (d.asof || '') + '集計）';
+          var note = document.getElementById('drill-count-note');
+          if (note) note.textContent = '。全5問の完了を本人が報告し、重複を除いた累計です。';
+        }
+      }).catch(function () {});
+    }
 
     refresh();
   });
