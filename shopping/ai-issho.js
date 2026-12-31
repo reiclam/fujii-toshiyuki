@@ -164,6 +164,7 @@ OneSignalDeferred.push(async function(OneSignal) {
       +'</div>'
       +'<div class="engage-row">'
       +'<button type="button" class="eng-btn eng-like" id="eng-like">♥ いいね <span id="eng-like-n">…</span></button>'
+      +'<button type="button" class="eng-btn eng-try" id="eng-try">やってみたい <span id="eng-try-n">…</span></button>'
       +'<a class="eng-sns" target="_blank" rel="noopener" href="https://www.google.com/preferences/source?q=https://fujii-toshiyuki.com">AIショッピングマガジンをGoogleでお気に入りに追加</a>'
       +'</div>'
       +'<h3 class="engage-h3">読者の声 <span id="eng-cmt-n"></span></h3>'
@@ -199,6 +200,16 @@ OneSignalDeferred.push(async function(OneSignal) {
     likeBtn.addEventListener('click', function(){
       if(localStorage.getItem(likedKey)){ return; }
       fetch(API+'/like',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:key})}).then(function(r){ return r.json(); }).then(function(d){ likeN.textContent=d.count; localStorage.setItem(likedKey,'1'); likeBtn.classList.add('on'); }).catch(function(){});
+    });
+    var tryStyle=document.createElement('style');
+    tryStyle.textContent='.eng-btn.eng-try{background:#fff;color:#0b5cad;border-color:#0b5cad}.eng-btn.eng-try.on{background:#0b5cad;color:#fff}';
+    document.head.appendChild(tryStyle);
+    var tryBtn=document.getElementById('eng-try'), tryN=document.getElementById('eng-try-n'), triedKey='mag-try-'+key;
+    if(localStorage.getItem(triedKey)){ tryBtn.classList.add('on'); }
+    fetch(API+'/tries?page='+encodeURIComponent(key)).then(function(r){ return r.json(); }).then(function(d){ tryN.textContent=d.count; }).catch(function(){ tryN.textContent='-'; });
+    tryBtn.addEventListener('click', function(){
+      if(localStorage.getItem(triedKey)){ return; }
+      fetch(API+'/try',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:key})}).then(function(r){ return r.json(); }).then(function(d){ tryN.textContent=d.count; localStorage.setItem(triedKey,'1'); tryBtn.classList.add('on'); }).catch(function(){});
     });
     var list=document.getElementById('eng-comments'), cmtN=document.getElementById('eng-cmt-n');
     function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
