@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrendyolのAIショッピングアシスタントは、5つの条件を一文で受ける｜世界の買い物、ここまで来た 第92回 | AIショッピングマガジン</title>
+<meta name="description" content="TrendyolのAIショッピングアシスタントの仕組みを公式技術ブログで掘る。「ビーチ婚向け・麻のブレザー・3,000〜10,000リラ・真っ黒はなし・大きな柄はなし」。一文に5つの条件。月100万点超を表示してもクリック率6%を守った作り方、連載第92回。">
+<meta property="og:title" content="TrendyolのAIショッピングアシスタントは、5つの条件を一文で受ける｜AIショッピングマガジン">
+<meta property="og:description" content="TrendyolのAIショッピングアシスタントの仕組みを公式技術ブログで掘る。一文に5つの条件、専門エージェントの分担、月100万点超の表示とクリック率6%。連載第92回。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://fujii-toshiyuki.com/shopping/img/ogp.jpg">
+<meta property="og:url" content="https://fujii-toshiyuki.com/shopping/sekai-92.html">
+<link rel="canonical" href="https://fujii-toshiyuki.com/shopping/sekai-92.html">
+<link rel="stylesheet" href="magazine.css?v=1231e">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#a8894a">
+<link rel="apple-touch-icon" href="/shopping/img/apple-touch-icon.png">
+<style>
+.bigword{font-family:var(--serif);font-weight:600;font-size:clamp(19px,3vw,24px);line-height:1.65;text-align:center;margin:28px 0}
+.editorbox{background:#141414;color:#f5f1e8;padding:28px 24px;margin:32px 0}
+.editorbox .etag{color:#d8bc7f;font-size:11.5px;font-weight:700;letter-spacing:.22em}
+.editorbox h3{color:#fff;font-family:var(--serif);font-size:21px;font-weight:600;margin:10px 0 14px;line-height:1.5}
+.editorbox p{color:rgba(245,241,232,.88)}
+.closing{font-family:var(--serif);font-size:17px;font-weight:600;text-align:center;line-height:1.9;margin:32px 0 8px}
+p.src{font-size:12.5px;color:var(--sub)}
+.bunrei{background:#f7efdb;border-left:4px solid #a8894a;padding:16px 18px;margin:20px 0;font-family:var(--serif);font-size:16.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<header class="site"><a class="logo" href="index.html">AIショッピング<span>マガジン</span><small>AI SHOPPING MAGAZINE</small></a><nav><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a></nav></header>
+
+<article>
+<span class="tag">世界の買い物、ここまで来た 第92回</span>
+<h1>TrendyolのAIショッピングアシスタントは、5つの条件を一文で受ける</h1>
+<p>答えを先に言います。トルコのTrendyol（トレンドヨル）のAIショッピングアシスタントは、キーワードではなく、あなたの文章を受けます。「ビーチでの結婚式向け。麻のブレザー。3,000〜10,000リラ。真っ黒はなし。大きな柄はなし」。この一文の5つの条件を、分解して探します。公式技術ブログが明かした実測では、2026年8〜10月に表示する商品を月100万点超へ倍増させても、クリック率は6%を保ちました。</p>
+<img class="photo" src="img/thumbs/sekai-92.jpg" alt="TrendyolのAIショッピングアシスタントを表す図。スマホと衣料品">
+<p class="scene">第92回｜2027年1月12日掲載（昼）｜AIショッピングマガジン編集部／ニュース深掘り・全6章</p>
+
+<p>検索窓に単語を入れる時代は、静かに終わり始めています。代わりに来たのは、「場面ごと話す」買い物です。</p>
+
+<h2>まず事実。何が起きたのか</h2>
+<p>2026年12月3日、Trendyolの技術組織「Trendyol Tech」は公式ブログで、1年かけて作ったAI買い物体験の中身を公開しました。</p>
+<p>作りは3層です。土台は、部品を足し引きできるグラフ型の設計。真ん中は、要望ごとに専門のエージェントへ振り分けるルーティング。外側は、入力を整え、出力を見張る「ハーネス」です。</p>
+<p>モデルの変遷も正直に書かれています。最初はOpenAIのGPTモデルでした。今は、自社の設備で動かす大小のモデルに替わっています。振り分けは小さいモデルが担います。おすすめと比較は、大きい思考モデルが担います。</p>
+<p>数字も出ています。2026年8月から10月にかけて、アプリで見せる商品は月100万点を超えるまで倍増しました。それでもクリック率は6%のままでした。アシスタント経由の注文は、利用の伸びより速く伸びていると記されています。</p>
+<div class="tech"><p><b>正直に書きます。</b>このアシスタントは、いまはトルコ語だけです。多言語への拡大は計画段階と公式ブログに書かれています。カゴへ入れる操作も、これからの課題リストに入っています。日本からは使えません。</p></div>
+
+<h2>Trendyolって、どんな会社か</h2>
+<p>2010年にイスタンブールで生まれた、トルコ最大級の通販プラットフォームです。公式の会社案内では、顧客は4,000万人を超えます。売り手は約25万者です。商品は4,000万点を超え、35か国で事業をしています。</p>
+<p>その会社が技術ブログで作り方まで開くのは、「AI買い物は、モデルを載せれば終わりではない」という主張です。効いたのは、要望の分解と、出す前の絞り込み。買い物の賢さは、文章を読む力より、条件を守る仕組みで決まる。その実例を、数字つきで出してきました。</p>
+<div class="bignum"><div class="n"><b>4,000万人超</b><span>Trendyolの顧客数（公式の会社案内）</span></div><div class="n"><b>月100万点超</b><span>2026年8〜10月にアシスタントが表示した商品の規模</span></div><div class="n"><b>6%</b><span>表示を倍増させても保ったクリック率</span></div></div>
+
+<h2>力の入れ具合。3つの読み</h2>
+<div class="tech"><b>1つ目｜「〜はなし」を、条件として数えた</b><p>公式ブログの分解例では、「真っ黒はなし」「大きな柄はなし」が独立した条件として扱われています。欲しいものだけでなく、要らないものを言える買い物。その受け止め方を、設計の中心に置きました。</p></div><div class="tech"><b>2つ目｜1つの巨大なAIを、専門の分担に割った</b><p>数千行に育った指示文の限界にぶつかり、仕事ごとに専門エージェントへ分けました。振り分け役が、要望ごとに担当とモデルと文脈を選びます。大きい会社ほど「1つの万能」より「分担の設計」で勝つ、その実例です。</p></div><div class="tech"><b>3つ目｜実測を、クリック率で正直に出した</b><p>表示を月100万点超へ倍増させて、クリック率6%を維持。この数字は、出す量を増やしても精度が落ちなかった証拠として置かれています。伸びた話だけでなく、落ちなかった話を数字で出す。その出し方が技術ブログの信頼を作っています。</p></div>
+
+<h2>日本の社会に、どう届くのか</h2>
+<p>Trendyolのアシスタントはトルコ語のみで、日本では使えません。届くのは、「条件の文章で探す」型そのものです。</p>
+<p>日本の通販の検索窓も、単語の羅列から文章へ移り始めています。ここで効くのは、あなたの頼み方の精度です。「ブレザー」と打つ代わりに、場面と予算と「これはなし」を一文に束ねる。その頼み方をした人から、探す時間は短くなります。</p>
+<p>店の側にも同じ型が届きます。商品情報に、素材と場面と色の言葉が正しく付いている店の品が、文章の検索で拾われます。説明文の言葉の豊かさが、そのまま棚の強さになる時代です。</p>
+
+<h2>あなたの探し物は、条件を一文に束ねるだけで速くなる</h2>
+<p>あなたの暮らしで変わることは、3つです。</p>
+<div class="tech"><b>1つ目｜場面を先に言うと、あなたの探す範囲は最初から絞られる</b><p>Trendyolの例では「ビーチでの結婚式」という場面が、色と素材の候補を先に狭めました。あなたが場面を一言足すだけで、AIの棚は関係ない品を並べなくなります。</p></div><div class="tech"><b>2つ目｜「〜はなし」を言うと、あなたの外れ候補が消える</b><p>「真っ黒はなし、大きな柄はなし」。この2つの否定が、Trendyolの分解例では独立した条件になりました。あなたが要らないものを言葉にするほど、残る候補は少なくなります。</p></div><div class="tech"><b>3つ目｜予算の幅を数字で渡すと、あなたの比べる相手が同じ土俵に揃う</b><p>例の一文では、予算は3,000〜10,000リラと幅で渡されました。幅があるから、AIは下限の掘り出し物と上限の本命を同じ表に並べられます。あなたの「高いか安いか」の判断は、その表の上で速くなります。</p></div>
+<p>今日から使える頼み方の文例です。あなたのAIへの探し物に、そのまま使える型です。</p>
+<div class="bunrei">「春の結婚式に着るワンピースを探して。予算は1万5千円まで。真っ黒はなし、大きな柄もなし。候補は3つに絞って、それぞれ合う理由を1行で付けて」</div>
+<p>場面を思い浮かべてください。電車の中で一文を打つだけで、場面と予算と好みに合う3つがもう並んでいる。店で迷う時間は、試着の時間に変わる。その一文の型を先に持った人が、買い物の相談で頼られていきます。</p>
+
+<h2>編集長の考察</h2>
+<div class="editorbox">
+<span class="etag">編集長の考察</span>
+<h3>賢い買い物AIの条件は、「否定」を聞けること</h3>
+<p>編集長は、Trendyolの技術ブログを「AI買い物の設計図が、初めて買い手の言葉で書かれた例」として見ています。</p>
+<p>従来の検索は、欲しいものの単語しか受けませんでした。でも、あなたの頭の中の条件の半分は「これは違う」です。色、柄、素材、値段。その否定を条件として数えたところから、アシスタントの精度は跳ねました。</p>
+<p>構造はこうです。買い物の上手さは、候補を増やす力ではなく、外れを消す力で決まる。否定を聞けるAIと、否定を言えるあなた。その組み合わせが、次の買い物の標準になります。</p>
+</div>
+<p class="closing">世界の買い物は、もうここまで来ています。<br>探し物は、一文の条件で始まります。<br>その頼み方を、先に言葉にしておきましょう。</p>
+
+<h2>出典</h2>
+<ul>
+<li>Trendyol Tech公式ブログ（2026-12-03、Shopping Assistantの設計と実測）<a href="https://medium.com/trendyol-tech/how-we-reshape-the-online-shopping-experience-with-ai-cfc730958363" target="_blank" rel="noopener">How we reshape the online shopping experience with AI</a></li>
+<li>Trendyol公式の会社案内（顧客4,000万人超、売り手約25万者、35か国）<a href="https://www.trendyol.sa/en/s/meet-us" target="_blank" rel="noopener">About Us - Trendyol</a></li>
+</ul>
+
+<p class="src">画像はすべてイメージです。</p>
+<p class="src">次に読む：<a href="sekai-91.html">第91回へ</a>／<a href="sekai.html">連載「世界の買い物、ここまで来た」の目次</a></p>
+</article>
+
+<div class="pagenav"><a class="btn sub" href="sekai-91.html">第91回を読む</a><a class="btn sub" href="sekai.html">連載の目次へ</a><a class="btn sub" href="index.html">トップへ戻る</a></div>
+
+<footer class="site">
+<nav><a href="index.html">トップ</a><a href="soudan.html">この一言で、AIが変わる</a><a href="aeawas.html">AIのウソを、全部あばく</a><a href="kawanai.html">買わない勇気</a><a href="tsukaiwake.html">相棒の選び方</a><a href="takara.html">買い物は、遊びだ！</a><a href="jissen.html">ぜんぶ本当に買いました</a></nav>
+<p style="margin-top:14px">AIショッピングマガジンは、AIショッピングのやり方を書くサイトです。編集長：藤井俊行／運営：レイクラム合同会社。</p>
+<p>このサイトにはアフィリエイトリンクが含まれる場合があります。リンクの有無や報酬は、判定や順位に影響しません。</p>
+<p>数字はすべて実測で、分母と観測時点を各ページに明記しています。</p>
+</footer>
+<script src="ai-issho.js?v=1231f" defer></script>
+</body>
+</html>
