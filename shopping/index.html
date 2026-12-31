@@ -20,6 +20,17 @@
 .feat{display:block;text-decoration:none;background:#fff;border:1px solid #e7dfd0;margin:6px 0 16px}.feat img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}.feat .feat-body{padding:20px 22px 22px}.feat h3{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:clamp(21px,3.2vw,30px);font-weight:600;line-height:1.45;letter-spacing:.02em;color:#26221c}.feat p{font-size:14px;color:#6f675a;margin-top:8px;line-height:1.8}.cat{display:inline-block;background:#a8894a;color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;padding:3px 11px;border-radius:999px;margin-bottom:10px}.cat.dark{background:#26221c}.cat.blue{background:#0b5cad}
 .rankwrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 6px}@media(max-width:640px){.rankwrap{grid-template-columns:1fr}}.rankbox{background:#fff;border:1px solid #e7dfd0;padding:18px 20px}.rankbox h3{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:17px;font-weight:600;margin-bottom:10px}.rankbox ol{list-style:none;margin:0;padding:0}.rankbox li{padding:9px 0;border-bottom:1px solid #e7dfd0;font-size:14.5px;line-height:1.6}.rankbox li:last-child{border-bottom:none}.rankbox li a{text-decoration:none;color:#26221c;font-weight:500}.rankbox li a:hover{color:#a8894a}.rankbox .rn{display:inline-block;font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:19px;color:#a8894a;font-weight:600;width:30px}.rankbox .rc{float:right;font-size:12.5px;color:#6f675a}.rankempty{font-size:13.5px;color:#6f675a;line-height:1.9}
 .netaband{display:grid;grid-template-columns:1fr 1fr;background:#26221c;margin:6px 0}@media(max-width:640px){.netaband{grid-template-columns:1fr}}.netaband img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}.netaband .nb-body{padding:28px 26px;color:#fff}.netaband h3{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:clamp(20px,3vw,27px);font-weight:600;line-height:1.5}.netaband p{font-size:14px;line-height:1.9;color:#e8e2d4;margin-top:10px}.netaband .btn{margin-top:18px}
+
+/* brushup2 (2026-12-31): top-page-only fixes from independent inspection */
+.grid .card{min-height:0;padding:0 0 18px;overflow:hidden}
+.grid .card .thumb{position:static;width:100%;height:190px;object-fit:cover;transform:none;display:block}
+.grid .card h3{margin:0;padding:16px 18px 0;font-size:19px;line-height:1.55}
+.grid .card p{margin:6px 0 0;padding:0 18px}
+.grid .card .go{margin:12px 0 0 18px}
+.pagelist a{text-decoration:none;color:#26221c}
+#push-subscribe{background:#a8894a;color:#fff;border:1px solid #a8894a;border-radius:999px;padding:11px 24px;font-size:14px;font-weight:600;letter-spacing:.06em;cursor:pointer;font-family:inherit}
+#push-subscribe:hover{opacity:.88}
+@media(max-width:640px){.grid .card .thumb{height:170px}.fv img{object-position:16% 50%}body #ai-issho-btn{bottom:82px}body #ai-issho-panel{bottom:142px}}
 </style><script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -75,33 +86,30 @@
 <section id="new" style="scroll-margin-top:84px">
 <span class="kicker">What's New</span><h2>今日の新着・速報</h2>
 <p class="lead">朝・昼・晩、1日3回新しい話が届きます。まず今日の1本から、どうぞ。</p>
-<a class="feat" href="sokuho-07.html"><img src="img/sokuho-07-fv.webp" alt="" loading="lazy"><span class="feat-body" style="display:block"><span class="cat">速報</span><h3>セブンで700円払ったら、PayPayジャンボの3等は何ポイント？</h3><p>その場で確かめたい数字を、公式の条件で答え合わせ。</p></span></a>
+<a class="feat" href="yattemitai-01.html"><img src="img/ogp-yattemitai-01.jpg" alt="スイカの目利きをAIに任せた本人の話" loading="lazy"><span class="feat-body" style="display:block"><span class="cat">やってみたい！ その1</span><h3>スイカ、叩かなくてもわかる時代になったのか</h3><p>写真だけで一番良いスイカを選んでもらった本人の話。頼み方つきで、そのまま真似できます。</p></span></a>
 <div class="grid">
-<a class="card" href="sokuho-09.html"><img class="thumb" src="img/sokuho-09-fv.webp" alt="" loading="lazy"><p><b>12/31｜速報</b></p><h3>Yahoo!ショッピングの日曜日、3,000円と2,000円の別注文を足せる？</h3><p>注文を分けたとき、特典はどうなる。公式の答えを先に置きました。</p><span class="go">読む →</span></a>
-<a class="card" href="korea-01.html"><img class="thumb" src="img/korea-01-fv.webp" alt="" loading="lazy"><p><b>12/31｜世界の買い物ニュース</b></p><h3>韓国のカカオトークで、贈り物を提案するAI「Hearts」の限定テストが始まった</h3><p>隣の国の買い物は、ここまで来ています。</p><span class="go">読む →</span></a>
+<a class="card" href="sokuho-07.html"><img class="thumb" src="img/sokuho-07-fv.webp" alt="セブン-イレブンでPayPay払いをする場面" loading="lazy"><p><b>12/31｜速報</b></p><h3>セブンで700円払ったら、PayPayジャンボの3等は何ポイント？</h3><p>その場で確かめたい数字を、公式の条件で答え合わせ。</p><span class="go">読む →</span></a>
+<a class="card" href="sokuho-09.html"><img class="thumb" src="img/sokuho-09-fv.webp" alt="Yahoo!ショッピングで注文する場面" loading="lazy"><p><b>12/31｜速報</b></p><h3>Yahoo!ショッピングの日曜日、3,000円と2,000円の別注文を足せる？</h3><p>注文を分けたとき、特典はどうなる。公式の答えを先に置きました。</p><span class="go">読む →</span></a>
+<a class="card" href="korea-01.html"><img class="thumb" src="img/korea-01-fv.webp" alt="韓国のカカオトークで贈り物を提案するAIのニュース" loading="lazy"><p><b>12/31｜世界の買い物ニュース</b></p><h3>韓国のカカオトークで、贈り物を提案するAI「Hearts」の限定テストが始まった</h3><p>隣の国の買い物は、ここまで来ています。</p><span class="go">読む →</span></a>
+<a class="card" href="muse-india.html"><img class="thumb" src="img/muse-india-fv.webp" alt="インドで始まったMetaの買い物AIのニュース" loading="lazy"><p><b>12/31｜ニュース</b></p><h3>インドで始まったMetaの「Muse」、服を探してもらったら、買う前に何を聞いてほしい？</h3><p>世界の買い物の、いまの最前線です。</p><span class="go">読む →</span></a>
+<a class="card" href="sokuho-06.html"><img class="thumb" src="img/sokuho-06-fv.webp" alt="楽天市場で買い物する場面" loading="lazy"><p><b>12/31｜速報</b></p><h3>楽天で朝に買って、夜にエントリー。1月5日なら間に合う？</h3><p>買ったあとのエントリーが効くかどうか、公式の条件で確かめました。</p><span class="go">読む →</span></a>
+<a class="card" href="yattemitai-01.html"><img class="thumb" src="img/thumbs/yattemitai-01.jpg" alt="スイカの目利きをAIに任せた話" loading="lazy"><p><b>12/31｜やってみたい！ その1</b></p><h3>スイカの目利きはAIに任せた</h3><p>写真を送るだけで、店で一番おいしい1玉を選んでくれた話。</p><span class="go">読む →</span></a>
 </div>
 <ul class="pagelist" style="margin-top:18px">
-<li><a href="yattemitai-01.html"><img src="img/thumbs/yattemitai-01.jpg" alt="" loading="lazy">12/31｜新連載「やってみたい！」その1｜スイカの目利きはAIに任せた</a></li>
 <li><a href="yattemitai.html"><img src="img/thumbs/yattemitai.jpg" alt="" loading="lazy">12/31｜連載「やってみたい！」始まりました｜本物のAI買い物ネタ5話</a></li>
-<li><a href="sokuho-06.html"><img src="img/sokuho-06-fv.webp" alt="" loading="lazy">12/31｜速報｜楽天で朝に買って、夜にエントリー。1月5日なら間に合う？</a></li>
 <li><a href="sokuho-08.html"><img src="img/sokuho-08-fv.webp" alt="" loading="lazy">12/31｜速報｜ジーユーでPayPay払い。レジで削りそびれたくじ、どこにある？</a></li>
-<li><a href="muse-india.html"><img src="img/muse-india-fv.webp" alt="" loading="lazy">12/31｜ニュース｜インドで始まったMetaの「Muse」、服を探してもらったら、買う前に何を聞いてほしい？</a></li>
 <li><a href="sokuho-02.html"><img src="img/sokuho-02-fv.webp" alt="" loading="lazy">12/31｜速報｜ふるさと納税、今日のうちに「申込完了」で間に合う？</a></li>
 <li><a href="sokuho-01.html"><img src="img/sokuho-01-fv.webp" alt="" loading="lazy">12/31｜速報｜Yahoo!ショッピングの元日、送料込みで3,000円ならどうなる？</a></li>
 <li><a href="sokuho-03.html"><img src="img/sokuho-03-fv.webp" alt="" loading="lazy">12/31｜速報｜楽天の初売り、45,000円に届かなくても何倍になる？</a></li>
 <li><a href="sokuho-04.html"><img src="img/sokuho-04-fv.webp" alt="" loading="lazy">12/31｜速報｜Amazon初売りの福袋、欲しいものだけ買ったらいくら？</a></li>
 <li><a href="sokuho-05.html"><img src="img/sokuho-05-fv.webp" alt="" loading="lazy">12/31｜速報｜Yahoo!ショッピングの「5のつく日」、Apple Payならどのカード？</a></li>
-<li><a href="gyoretsu.html"><img src="img/thumbs/gyoretsu-red.jpg" alt="" loading="lazy">12/30｜いま、何に行列？ 今日の3選</a></li>
-<li><a href="shoutai-01.html"><img src="img/thumbs/gyoretsu-ulike.jpg" alt="" loading="lazy">12/30｜行列の正体 第1回｜Ulike Air 10 Maxの正体、確かめました</a></li>
-<li><a href="jissen26.html"><img src="img/thumbs/jissen26.jpg" alt="" loading="lazy">12/30｜実践の記録 第26回｜贈る言葉は、AIと一緒に考える</a></li>
-<li><a href="gyoretsu.html"><img src="img/thumbs/gyoretsu-kome.jpg" alt="" loading="lazy">締切 1月5日｜Ulikeクーポン最終日</a></li>
 </ul>
 </section>
 
 <section id="try" style="scroll-margin-top:84px">
 <span class="kicker">Try Now</span><h2>この一言をコピーして、自分のAIに貼るだけ</h2>
 <p class="lead">まず1回、試してみてください。買いたいものを1つ思い浮かべて、この文例を自分のAIに貼るだけ。店も値段も、送料込みの総額で並んで返ってきます。</p>
-<div class="copybox"><p id="cp1">（ここに買いたいものを書いてください）を買う前に相談します。売っている店をできるだけ多く挙げて、本体価格・送料・手数料まで入れた総額で、安い順に並べてください。あわせて、公式ページで確認できる型番・発売日・保証の情報も付けてください。最後に、「買わない方がいい理由」があれば、それも1つ挙げてください。</p><button class="cpbtn" data-cp="cp1">この文例をコピーする</button></div>
+<div class="copybox"><p id="cp1">［買いたいものを書いてください］を買う前に相談します。売っている店をできるだけ多く挙げて、本体価格・送料・手数料まで入れた総額で、安い順に並べてください。あわせて、公式ページで確認できる型番・発売日・保証の情報も付けてください。最後に、「買わない方がいい理由」があれば、それも1つ挙げてください。</p><button class="cpbtn" data-cp="cp1">この文例をコピーする</button></div>
 </section>
 
 <section>
@@ -110,29 +118,18 @@
 <div class="grid">
 <a class="card" href="yattemitai.html"><img class="thumb" src="img/thumbs/yattemitai.jpg" alt="" loading="lazy"><p><b>最新話 その8 公開中</b></p><h3>やってみたい！</h3><p>世界のAI買い物エピソードを、本人の投稿そのままで。スイカの目利きから、AIに止められた買い物まで。</p><span class="go">棚を見る →</span></a>
 <a class="card" href="jissen.html"><img class="thumb" src="img/thumbs/jissen26.jpg" alt="" loading="lazy"><p><b>最新話 第30回 公開中</b></p><h3>実践の記録</h3><p>全部、本当にやった記録です。買った記録も、買わずに済んだ記録も、ぜんぶ実話で67件。</p><span class="go">棚を見る →</span></a>
-<a class="card" href="poikatsu-toha.html"><img class="thumb" src="img/thumbs/poikatsu-toha.jpg" alt="" loading="lazy"><p><b>Vol.0〜4 公開中</b></p><h3>ポイ活の教科書</h3><p>エントリー忘れも、買い回りの数え間違いも、AIと確かめれば済む話に変わります。</p><span class="go">棚を見る →</span></a>
+<a class="card" href="poikatsu-toha.html"><img class="thumb" src="img/thumbs/poikatsu-toha.jpg" alt="" loading="lazy"><p><b>Vol.0〜4 公開中</b></p><h3>ポイントのめんどう、AIにまかせる</h3><p>エントリー忘れも、買い回りの数え間違いも、AIと確かめれば済む話に変わります。</p><span class="go">棚を見る →</span></a>
 <a class="card" href="gyoretsu.html"><img class="thumb" src="img/thumbs/gyoretsu-red.jpg" alt="" loading="lazy"><p><b>今日の3選 公開中</b></p><h3>いま、何に行列？</h3><p>楽天ランキングの上位を、公式情報で1品ずつ正体確認。順位・価格・条件に出典つき。</p><span class="go">棚を見る →</span></a>
 <a class="card" href="sekai.html"><img class="thumb" src="img/thumbs/sekai-01.jpg" alt="" loading="lazy"><p><b>海外ニュースを一次情報まで</b></p><h3>世界の買い物、ここまで来た</h3><p>隣の国の買い物は、もうここまで来ています。本番ニュースを掘って届けます。</p><span class="go">棚を見る →</span></a>
 <a class="card" href="imakau.html"><img class="thumb" src="img/imakau.jpg" alt="" loading="lazy"><p><b>公式発表で判定</b></p><h3>今買う？ 待つ？</h3><p>値上げと値下げを、公式発表の数字だけで判定する連載です。</p><span class="go">棚を見る →</span></a>
 </div>
 <ul class="pagelist" style="margin-top:18px">
 <li><a href="shoutai.html"><img src="img/thumbs/gyoretsu-ulike.jpg" alt="" loading="lazy">行列の正体、確かめました｜1日3回、1品ずつ裏取り</a></li>
-<li><a href="sonogo.html"><img src="img/thumbs/gyoretsu-red.jpg" alt="" loading="lazy">行列のその後｜1日3回追跡</a></li>
 <li><a href="oshikurabe.html"><img src="img/thumbs/aeawas.jpg" alt="" loading="lazy">AIの推し比べ｜1日3回、1問ずつ公式照合</a></li>
-<li><a href="minna.html"><img src="img/thumbs/soudan.jpg" alt="" loading="lazy">みんなが試した｜朝昼晩いつでも募集中・第1号はまだ空いています</a></li>
 <li><a href="bunrei.html"><img src="img/thumbs/bunrei-hibi.jpg" alt="" loading="lazy">今日の一言｜1日3回、友達に送れる文例</a></li>
 <li><a href="machigai5.html"><img src="img/thumbs/machigai5.jpg" alt="" loading="lazy">今年AIが一番間違えたトップ5｜外れ方を知れば、買い物はもっとうまくなる</a></li>
 <li><a href="banzuke.html"><img src="img/thumbs/banzuke.jpg" alt="" loading="lazy">AIの答え合わせ番付｜間違い・外れ方を格付けして並べる</a></li>
-<li><a href="imaq.html"><img src="img/thumbs/imaq.jpg" alt="" loading="lazy">いまAIに並んでいる質問｜観測7,141件・誘導確定0件のいま</a></li>
-<li><a href="yosoku.html"><img src="img/thumbs/yosoku.jpg" alt="" loading="lazy">来月、AIが間違えそうな商品｜間違いを先に予測して、確かめる</a></li>
-<li><a href="sagasare.html"><img src="img/thumbs/sagasare.jpg" alt="" loading="lazy">AIに探されている言葉｜みんなが探している言葉から、買い物の入口を見る</a></li>
-<li><a href="trendword.html"><img src="img/thumbs/trendword.jpg" alt="" loading="lazy">AI買い物トレンドワード｜実測から選んだ、買い物のコツになる言葉</a></li>
-<li><a href="tana.html"><img src="img/thumbs/tana.jpg" alt="" loading="lazy">この棚、今週何点動いた？｜アフィリエイト確定報酬まで実数で出す</a></li>
-<li><a href="taikou.html"><img src="img/thumbs/taikou.jpg" alt="" loading="lazy">AI対抗・買い物プレゼン勝負｜同じ相談をAI同士に競わせる</a></li>
-<li><a href="seikai.html"><img src="img/thumbs/seikai.jpg" alt="" loading="lazy">AIへの頼み方の正解｜頼み方ひとつで、答えが変わる</a></li>
-<li><a href="soukessan.html"><img src="img/thumbs/soukessan.jpg" alt="" loading="lazy">AIに買わせてみた総決算｜実践67件と照合140件のまとめ</a></li>
 <li><a href="zenbu.html"><img src="img/thumbs/zenbu.jpg" alt="" loading="lazy">AIが勧めたもの、全部買ってみた｜当たりとハズレに仕分ける</a></li>
-<li><a href="bouhan.html"><img src="img/bouhan.jpg" alt="" loading="lazy">うちの防犯、見直す｜センサーライトから始める5つの見直し</a></li>
 </ul>
 </section>
 
@@ -140,8 +137,8 @@
 <span class="kicker">Ranking</span><h2>みんなのランキング</h2>
 <p class="lead">読者の「いいね」と「やってみたい」が多かった順です。あなたの1票で、順位が動きます。</p>
 <div class="rankwrap">
-<div class="rankbox"><h3>いいね ランキング</h3><ol id="rank-likes"><li class="rankempty">集計中です。記事の「いいね」が入ると、ここに順位が出ます。</li></ol></div>
-<div class="rankbox"><h3>やってみたい ランキング</h3><ol id="rank-tries"><li class="rankempty">集計中です。記事の「やってみたい」が入ると、ここに順位が出ます。</li></ol></div>
+<div class="rankbox"><h3>いいね ランキング</h3><ol id="rank-likes"><li class="rankempty">まだ票が入っていません。気になった記事の「いいね」を押すと、ここに順位が付きます。1票目、お待ちしています。</li></ol></div>
+<div class="rankbox"><h3>やってみたい ランキング</h3><ol id="rank-tries"><li class="rankempty">まだ票が入っていません。記事の「やってみたい」を押すと、ここに順位が付きます。1票目、お待ちしています。</li></ol></div>
 </div>
 <p style="margin-top:14px"><a class="btn dark" href="ranking.html">ランキングを全部見る</a></p>
 </section>
@@ -166,7 +163,7 @@
 <a class="btn sub" href="poikatsu-game.html">ポイ活 ゲーム</a>
 <a class="btn sub" href="rakuten-poikatsu.html">楽天 ポイ活</a>
 </div>
-<p style="margin-top:22px"><a class="btn dark" href="poikatsu-toha.html">ポイ活の教科書を全部見る</a></p>
+<p style="margin-top:22px"><a class="btn dark" href="poikatsu-toha.html">ポイ活の話を全部見る</a></p>
 </section>
 
 <section class="adblock" aria-label="広告">
