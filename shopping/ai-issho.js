@@ -360,3 +360,22 @@ OneSignalDeferred.push(async function(OneSignal) {
     req.onerror = function () {};
   } catch (e) {}
 })();
+
+/* --- 通知リンクの着地点（AIショッピングマガジン） ---
+   #new などの #付きURLで開かれたら、対象の節までなめらかにスクロールする。
+   通知から来た読者が「何が更新されたか」をすぐ見つけられるようにするため。 */
+(function () {
+  try {
+    var h = location.hash;
+    if (!h || h.length < 2) { return; }
+    var target = document.querySelector(h);
+    if (!target) { return; }
+    window.scrollTo(0, 0);
+    var go = function () {
+      try { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { target.scrollIntoView(); }
+    };
+    if (document.readyState === "complete") { setTimeout(go, 400); }
+    else { window.addEventListener("load", function () { setTimeout(go, 400); }); }
+  } catch (e) {}
+})();
