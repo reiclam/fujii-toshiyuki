@@ -94,6 +94,9 @@ article hr{border:none;border-top:1px solid var(--line);margin:28px 0}
 .copybox p{font-size:14.5px;line-height:1.95;white-space:pre-wrap}
 .copybox .cpbtn{margin-top:14px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;padding:9px 22px;font-size:13.5px;font-weight:600;letter-spacing:.08em;cursor:pointer;font-family:var(--sans)}
 .copybox .cpbtn.done{background:var(--gold);border-color:var(--gold)}
+.cpsteps{margin:-16px 0 26px}
+.cpsteps-img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cpsteps-note{background:#faf7f1;border:1px solid var(--line);border-top:none;padding:10px 14px;margin:0;font-size:12.5px;line-height:1.8;color:#5c5546}
 .scene{font-size:14px;color:var(--sub);margin-top:2px}
 
 /* ステップカード */

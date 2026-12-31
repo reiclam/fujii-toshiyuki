@@ -434,3 +434,27 @@ OneSignalDeferred.push(async function(OneSignal) {
     window.addEventListener("pageshow", function (e) { if (e.persisted) { done = false; arm(); } });
   } catch (e) {}
 })();
+
+/* --- 文例コピーボックスの使い方表示（AIショッピングマガジン） ---
+   全ページの .copybox の直後へ、コピーした後の手順（cpsteps）を差し込む。
+   既に .cpsteps が直後にある場合は二重挿入しない。 */
+(function () {
+  var CPSTEPS_HTML = '<div class="cpsteps"><img class="cpsteps-img" src="img/bunrei-howto.webp" alt="文例の使い方：読んで、数えて、比べる5工程が、コピーして貼る2工程に"><p class="cpsteps-note">［ ］の空欄には、あなたの買うもの・金額・期限を書いて送ってください。空欄がなければ、そのまま送れば大丈夫です。</p></div>';
+  function addCpsteps() {
+    var boxes = document.querySelectorAll(".copybox");
+    for (var i = 0; i < boxes.length; i++) {
+      var box = boxes[i];
+      var next = box.nextElementSibling;
+      if (next && next.classList && next.classList.contains("cpsteps")) { continue; }
+      var wrap = document.createElement("div");
+      wrap.innerHTML = CPSTEPS_HTML;
+      var node = wrap.firstChild;
+      if (node && box.parentNode) { box.parentNode.insertBefore(node, box.nextSibling); }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addCpsteps);
+  } else {
+    addCpsteps();
+  }
+})();
