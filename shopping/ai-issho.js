@@ -337,6 +337,12 @@ OneSignalDeferred.push(async function(OneSignal) {
    それ以外のページでは従来どおり即消す。
    DB名・ストア名・キーは OneSignalSDKWorker.js と同一にすること。 */
 (function () {
+  var JSVER = "1231c";
+  var log = function (stage, extra) {
+    try {
+      fetch("https://api.reiclam.com/mag/badgelog?v=3&stage=" + stage + "&js=" + JSVER + (extra || ""), { mode: "no-cors" }).catch(function () {});
+    } catch (e) {}
+  };
   var clearBadge = function () {
     try {
       if (navigator.clearAppBadge) {
@@ -387,7 +393,8 @@ OneSignalDeferred.push(async function(OneSignal) {
         var get = tx.objectStore("kv").get("unread");
         get.onsuccess = function () {
           var unread = get.result || 0;
-          if (target && unread > 0 && !location.hash) { guide(target); }
+          log("page", "&count=" + unread + "&hash=" + (location.hash ? "1" : "0") + "&target=" + (target ? "1" : "0"));
+          if (target && unread > 0 && !location.hash) { log("guide", "&count=" + unread); guide(target); }
           clearBadge();
           writeZero(db);
         };
