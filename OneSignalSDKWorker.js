@@ -1,18 +1,23 @@
-/* MAG-BADGE v2 */
+/* MAG-BADGE v3 */
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-/* --- App Badge（AIショッピングマガジン）v2 ---
-   通知が届くたびに未読数を+1してホーム画面アイコンに赤いバッジを付ける。
+/* --- App Badge（AIショッピングマガジン）v3 ---
+   バッジの数字の意味：まだ見ていない新しいページの数。
+   サーバー（マガジンAPI）が持つ「公開したページの累計 total」から、
+   この端末で「見た」累計 seen（IndexedDB）を引いた差分をバッジにする。
+   （v2 までは「未読の通知の通数」だったため、公開ページ数と合わなかった）
    通知の表示はOneSignal側が担当するので、ここでは showNotification を呼ばない。
-   未読数は IndexedDB に保持し、ページ側（ai-issho.js）が開かれた時点で0に戻す。
-   DB名・ストア名・キーは ai-issho.js と同一にすること。
-   v2：IndexedDB が失敗したら count=1 にフォールバックし、どちらの場合も
-   最後に必ず setAppBadge を試みる。各段階の結果は観測用に
-   https://api.reiclam.com/mag/badgelog へ GET で送る（送信失敗は無視）。 */
+   ページ側（ai-issho.js）が開かれた時点で seen を現在の total に合わせ、
+   バッジは消える。DB名・ストア名・キーは ai-issho.js と同一にすること。
+   サーバーの累計が取れないときだけ、従来どおり unread を +1 して代用する。
+   各段階の結果は観測用に https://api.reiclam.com/mag/badgelog へ
+   GET で送る（送信失敗は無視）。 */
 var MAG_BADGE_DB = "ai-magazine-badge";
 var MAG_BADGE_STORE = "kv";
 var MAG_BADGE_KEY = "unread";
+var MAG_BADGE_SEEN_KEY = "seen";
 var MAG_BADGE_LOG = "https://api.reiclam.com/mag/badgelog";
+var MAG_BADGE_TOTAL = "https://api.reiclam.com/mag/badge-total";
 
 function magBadgeOpenDb() {
   return new Promise(function (resolve, reject) {
@@ -27,19 +32,19 @@ function magBadgeOpenDb() {
   });
 }
 
-function magBadgeGet(db) {
+function magBadgeGet(db, key) {
   return new Promise(function (resolve, reject) {
     var tx = db.transaction(MAG_BADGE_STORE, "readonly");
-    var req = tx.objectStore(MAG_BADGE_STORE).get(MAG_BADGE_KEY);
+    var req = tx.objectStore(MAG_BADGE_STORE).get(key);
     req.onsuccess = function () { resolve(req.result || 0); };
     req.onerror = function () { reject(req.error); };
   });
 }
 
-function magBadgeSet(db, value) {
+function magBadgeSet(db, key, value) {
   return new Promise(function (resolve, reject) {
     var tx = db.transaction(MAG_BADGE_STORE, "readwrite");
-    tx.objectStore(MAG_BADGE_STORE).put(value, MAG_BADGE_KEY);
+    tx.objectStore(MAG_BADGE_STORE).put(value, key);
     tx.oncomplete = function () { resolve(); };
     tx.onerror = function () { reject(tx.error); };
   });
@@ -64,7 +69,7 @@ function magBadgeShortUa() {
 function magBadgeLog(stage, count, result) {
   try {
     var url = MAG_BADGE_LOG +
-      "?v=2&stage=" + encodeURIComponent(stage) +
+      "?v=3&stage=" + encodeURIComponent(stage) +
       "&count=" + encodeURIComponent(count) +
       "&result=" + encodeURIComponent(result) +
       "&ua=" + encodeURIComponent(magBadgeShortUa());
@@ -78,29 +83,46 @@ function magBadgeLog(stage, count, result) {
 self.addEventListener("push", function (event) {
   event.waitUntil(
     (async function () {
-      var count = 1;
-      var idbOk = false;
+      var unread = 1;
+      var result = "ok";
       try {
+        var res = await fetch(MAG_BADGE_TOTAL, { credentials: "omit" });
+        var data = await res.json();
+        var total = (data && typeof data.total === "number") ? data.total : null;
+        if (total === null) { throw new Error("no total"); }
         var db = await magBadgeOpenDb();
-        count = (await magBadgeGet(db)) + 1;
-        await magBadgeSet(db, count);
+        var seen = await magBadgeGet(db, MAG_BADGE_SEEN_KEY);
+        unread = Math.max(0, total - seen);
+        await magBadgeSet(db, MAG_BADGE_KEY, unread);
         db.close();
-        idbOk = true;
       } catch (e) {
-        count = 1;
-        idbOk = false;
+        /* サーバーの累計が取れないときの代用：従来どおり +1 */
+        try {
+          var db2 = await magBadgeOpenDb();
+          unread = (await magBadgeGet(db2, MAG_BADGE_KEY)) + 1;
+          await magBadgeSet(db2, MAG_BADGE_KEY, unread);
+          db2.close();
+          result = "fallback";
+        } catch (e2) {
+          unread = 1;
+          result = "ng";
+        }
       }
-      await magBadgeLog("push", count, idbOk ? "ok" : "ng");
+      await magBadgeLog("push", unread, result);
       var badgeOk = false;
       try {
         if (self.navigator && self.navigator.setAppBadge) {
-          await self.navigator.setAppBadge(count);
+          if (unread > 0) {
+            await self.navigator.setAppBadge(unread);
+          } else if (self.navigator.clearAppBadge) {
+            await self.navigator.clearAppBadge();
+          }
           badgeOk = true;
         }
       } catch (e) {
         badgeOk = false;
       }
-      await magBadgeLog("badge", count, badgeOk ? "ok" : "ng");
+      await magBadgeLog("badge", unread, badgeOk ? "ok" : "ng");
     })()
   );
 });
