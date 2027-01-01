@@ -352,7 +352,7 @@ OneSignalDeferred.push(async function(OneSignal) {
    サーバーの累計が取れないときは、保存済みの未読カウンタで代用する。
    DB名・ストア名・キーは OneSignalSDKWorker.js と同一にすること。 */
 (function () {
-  var JSVER = "1231f";
+  var JSVER = "0101a";
   var API = "https://api.reiclam.com/mag";
   var log = function (stage, extra) {
     try {
@@ -486,4 +486,45 @@ OneSignalDeferred.push(async function(OneSignal) {
   } else {
     addCpsteps();
   }
+})();
+
+/* ===== この記事のURL（友達に送る用） 2027-01-01 ===== */
+(function(){
+  function ready(f){ if(document.readyState!=='loading'){ f(); } else { document.addEventListener('DOMContentLoaded', f); } }
+  ready(function(){
+    if(document.getElementById('article-url-box')) return;
+    var path = location.pathname;
+    if(path.endsWith('/shopping/') || path.endsWith('/shopping/index.html') || path.endsWith('/shopping/search.html')) return;
+    var url = 'https://fujii-toshiyuki.com' + path;
+    var box = document.createElement('section');
+    box.id = 'article-url-box';
+    box.setAttribute('style','max-width:760px;margin:40px auto 8px;padding:18px 20px;border:1px solid #d8cfc0;background:#fdfbf7;box-sizing:border-box;');
+    var ttl = document.createElement('p');
+    ttl.textContent = 'この記事を、友達に送る';
+    ttl.setAttribute('style','margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:.04em;');
+    var urlp = document.createElement('p');
+    urlp.textContent = url;
+    urlp.setAttribute('style','margin:0 0 12px;font-size:13px;word-break:break-all;color:#555;line-height:1.6;');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'この記事のURLをコピーする';
+    btn.setAttribute('style','display:inline-block;padding:10px 22px;background:#1d4ed8;color:#fff;border:none;font-size:14px;font-weight:700;cursor:pointer;');
+    btn.addEventListener('click', function(){
+      function done(){ var o=btn.textContent; btn.textContent='コピーしました'; setTimeout(function(){ btn.textContent=o; },2000); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ if(document.execCommand('copy')) done(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+    box.appendChild(ttl); box.appendChild(urlp); box.appendChild(btn);
+    var footer = document.querySelector('footer');
+    if(footer && footer.parentNode){ footer.parentNode.insertBefore(box, footer); }
+    else if(document.querySelector('main')){ document.querySelector('main').appendChild(box); }
+    else { document.body.appendChild(box); }
+  });
 })();
