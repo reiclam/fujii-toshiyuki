@@ -352,7 +352,27 @@ OneSignalDeferred.push(async function(OneSignal) {
    サーバーの累計が取れないときは、保存済みの未読カウンタで代用する。
    DB名・ストア名・キーは OneSignalSDKWorker.js と同一にすること。 */
 (function () {
-  var JSVER = "0101a";
+/* MAG-BADGE v4: OneSignal shows messages. Keep the page and worker on the same
+   publication count while the server feed catches up. Never add feeds together. */
+function magPublicationTotal(apiUrl) {
+  function read(url) {
+    var ctrl = new AbortController();
+    var limit = setTimeout(function () { ctrl.abort(); }, 3500);
+    return fetch(url, {credentials:"omit", cache:"no-store", signal:ctrl.signal})
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .finally(function () { clearTimeout(limit); });
+  }
+  return Promise.all([read(apiUrl), read("/shopping/badge-publications.json")]).then(function (both) {
+    var api = both[0], pub = both[1];
+    var total = api && Number.isSafeInteger(api.total) && api.total >= 0 ? api.total : null;
+    if (!pub || pub.schema !== 1 || pub.base !== 110 || !Array.isArray(pub.pages) ||
+        !pub.pages.length || !pub.pages.every(function (p) { return /^[a-z0-9-]+[.]html$/.test(p); })) return total;
+    var minimum = pub.base + new Set(pub.pages).size;
+    return Math.max(total || 0, minimum);
+  });
+}
+  var JSVER = "0103p";
   var API = "https://api.reiclam.com/mag";
   var log = function (stage, extra) {
     try {
@@ -410,7 +430,7 @@ OneSignalDeferred.push(async function(OneSignal) {
             var tx = db.transaction("kv", "readwrite");
             var store = tx.objectStore("kv");
             store.put(0, "unread");
-            if (total !== null) { store.put(total, "seen"); }
+            if (total !== null) { store.put(Math.max(total, seen || 0), "seen"); }
             tx.oncomplete = function () { db.close(); };
             tx.onerror = function () { db.close(); };
           } catch (e) { db.close(); }
@@ -420,15 +440,13 @@ OneSignalDeferred.push(async function(OneSignal) {
           var store = tx.objectStore("kv");
           var gSeen = store.get("seen");
           var gUnread = store.get("unread");
-          gSeen.onsuccess = function () { seen = gSeen.result || 0; got(); };
-          gSeen.onerror = function () { seen = 0; got(); };
+          gSeen.onsuccess = function () { seen = Number.isSafeInteger(gSeen.result) ? gSeen.result : null; got(); };
+          gSeen.onerror = function (e) { e.preventDefault(); seen = null; got(); };
           gUnread.onsuccess = function () { stored = gUnread.result || 0; got(); };
-          gUnread.onerror = function () { stored = 0; got(); };
+          gUnread.onerror = function (e) { e.preventDefault(); stored = null; got(); };
         } catch (e) { clearBadge(); db.close(); }
       };
-      fetch(API + "/badge-total").then(function (r) { return r.json(); }).then(function (d) {
-        finish(d && typeof d.total === "number" ? d.total : null);
-      }).catch(function () { finish(null); });
+      magPublicationTotal(API + "/badge-total").then(finish, function () { finish(null); });
     };
     req.onerror = function () { clearBadge(); };
   } catch (e) { clearBadge(); }
