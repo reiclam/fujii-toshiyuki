@@ -528,3 +528,84 @@ OneSignalDeferred.push(async function(OneSignal) {
     else { document.body.appendChild(box); }
   });
 })();
+
+
+/* MAG-GROWTH-20270102: reader actions and a hands-on AI shopping challenge. */
+(function () {
+  'use strict';
+  if (window.__magGrowth20270102 || !location.pathname.startsWith('/shopping/')) return;
+  window.__magGrowth20270102 = true;
+  function send(action, detail) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', action, Object.assign({ magazine_page: location.pathname }, detail || {})); } catch (_) {}
+  }
+  function affiliateProvider(url, anchor) {
+    var h = url.hostname.toLowerCase();
+    function domain(d) { return h === d || h.endsWith('.' + d); }
+    if (domain('afl.rakuten.co.jp') || domain('affiliate.rakuten.co.jp')) return 'rakuten';
+    if (domain('amazon.co.jp') && url.searchParams.has('tag')) return 'amazon';
+    if (domain('a8.net')) return 'a8';
+    if (domain('valuecommerce.com') || domain('valuecommerce.ne.jp')) return 'valuecommerce';
+    if (domain('moshimo.com')) return 'moshimo';
+    if (domain('accesstrade.net')) return 'accesstrade';
+    return '';
+  }
+  document.addEventListener('click', function (ev) {
+    var el = ev.target instanceof Element ? ev.target.closest('button,a,[role="button"]') : null;
+    if (!el) return;
+    if (el.id === 'ai-issho-btn') {
+      var panel = document.getElementById('ai-issho-panel');
+      if (panel && !panel.classList.contains('open')) send('ai_panel_open');
+    } else if (el.matches('#ai-issho-panel [data-ai]')) {
+      var provider = el.getAttribute('data-ai');
+      if (['chatgpt','claude','gemini','muse'].indexOf(provider) >= 0) send('ai_provider_click', { ai_provider: provider });
+    } else if (el.id === 'ai-issho-copy') {
+      send('ai_prompt_copy_click');
+    } else if (el.id === 'push-subscribe') {
+      send('notification_subscribe_click');
+    }
+    if (el.tagName === 'A') {
+      try {
+        var link = new URL(el.href, location.href);
+        if (link.protocol !== 'http:' && link.protocol !== 'https:') return;
+        var partner = affiliateProvider(link, el);
+        if (partner) send('affiliate_click', { affiliate_provider: partner });
+        else if (link.hostname === 'social-plugins.line.me' || (link.hostname === 'line.me' && link.pathname.indexOf('/R/msg/') === 0)) send('article_share_click', { share_channel: 'line' });
+        else if ((link.hostname === 'twitter.com' || link.hostname === 'x.com') && link.pathname.indexOf('/intent/') === 0) send('article_share_click', { share_channel: 'x' });
+      } catch (_) {}
+    } else if (el.textContent.trim() === 'この記事のURLをコピーする') {
+      send('article_share_click', { share_channel: 'copy' });
+    }
+  }, true);
+  function addChallenge() {
+    var panel = document.getElementById('ai-issho-panel');
+    if (!panel || document.getElementById('mag-ai-challenge')) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'mag-ai-challenge';
+    button.className = 'copy-btn';
+    button.style.marginTop = '8px';
+    button.textContent = 'AIと買い物チャレンジを遊ぶ（文例コピー）';
+    var note = panel.querySelector('#ai-issho-note');
+    button.addEventListener('click', async function () {
+      var page = new URL(location.pathname, location.origin).href;
+      var prompt = '今から私とAIならではの買い物遊びを始めてください。読んでいる記事：' + page + '。この記事を開いて、内容を参考に、AIだからできる意外で楽しいチャレンジを1つ考えてください。記事を読めなければ読めたふりをせず、内容を私に聞いてください。まず私に写真・好み・想像のうち必要なものを1つだけ聞き、回答を使って一緒に遊び、最後に欲しくなったものがあれば公式販売ページのURLと確認日を示してください。購入は私が決めます。価格や在庫は推測しないでください。';
+      var text = panel.querySelector('#ai-issho-text');
+      if (text) text.value = prompt;
+      try {
+        await navigator.clipboard.writeText(prompt);
+        if (note) note.textContent = 'コピーしました。いつものAIに貼り付けて遊びましょう。';
+        send('ai_challenge_copy');
+      } catch (_) {
+        var details = panel.querySelector('details');
+        if (details) details.open = true;
+        if (text) { text.focus(); text.select(); }
+        if (note) note.textContent = '文例を選択しました。手動でコピーして、いつものAIに貼り付けてください。';
+      }
+    });
+    var copy = panel.querySelector('#ai-issho-copy');
+    if (copy) copy.insertAdjacentElement('afterend', button);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addChallenge);
+  else addChallenge();
+})();
