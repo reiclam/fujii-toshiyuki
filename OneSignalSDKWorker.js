@@ -1,4 +1,4 @@
-/* MAG-BADGE v3 */
+/* MAG-BADGE v4 */
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
 /* --- App Badge（AIショッピングマガジン）v3 ---
@@ -9,7 +9,7 @@ importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
    通知の表示はOneSignal側が担当するので、ここでは showNotification を呼ばない。
    ページ側（ai-issho.js）が開かれた時点で seen を現在の total に合わせ、
    バッジは消える。DB名・ストア名・キーは ai-issho.js と同一にすること。
-   サーバーの累計が取れないときだけ、従来どおり unread を +1 して代用する。
+   累計を両方とも取得できないときだけ、従来どおり unread を +1 して代用する。
    各段階の結果は観測用に https://api.reiclam.com/mag/badgelog へ
    GET で送る（送信失敗は無視）。 */
 var MAG_BADGE_DB = "ai-magazine-badge";
@@ -36,7 +36,7 @@ function magBadgeGet(db, key) {
   return new Promise(function (resolve, reject) {
     var tx = db.transaction(MAG_BADGE_STORE, "readonly");
     var req = tx.objectStore(MAG_BADGE_STORE).get(key);
-    req.onsuccess = function () { resolve(req.result || 0); };
+    req.onsuccess = function () { resolve(req.result == null ? null : req.result); };
     req.onerror = function () { reject(req.error); };
   });
 }
@@ -80,19 +80,37 @@ function magBadgeLog(stage, count, result) {
   }
 }
 
+/* MAG-BADGE v4: OneSignal shows messages. Keep the page and worker on the same
+   publication count while the server feed catches up. Never add feeds together. */
+function magPublicationTotal(apiUrl) {
+  function read(url) {
+    var ctrl = new AbortController();
+    var limit = setTimeout(function () { ctrl.abort(); }, 3500);
+    return fetch(url, {credentials:"omit", cache:"no-store", signal:ctrl.signal})
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .finally(function () { clearTimeout(limit); });
+  }
+  return Promise.all([read(apiUrl), read("/shopping/badge-publications.json")]).then(function (both) {
+    var api = both[0], pub = both[1];
+    var total = api && Number.isSafeInteger(api.total) && api.total >= 0 ? api.total : null;
+    if (!pub || pub.schema !== 1 || pub.base !== 110 || !Array.isArray(pub.pages) ||
+        !pub.pages.length || !pub.pages.every(function (p) { return /^[a-z0-9-]+[.]html$/.test(p); })) return total;
+    var minimum = pub.base + new Set(pub.pages).size;
+    return Math.max(total || 0, minimum);
+  });
+}
 self.addEventListener("push", function (event) {
   event.waitUntil(
     (async function () {
       var unread = 1;
       var result = "ok";
       try {
-        var res = await fetch(MAG_BADGE_TOTAL, { credentials: "omit" });
-        var data = await res.json();
-        var total = (data && typeof data.total === "number") ? data.total : null;
+        var total = await magPublicationTotal(MAG_BADGE_TOTAL);
         if (total === null) { throw new Error("no total"); }
         var db = await magBadgeOpenDb();
         var seen = await magBadgeGet(db, MAG_BADGE_SEEN_KEY);
-        unread = Math.max(0, total - seen);
+        unread = Number.isSafeInteger(seen) ? Math.max(0, total - seen) : 1;
         await magBadgeSet(db, MAG_BADGE_KEY, unread);
         db.close();
       } catch (e) {
